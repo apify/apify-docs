@@ -107,7 +107,7 @@ for (const product of products) {
 }
 ```
 
-The main difference is that we used the [`.find()`](https://cheerio.js.org/classes/Cheerio.html#find) function to select the title and price elements and also the `.contents()` function instead of the `childNodes` attribute. If you find the differences confusing, don't worry about it. It will begin to feel very natural after a bit of practice.
+The main difference is that we used the [`.find()`](https://cheerio.js.org/docs/api/classes/cheerio/#find) function to select the title and price elements and also the `.contents()` function instead of the `childNodes` attribute. If you find the differences confusing, don't worry about it. It will begin to feel very natural after a bit of practice.
 
 The final scraper code looks like this. Replace the code in your **main.js** file with this code and run it using `node main.js` in your terminal.
 
