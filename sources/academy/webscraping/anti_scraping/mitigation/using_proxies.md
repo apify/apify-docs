@@ -10,7 +10,7 @@ pagination: true
 
 ---
 
-[Crawlee](https://crawlee.dev) is an open-source web scraping and browser automation library. Because proxies are so widely used in the scraping world, Crawlee has built-in features for implementing them in an effective way. One of the main functionalities that comes baked into Crawlee is proxy rotation, which is when each request is sent through a different proxy from a proxy pool.
+[Crawlee](https://crawlee.dev) is an open-source web scraping and browser automation library. Because proxies are so widely used in the scraping world, Crawlee has built-in features for implementing them in an effective way. One of the main functionalities that comes baked into Crawlee is proxy rotation, which spreads requests across a pool of proxies. Crawlee gives each session its own proxy from the pool and reuses it for all of that session's requests.
 
 ## Implementing proxies in a scraper {#implementing-proxies}
 
