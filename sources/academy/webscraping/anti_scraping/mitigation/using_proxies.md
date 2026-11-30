@@ -14,7 +14,7 @@ pagination: true
 
 ## Implementing proxies in a scraper {#implementing-proxies}
 
-Let's start with a Crawlee scraper. If you'd like to learn how to build such a scraper step by step, see the [Using a framework](../../scraping_basics_javascript/12_framework.md) lesson. Paste the following code into a new file called `proxies.js`. It enqueues all of the product links on the [Sales](https://warehouse-theme-metal.myshopify.com/collections/sales) page of a demo store, then makes a request to each product page and scrapes data about each one:
+Let's start with a Crawlee scraper. Paste the following code into a new file called `proxies.js`. It enqueues all of the product links on the [Sales](https://warehouse-theme-metal.myshopify.com/collections/sales) page of a demo store, then makes a request to each product page and scrapes data about each one:
 
 ```js title="proxies.js"
 import { CheerioCrawler } from 'crawlee';
@@ -39,6 +39,12 @@ crawler.log.info('Exporting data');
 await crawler.exportData('dataset.json');
 await crawler.exportData('dataset.csv');
 ```
+
+:::tip Build it step by step
+
+If you'd like to learn how to build such a scraper step by step, see the [Using a framework](../../scraping_basics_javascript/12_framework.md) lesson of the Web scraping basics course.
+
+:::
 
 In order to implement a proxy pool, we will first need some proxies. We'll quickly use the free [proxy scraper](https://apify.com/mstephen190/proxy-scraper) on the Apify platform to get our hands on some quality proxies. Next, we'll need to set up a [`ProxyConfiguration`](https://crawlee.dev/api/core/class/ProxyConfiguration) and configure it with our custom proxies, like so:
 
