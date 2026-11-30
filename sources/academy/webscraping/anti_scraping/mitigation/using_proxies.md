@@ -66,11 +66,11 @@ In order to implement a proxy pool, we will first need some proxies. We'll quick
 import { ProxyConfiguration } from 'crawlee';
 
 const proxyConfiguration = new ProxyConfiguration({
-    proxyUrls: ['http://45.42.177.37:3128', 'http://43.128.166.24:59394', 'http://51.79.49.178:3128'],
+    proxyUrls: ['http://192.0.2.10:3128', 'http://198.51.100.20:8080', 'http://203.0.113.30:3128'],
 });
 ```
 
-Awesome, so there's our proxy pool! Usually, a proxy pool is much larger than this; however, a three proxies pool is totally fine for tutorial purposes. Finally, we can pass the `proxyConfiguration` into our crawler's options:
+Awesome, so there's our proxy pool! The addresses above are placeholders, so replace them with proxies you got from the proxy scraper. Usually, a proxy pool is much larger than this; however, a three proxies pool is totally fine for tutorial purposes. Finally, we can pass the `proxyConfiguration` into our crawler's options:
 
 ```js
 // highlight-next-line
@@ -103,19 +103,19 @@ $ node proxies.js
 ...
 {
   sessionId: 'session_bOhBbNllfJ',
-  url: 'http://43.128.166.24:59394',
+  url: 'http://198.51.100.20:8080',
   username: '',
   password: '',
-  hostname: '43.128.166.24',
-  port: '59394',
+  hostname: '198.51.100.20',
+  port: '8080',
   proxyTier: undefined
 }
 {
   sessionId: 'session_Uj7aBGaQlk',
-  url: 'http://45.42.177.37:3128',
+  url: 'http://192.0.2.10:3128',
   username: '',
   password: '',
-  hostname: '45.42.177.37',
+  hostname: '192.0.2.10',
   port: '3128',
   proxyTier: undefined
 }
