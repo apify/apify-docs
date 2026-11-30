@@ -80,8 +80,6 @@ const crawler = new CheerioCrawler({ proxyConfiguration });
 
 Awesome, so there's our proxy pool! The addresses above are placeholders, so replace them with proxies you got from the proxy scraper. Usually, a proxy pool is much larger than this; however, a three-proxy pool is totally fine for tutorial purposes.
 
-> Note that if you run this code, it may not work, as the proxies could potentially be down/non-operating at the time you are going through this course.
-
 That's it! The crawler will now automatically rotate through the proxies we provided in the `proxyUrls` option.
 
 ## A bit about debugging proxies {#debugging-proxies}
