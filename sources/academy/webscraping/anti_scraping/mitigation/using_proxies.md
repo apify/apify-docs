@@ -147,6 +147,8 @@ const crawler = new CheerioCrawler({ proxyConfiguration });
 
 Notice that we didn't provide it a list of proxy URLs. Apify Proxy serves as our proxy pool, and because we didn't specify any `groups`, it uses all proxy groups available to our account, limited to IP addresses from the US.
 
+On the Apify platform, the SDK finds your credentials on its own. When you run the scraper locally, set the `APIFY_TOKEN` or `APIFY_PROXY_PASSWORD` environment variable first. Without them, the SDK only logs a warning, and the requests start failing with `407 Proxy Authentication Required`.
+
 ## Next up {#next}
 
 [Next up](./generating_fingerprints.md), we'll be checking out how to use two npm packages to generate and inject [browser fingerprints](../techniques/fingerprinting.md).
