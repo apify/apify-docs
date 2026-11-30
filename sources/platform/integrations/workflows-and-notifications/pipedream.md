@@ -119,7 +119,7 @@ Each trigger takes a **Trigger on run states** field listing the terminal run st
 
 ## Use Apify with AI agents (MCP)
 
-To use Apify Actors directly with AI agents and MCP-compatible clients, use the [Apify MCP server](/integrations/mcp).
+To use Apify Actors directly with AI agents and MCP-compatible clients, use the [Apify MCP server](/mcp).
 
 Pipedream also hosts an [MCP server for Apify](https://mcp.pipedream.com/app/apify). Because Apify provides its own MCP server, use the Pipedream one only if you want Apify available alongside your other Pipedream apps in a single MCP client.
 
