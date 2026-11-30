@@ -91,6 +91,7 @@ Add `proxyInfo` to the existing `DETAIL` handler and log it. Don't add a second 
 ```js
 // highlight-next-line
 crawler.router.addHandler('DETAIL', async ({ $, request, pushData, log, proxyInfo }) => {
+    // console.log pretty-prints the object, unlike log.info
     // highlight-next-line
     console.log(proxyInfo);
     log.info(`Product detail page: ${request.url}`);
