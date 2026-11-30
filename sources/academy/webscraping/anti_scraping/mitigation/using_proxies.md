@@ -19,20 +19,6 @@ Let's start with a Crawlee scraper. If you'd like to learn how to build such a s
 ```js title="proxies.js"
 import { CheerioCrawler } from 'crawlee';
 
-function parseVariant($option) {
-    const [variantName, priceText] = $option
-        .text()
-        .trim()
-        .split(' - ');
-    const price = parseInt(
-        priceText
-            .replace('$', '')
-            .replace('.', '')
-            .replace(',', ''),
-    );
-    return { variantName, price };
-}
-
 const crawler = new CheerioCrawler();
 
 crawler.router.addDefaultHandler(async ({ enqueueLinks, log }) => {
@@ -42,42 +28,10 @@ crawler.router.addDefaultHandler(async ({ enqueueLinks, log }) => {
 
 crawler.router.addHandler('DETAIL', async ({ $, request, pushData, log }) => {
     log.info(`Product detail page: ${request.url}`);
-
-    const $price = $('.product-form__info-content .price').contents().last();
-    const priceRange = { minPrice: null, price: null };
-    const priceText = $price
-        .text()
-        .trim()
-        .replace('$', '')
-        .replace('.', '')
-        .replace(',', '');
-
-    if (priceText.startsWith('From ')) {
-        priceRange.minPrice = parseInt(priceText.replace('From ', ''));
-    } else {
-        priceRange.minPrice = parseInt(priceText);
-        priceRange.price = priceRange.minPrice;
-    }
-
-    const item = {
+    await pushData({
         url: request.url,
         title: $('.product-meta__title').text().trim(),
-        vendor: $('.product-meta__vendor').text().trim(),
-        ...priceRange,
-        variantName: null,
-    };
-
-    const $variants = $('.product-form__option.no-js option');
-    if ($variants.length === 0) {
-        log.info('Saving a product');
-        await pushData(item);
-    } else {
-        for (const element of $variants.toArray()) {
-            const variant = parseVariant($(element));
-            log.info('Saving a product variant');
-            await pushData({ ...item, ...variant });
-        }
-    }
+    });
 });
 
 await crawler.run(['https://warehouse-theme-metal.myshopify.com/collections/sales']);
