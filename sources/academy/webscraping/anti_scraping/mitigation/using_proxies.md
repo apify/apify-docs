@@ -113,6 +113,8 @@ $ node proxies.js
   port: '8080',
   proxyTier: undefined
 }
+INFO  CheerioCrawler: Product detail page: https://warehouse-theme-metal.myshopify.com/products/sony-xbr-65x950g-65-class-64-5-diag-bravia-4k-hdr-ultra-hd-tv
+...
 {
   sessionId: 'session_Uj7aBGaQlk',
   url: 'http://192.0.2.10:3128',
