@@ -131,7 +131,7 @@ These logs confirm that our proxies are being used and rotated successfully by C
 
 ## Using Apify Proxy {#higher-level-proxy-scraping}
 
-Crawlee has integrated support for the Apify SDK, which supports [Apify Proxy](https://apify.com/proxy) - a service that provides access to pools of both residential and datacenter IP addresses. A `proxyConfiguration` using Apify Proxy might look something like this:
+The Apify SDK, which builds on Crawlee, integrates with [Apify Proxy](https://apify.com/proxy), a service that provides access to pools of both residential and datacenter IP addresses. A `proxyConfiguration` using Apify Proxy might look something like this:
 
 ```js
 import { Actor } from 'apify';
