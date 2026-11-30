@@ -30,6 +30,8 @@ Actor and task runs are billed to the account that's active when you start them.
 
 :::
 
+![Apify Console with the account name highlighted.](../images/organizations/switch-accounts.svg)
+
 ## Connect from code and integrations
 
 Use the API to access the organization's Actor and task runs, webhooks, schedules, and storages. You can't manage an organization's settings or members through the API.
