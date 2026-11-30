@@ -14,7 +14,7 @@ pagination: true
 
 ## Implementing proxies in a scraper {#implementing-proxies}
 
-Let's start with a Crawlee scraper. Paste the following code into a new file called `proxies.js`. It enqueues the products on the first page of the [Sales](https://warehouse-theme-metal.myshopify.com/collections/sales) collection of a demo store, then makes a request to each product page and scrapes its URL and title:
+Let's start with a Crawlee scraper. It needs a Node.js project with `crawlee` installed (`npm install crawlee`) and `"type": "module"` set in `package.json`, because the code uses `import` and top-level `await`. Paste the following code into a new file called `proxies.js`. It enqueues the products on the first page of the [Sales](https://warehouse-theme-metal.myshopify.com/collections/sales) collection of a demo store, then makes a request to each product page and scrapes its URL and title:
 
 ```js title="proxies.js"
 import { CheerioCrawler } from 'crawlee';
