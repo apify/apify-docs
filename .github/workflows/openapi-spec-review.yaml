@@ -13,6 +13,9 @@ jobs:
     trigger-review:
         name: Trigger agent review
         runs-on: ubuntu-latest
+        environment:
+            name: openapi_spec_check
+            deployment: false
         # Secrets are not available to PRs from forks
         if: github.event.pull_request.head.repo.full_name == github.repository
 
