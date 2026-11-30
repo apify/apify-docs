@@ -17,14 +17,17 @@ sharedTagById: &sharedTagById
 sharedTagDefault: &sharedTagDefault
   tags:
     - Default dataset
+    - Actor Runtime API/Datasets
 
 sharedTagLastRun: &sharedTagLastRun
   tags:
     - Last Actor run's default dataset
+    - Actor Runtime API/Datasets
 
 sharedTagTaskLastRun: &sharedTagTaskLastRun
   tags:
     - Last Actor task run's default dataset
+    - Actor Runtime API/Datasets
 
 parametersGetHeadById: &parametersGetHeadById
   parameters:
@@ -99,6 +102,9 @@ sharedGet: &sharedGet
 
 listById:
   <<: [*sharedGet, *sharedTagById, *parametersGetHeadById]
+  tags:
+    - Storage/Datasets
+    - Actor Runtime API/Datasets
   summary: Get dataset items
   description: |
     Returns data stored in the dataset in a desired format.
@@ -264,7 +270,7 @@ listById:
 
 listDefault:
   <<: [*sharedGet, *sharedTagDefault]
-  summary: Get default dataset items
+  summary: Get the default dataset items from an Actor run
   description: |
     Returns data stored in the default dataset of the Actor run in the desired format.
 
@@ -300,7 +306,7 @@ listDefault:
 
 listLastRun:
   <<: [*sharedGet, *sharedTagLastRun]
-  summary: Get last run's dataset items
+  summary: Get the default dataset items from an Actor's last run
   description: |
     Returns data stored in the default dataset of the last Actor run in the desired format.
 
@@ -338,7 +344,7 @@ listLastRun:
 
 listTaskLastRun:
   <<: [*sharedGet, *sharedTagTaskLastRun]
-  summary: Get last task run's dataset items
+  summary: Get the default dataset items from an Actor task's last run
   description: |
     Returns data stored in the default dataset of the last Actor task run in the desired format.
 
@@ -428,7 +434,7 @@ sharedPost: &sharedPost
         application/json:
           schema:
             anyOf:
-              - $ref: ../../schemas/datasets/PutItemResponseError.yaml
+              - $ref: ../../schemas/datasets/PutItemsErrorResponse.yaml
               - $ref: ../../schemas/common/ErrorResponse.yaml
     "413":
       $ref: ../../responses/PayloadTooLarge.yaml
@@ -438,7 +444,10 @@ sharedPost: &sharedPost
 
 postById:
   <<: [*sharedPost, *sharedTagById]
-  summary: Store items
+  tags:
+    - Storage/Datasets
+    - Actor Runtime API/Datasets
+  summary: Store items in dataset
   description: |
     Appends an item or an array of items to the end of the dataset.
     The POST payload is a JSON object or a JSON array of objects to save into the dataset.
@@ -454,6 +463,7 @@ postById:
 
     * Brotli: `Content-Encoding: br`
     * Gzip: `Content-Encoding: gzip`
+    * Zstandard: `Content-Encoding: zstd`
     * Deflate: `Content-Encoding: deflate`
   operationId: dataset_items_post
   parameters:
@@ -472,12 +482,12 @@ postById:
 
 postDefault:
   <<: [*sharedPost, *sharedTagDefault]
-  summary: Store items
+  summary: Store items in the default dataset of an Actor run
   description: |
     Appends an item or an array of items to the end of the Actor run's default dataset.
 
     This endpoint is a shortcut that resolves the run's `defaultDatasetId` and proxies to the
-    [Store items](/api/v2/dataset-items-post) endpoint.
+    [Store items in dataset](/api/v2/dataset-items-post) endpoint.
 
     To save bandwidth and speed up your upload, you can send the request payload compressed and set the `Content-Encoding` header accordingly.
 
@@ -485,6 +495,7 @@ postDefault:
 
     * Brotli: `Content-Encoding: br`
     * Gzip: `Content-Encoding: gzip`
+    * Zstandard: `Content-Encoding: zstd`
     * Deflate: `Content-Encoding: deflate`
   operationId: actorRun_dataset_items_post
   parameters:
@@ -493,12 +504,12 @@ postDefault:
 
 postLastRun:
   <<: [*sharedPost, *sharedTagLastRun]
-  summary: Store items in last run's dataset
+  summary: Store items in the default dataset of an Actor's last run
   description: |
     Appends an item or an array of items to the end of the last Actor run's default dataset.
 
     This endpoint is a shortcut that resolves the last run's `defaultDatasetId` and proxies to the
-    [Store items](/api/v2/dataset-items-post) endpoint.
+    [Store items in dataset](/api/v2/dataset-items-post) endpoint.
 
     To save bandwidth and speed up your upload, you can send the request payload compressed and set the `Content-Encoding` header accordingly.
 
@@ -506,6 +517,7 @@ postLastRun:
 
     * Brotli: `Content-Encoding: br`
     * Gzip: `Content-Encoding: gzip`
+    * Zstandard: `Content-Encoding: zstd`
     * Deflate: `Content-Encoding: deflate`
   operationId: actor_runs_last_dataset_items_post
   parameters:
@@ -516,12 +528,12 @@ postLastRun:
 
 postTaskLastRun:
   <<: [*sharedPost, *sharedTagTaskLastRun]
-  summary: Store items in last task run's dataset
+  summary: Store items in the default dataset of an Actor task's last run
   description: |
     Appends an item or an array of items to the end of the last Actor task run's default dataset.
 
     This endpoint is a shortcut that resolves the last task run's `defaultDatasetId` and proxies to the
-    [Store items](/api/v2/dataset-items-post) endpoint.
+    [Store items in dataset](/api/v2/dataset-items-post) endpoint.
 
     To save bandwidth and speed up your upload, you can send the request payload compressed and set the `Content-Encoding` header accordingly.
 
@@ -529,6 +541,7 @@ postTaskLastRun:
 
     * Brotli: `Content-Encoding: br`
     * Gzip: `Content-Encoding: gzip`
+    * Zstandard: `Content-Encoding: zstd`
     * Deflate: `Content-Encoding: deflate`
   operationId: actorTask_runs_last_dataset_items_post
   parameters:

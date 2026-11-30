@@ -15,20 +15,33 @@ You are not required to those packages - the REST API works with any HTTP client
 
 ## API token
 
-To access the Apify API in your integrations, you need to authenticate using your secret API token. You can find it on the [API & Integrations](https://console.apify.com/settings/integrations) page in Apify Console. Give your token a reasonable description, and never use one token for several services, much like you shouldn't use the same password for different accounts.
+To access the Apify API in your integrations, you need to authenticate using your secret API token. You manage your tokens on the [API & Integrations](https://console.apify.com/settings/integrations) page in Apify Console. Give each token a reasonable description, and never use one token for several services, much like you shouldn't use the same password for different accounts.
 
-![Integrations page in Apify Console](../images/api-token.png)
+Apify Console shows the value of an API token only once, right after you create or [rotate](#rotation) it. The token list shows each token's description, a masked preview of its value, when it was last used, and when it expires, but you can't view or copy the full value of an existing token.
+
+The Apify CLI doesn't need a copied token. When you sign in with [`apify login`](/cli/docs/reference#apify-auth-login--apify-login) in the browser, it creates a token for your device and stores it for you.
 
 :::caution Protect your API token
 Do not share the API token with untrusted parties, or use it directly from client-side code,
 unless you fully understand the consequences! You can also consider  [limiting the permission scope](#limited-permissions) of the token, so that it can only access what it really needs.
 :::
 
+### Create an API token {#create-api-token}
+
+1. Go to [**Settings > API & Integrations**](https://console.apify.com/settings/integrations) in Apify Console.
+1. In the **Personal API tokens** section, select **Create a new token**.
+1. Enter a description. Optionally, [limit the token's permissions](#limited-permissions) or [set an expiration date](#expiration).
+1. Select **Create**.
+1. Copy the token and store it somewhere safe, such as a password manager.
+1. Select **Done**.
+
+If you lose a token, [rotate it](#rotation) to get a new value, or create a new token and delete the old one.
+
 ## Authentication
 
 You can authenticate the Apify API in two ways. You can either pass the token via the `Authorization` HTTP header or the URL `token` query parameter. We always recommend you use the authentication via the HTTP header as this method is more secure.
 
-Note that some API endpoints, such as [Get list of keys](/api/v2/key-value-store-keys-get),
+Note that some API endpoints, such as [Get list of key-value store keys](/api/v2/key-value-store-keys-get),
 do not require an authentication token because they contain a hard-to-guess identifier that effectively serves as an authentication key.
 
 ## Expiration
@@ -43,21 +56,19 @@ If you suspect that a token has been compromised or accidentally exposed, you ca
 
 ![Rotate token in Apify Console](../images/api-token-rotate.png)
 
-For better security awareness, the UI marks tokens identified as compromised, making it easy to identify and take action on them.
+After you confirm the rotation, Apify Console shows the new token. This is the only time you can copy it, so store it somewhere safe.
 
-![Leaked token in Apify Console](../images/api-token-leaked.png)
+For better security awareness, the UI marks tokens identified as compromised with a **Leaked** label, making it easy to identify and take action on them.
 
 ## Organization accounts
 
 When working under an organization account, you will see two types of API tokens on the API & Integrations page.
 
-![Integrations page in Apify Console in organization mode](../images/api-token-organization.png)
-
 The Personal API tokens are different from your own Personal API tokens mentioned above. If you use this token in an integration, it will have the same permissions that you have within the organization, and all the operations you use it for will be ascribed to you.
 
 On the other hand the Organization API tokens (only visible if you are the owner or have Manage access tokens permission) have full permissions and are not tied to a specific member of the organization.
 
-## API tokens with limited permissions
+## API tokens with limited permissions {#limited-permissions}
 
 By default, tokens can access all data in your account. If that is not desirable, you can choose to limit the permissions of your token, so that it can only access data needed for the particular use case. We call these tokens **scoped**.
 
@@ -151,8 +162,8 @@ When you run an Actor with a scoped token in this mode, Apify will inject a toke
 
 This way you can be sure that Actors won't accidentally - or intentionally - access any data they shouldn't. However, Actors might not function properly if the scope is not sufficient.
 
-:::caution Standby mode limitation
-Restricted access mode is not supported for Actors running in [Standby mode](/actors/running/standby). While you can send standby requests using a scoped token configured with restricted access, functionality is not guaranteed.
+:::caution Server Actors limitation
+Restricted access mode is not supported for [Server Actors](/actors/running/server-actors). While you can send requests to Server Actors using a scoped token configured with restricted access, functionality is not guaranteed.
 :::
 
 :::tip Transitive restrictions

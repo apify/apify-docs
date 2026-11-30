@@ -1,7 +1,8 @@
 get:
   tags:
     - Actor builds
-  summary: Get build
+    - Actor Runtime API/Actor builds
+  summary: Get Actor build
   description: |
     Gets an object that contains all the details about a specific build of an
     Actor.
@@ -55,7 +56,8 @@ delete:
   tags:
     # - Actor builds/Delete build
     - Actor builds
-  summary: Delete build
+    - Actor Runtime API/Actor builds
+  summary: Delete Actor build
   description: |
     Delete the build. The build that is the current default build for the Actor
     cannot be deleted.

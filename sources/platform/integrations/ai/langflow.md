@@ -6,6 +6,7 @@ slug: /integrations/langflow
 ---
 
 import ThirdPartyDisclaimer from '@site/sources/_partials/_third-party-integration.mdx';
+import { CreateApiTokenLink } from '@site/src/components/ApiToken';
 
 [Langflow](https://www.langflow.org/) is a low-code, visual tool that enables developers to build powerful AI agents and workflows that can use any API, models, or databases. For more information, visit the [Langflow documentation](https://docs.langflow.org/).
 
@@ -20,7 +21,7 @@ This guide will demonstrate two different ways to use Apify Actors with Langflow
 
 ### Prerequisites
 
-- **Apify API token**: To use Apify Actors in Langflow, you need an Apify API token. If you don't have one, you can learn how to get it in the [Apify documentation](https://docs.apify.com/integrations/api).
+- **Apify API token**: <CreateApiTokenLink />
 
 - **OpenAI API key**: To work with agents in Langflow, you need an OpenAI API key. If you don't have one, you can get it from the [OpenAI platform](https://platform.openai.com/account/api-keys).
 
@@ -115,8 +116,8 @@ Click the **Playground** button and chat with the agent to test the flow:
 
 Here is an example agent output for the following query:
 
-```text
-find tiktok profile of company openai using google search and then show me the profile bio and their latest video
+```prompt title="Find a company's TikTok profile"
+Find OpenAI's TikTok profile using Google Search, then show me the profile bio and their latest video.
 ```
 
 ![Flow - agent output](../images/langflow/agent_output.png)

@@ -4,16 +4,13 @@ sidebar_label: Develop in the web IDE
 sidebar_position: 2
 description: Create and run your first Actor using the web IDE in Apify Console, from writing your first lines of code to deploying it live in the cloud.
 slug: /actors/development/quick-start/web-ide
-pagination_next: null
-pagination_prev: null
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 
-With the web IDE in Apify Console, you can write, build, and run your code entirely in a
-browser. This guide explains the full lifecycle of an Actor: how to start with a template for a working crawler, build it, configure its input, and run it in the cloud.
+With the web IDE in Apify Console, you can write, build, and run your code entirely in a browser. It's a great way to get familiar with the platform and see the full lifecycle of an Actor, without using any local development tools.
 
 ## Before you start
 
@@ -92,4 +89,4 @@ Now it's time to iterate. Each change follows the same cycle: edit the code, bui
 
 - If you need inspiration, see [Find ideas for new Actors](/academy/build-and-publish/actor-ideas/find-actor-ideas).
 - To understand Actors in detail, read the [Actor Whitepaper](https://whitepaper.actor/).
-- When your first Actor is ready, you can [publish](/actors/publishing) it on Apify Store and [monetize](/actors/publishing/monetize) it to earn revenue.
+- When your first Actor is ready, you can [publish](/actors/publishing) it on Apify Store and [monetize](/actors/monetize) it to earn revenue.

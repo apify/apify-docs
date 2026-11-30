@@ -1,7 +1,8 @@
 get:
   tags:
     - Actors/Actor builds
-  summary: Get default build
+    - Actor Runtime API/Actor builds
+  summary: Get default Actor build
   description: |
     Get the default build for an Actor.
 
