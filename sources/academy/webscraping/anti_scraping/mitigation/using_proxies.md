@@ -135,10 +135,14 @@ The Apify SDK, which builds on Crawlee, integrates with [Apify Proxy](https://ap
 
 ```js
 import { Actor } from 'apify';
+import { CheerioCrawler } from 'crawlee';
 
 const proxyConfiguration = await Actor.createProxyConfiguration({
     countryCode: 'US',
 });
+const crawler = new CheerioCrawler({ proxyConfiguration });
+
+// ...
 ```
 
 Notice that we didn't provide it a list of proxy URLs. Apify Proxy serves as our proxy pool, and because we didn't specify any `groups`, it uses all proxy groups available to our account, limited to IP addresses from the US.
