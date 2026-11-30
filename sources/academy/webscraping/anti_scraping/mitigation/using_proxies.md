@@ -70,7 +70,7 @@ const proxyConfiguration = new ProxyConfiguration({
 });
 ```
 
-Awesome, so there's our proxy pool! The addresses above are placeholders, so replace them with proxies you got from the proxy scraper. Usually, a proxy pool is much larger than this; however, a three proxies pool is totally fine for tutorial purposes. Finally, we can pass the `proxyConfiguration` into our crawler's options:
+Awesome, so there's our proxy pool! The addresses above are placeholders, so replace them with proxies you got from the proxy scraper. Usually, a proxy pool is much larger than this; however, a three-proxy pool is totally fine for tutorial purposes. Finally, we can pass the `proxyConfiguration` into our crawler's options:
 
 ```js
 // highlight-next-line
