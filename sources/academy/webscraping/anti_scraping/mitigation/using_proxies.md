@@ -60,24 +60,25 @@ If you'd like to learn how to build such a scraper step by step, see the [Using 
 
 :::
 
-In order to implement a proxy pool, we will first need some proxies. We'll quickly use the free [proxy scraper](https://apify.com/mstephen190/proxy-scraper) on the Apify platform to get a list of free public proxies. Free proxies are often slow or offline, so expect some of them to fail. They're also a security risk: whoever runs a proxy can see every site you visit through it, and can read or change any plain-HTTP traffic. Don't send anything sensitive through free proxies. Next, we'll need to set up a [`ProxyConfiguration`](https://crawlee.dev/js/api/core/class/ProxyConfiguration) and configure it with our custom proxies, like so:
+In order to implement a proxy pool, we will first need some proxies. We'll quickly use the free [proxy scraper](https://apify.com/mstephen190/proxy-scraper) on the Apify platform to get a list of free public proxies. Free proxies are often slow or offline, so expect some of them to fail. They're also a security risk: whoever runs a proxy can see every site you visit through it, and can read or change any plain-HTTP traffic. Don't send anything sensitive through free proxies.
 
-```js
-import { ProxyConfiguration } from 'crawlee';
-
-const proxyConfiguration = new ProxyConfiguration({
-    proxyUrls: ['http://192.0.2.10:3128', 'http://198.51.100.20:8080', 'http://203.0.113.30:3128'],
-});
-```
-
-Awesome, so there's our proxy pool! The addresses above are placeholders, so replace them with proxies you got from the proxy scraper. Usually, a proxy pool is much larger than this; however, a three-proxy pool is totally fine for tutorial purposes. Finally, we can pass the `proxyConfiguration` into our crawler's options:
+Next, we'll need to set up a [`ProxyConfiguration`](https://crawlee.dev/js/api/core/class/ProxyConfiguration), configure it with our custom proxies, and pass it into our crawler's options. Change the beginning of `proxies.js` like so, and keep the rest of the code as it is:
 
 ```js
 // highlight-next-line
+import { CheerioCrawler, ProxyConfiguration } from 'crawlee';
+
+// highlight-start
+const proxyConfiguration = new ProxyConfiguration({
+    proxyUrls: ['http://192.0.2.10:3128', 'http://198.51.100.20:8080', 'http://203.0.113.30:3128'],
+});
 const crawler = new CheerioCrawler({ proxyConfiguration });
+// highlight-end
+
+// ...
 ```
 
-The rest of the code stays the same.
+Awesome, so there's our proxy pool! The addresses above are placeholders, so replace them with proxies you got from the proxy scraper. Usually, a proxy pool is much larger than this; however, a three-proxy pool is totally fine for tutorial purposes.
 
 > Note that if you run this code, it may not work, as the proxies could potentially be down/non-operating at the time you are going through this course.
 
