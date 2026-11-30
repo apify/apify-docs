@@ -32,7 +32,7 @@ Actor and task runs are billed to the account that's active when you start them.
 
 ## Connect from code and integrations
 
-Use the API to access organization's Actor and task runs, webhooks, schedules, and storages. You can't manage an organization's settings or members through the API.
+Use the API to access the organization's Actor and task runs, webhooks, schedules, and storages. You can't manage an organization's settings or members through the API.
 
 Never share your API tokens or passwords.
 
@@ -49,7 +49,7 @@ There are two kinds of API tokens:
 | Token | Access | Usage |
 | --- | --- | --- |
 | Personal API tokens | Only you can see your token. Limited to your permissions in the organization. Stops working when you leave the organization. | Development and testing |
-| Organization API tokens | All members with the **Manage access tokens** permission can see it. Grants full API access to the organization. | Shared integrations. |
+| Organization API tokens | All members with the **Manage access tokens** permission can see it. Grants full API access to the organization. | Shared integrations |
 
 ### Proxy passwords
 
@@ -66,7 +66,7 @@ There are two types of passwords:
 
 The organization pays for all Apify Proxy usage with these passwords.
 
-To reset a password, select **Reset** next to it. The old password stops working immediately, so update every code, integration, or Actor input that uses it.
+To reset a password, select **Reset** next to it. The old password stops working immediately, so update every code, integration, or Actor input that uses it. Running Actors lose access to Apify Proxy until you restart them.
 
 ## Leave an organization
 

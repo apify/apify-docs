@@ -59,3 +59,5 @@ To transfer ownership:
 1. In **New owner**, enter the new owner's user ID, username, or email.
 1. In **New role for previous owner**, choose a role for the previous owner. To remove them from the organization, select **None, previous owner is leaving the organization**.
 1. Follow the instructions to confirm the transfer.
+
+Changing the owner doesn't affect the organization's Actors, storages, schedules, or webhooks.
