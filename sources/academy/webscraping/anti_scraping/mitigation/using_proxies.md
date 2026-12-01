@@ -158,4 +158,4 @@ On the Apify platform, the SDK finds your credentials on its own. When you run t
 
 ## Next up {#next}
 
-[Next up](./generating_fingerprints.md), we'll be checking out how to use two npm packages to generate and inject [browser fingerprints](../techniques/fingerprinting.md).
+In the next lesson, we'll use two npm packages to [generate and inject browser fingerprints](./generating_fingerprints.md). To learn why fingerprints matter, see [browser fingerprinting](../techniques/fingerprinting.md).
