@@ -91,9 +91,9 @@ The crawler will now automatically rotate through the proxies we provided in the
 
 ## A bit about debugging proxies {#debugging-proxies}
 
-How can we check that the scraper is for sure using the proxies we provided it, and more importantly, how can we debug proxies within our scraper? Luckily, the context object which Crawlee passes to each handler, and which we destructure `$`, `request`, and the other helpers out of, has a `proxyInfo` key as well. `proxyInfo` is an object which includes useful data about the proxy which was used to make the request.
+How can we check that our scraper is using the proxies we provided it, and more importantly, how can we debug proxies within the scraper? Crawlee passes each handler a context object. Besides `$`, `request`, and the other helpers, it has a `proxyInfo` key, where we can find useful data about the proxy used to make the request.
 
-Add `proxyInfo` to the existing `DETAIL` handler and log it. Don't add a second `DETAIL` handler, because Crawlee doesn't allow two handlers for the same label:
+Add `proxyInfo` to the existing `DETAIL` handler and log it:
 
 ```js
 // highlight-next-line
