@@ -1,6 +1,6 @@
 ---
-title: Grok Build desktop app (formerly Cursor) integration
-sidebar_label: Grok Build desktop app (formerly Cursor)
+title: Grok Build desktop app integration
+sidebar_label: Grok Build desktop app
 description: Learn how to install the Apify plugin in the Grok Build desktop app (formerly Cursor) to discover, run, and build Actors with the Apify MCP server, skills, and a routing agent.
 slug: /integrations/grok-build-desktop
 ---
