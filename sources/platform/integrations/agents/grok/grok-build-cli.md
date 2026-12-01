@@ -11,7 +11,7 @@ import ApifyPluginSkillPrompts from '@site/sources/_partials/_apify-plugin-skill
 import FindGoogleMapsActorPrompt from '@site/sources/_partials/_find-google-maps-actor-prompt.mdx';
 import { CreateApiTokenLink } from '@site/src/components/ApiToken';
 
-The [Grok Build CLI](https://docs.x.ai/build/overview) is the terminal version of Grok Build, an agentic coding tool. It reads and edits your codebase, runs commands, and completes multi-step development tasks. For the desktop app (formerly Cursor), see the [Grok Build desktop app integration](/integrations/grok-build-desktop).
+The [Grok Build CLI](https://docs.grok.com/build/overview) is the terminal version of Grok Build, an agentic coding tool. It reads and edits your codebase, runs commands, and completes multi-step development tasks. For the desktop app (formerly Cursor), see the [Grok Build desktop app integration](/integrations/grok-build-desktop).
 
 The [Apify plugin for Grok Build](https://github.com/apify/apify-grok-build-plugin) connects Grok Build to Apify's library of [Actors](https://apify.com/store) and bundles:
 

@@ -104,7 +104,7 @@ The CLI opens the Apify sign-in the first time it calls a tool that needs authen
 </TabItem>
 <TabItem value="cursor" label="Grok Build desktop app">
 
-1. In the Grok Build desktop app agent chat, run:
+1. In the agent chat of the Grok Build desktop app, run:
 
     ```text
     /add-plugin apify

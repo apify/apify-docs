@@ -1,7 +1,7 @@
 ---
 title: Grok Build desktop app integration
 sidebar_label: Grok Build desktop app
-description: Learn how to install the Apify plugin in the Grok Build desktop app (formerly Cursor) to discover, run, and build Actors with the Apify MCP server, skills, and a routing agent.
+description: Install the Apify plugin in the Grok Build desktop app (formerly Cursor) to discover, run, and build Actors with the Apify MCP server and skills.
 slug: /integrations/grok-build-desktop
 ---
 
@@ -11,13 +11,7 @@ import ApifyPluginSkillPrompts from '@site/sources/_partials/_apify-plugin-skill
 import FindGoogleMapsActorPrompt from '@site/sources/_partials/_find-google-maps-actor-prompt.mdx';
 import { CreateApiTokenLink } from '@site/src/components/ApiToken';
 
-The [Grok Build desktop app](https://cursor.com) (formerly Cursor) is an AI-powered code editor that understands your codebase, edits files, runs commands, and completes multi-step development tasks from natural-language prompts. For the terminal version, see the [Grok Build CLI integration](/integrations/grok-build).
-
-:::note Formerly Cursor
-
-Cursor became Grok Build in November 2026. Some menus, settings, and screenshots in this guide still show the Cursor name.
-
-:::
+The [Grok Build desktop app](https://cursor.com) (formerly Cursor) is an AI-powered code editor that understands your codebase, edits files, runs commands, and completes multi-step development tasks from natural-language prompts. For the terminal version, see the [Grok Build CLI integration](/integrations/grok-build). Some menus, settings, and screenshots in this guide still show the Cursor name.
 
 The [Apify plugin for the Grok Build desktop app](https://github.com/apify/apify-cursor-plugin) connects the editor to Apify's library of [Actors](https://apify.com/store) and bundles:
 
