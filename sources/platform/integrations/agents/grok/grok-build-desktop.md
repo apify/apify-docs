@@ -132,5 +132,5 @@ export APIFY_TOKEN=<YOUR_API_TOKEN>
 ## Resources
 
 - [Apify plugin for the Grok Build desktop app](https://github.com/apify/apify-cursor-plugin) - Source repository and full README with advanced setup notes (Apify CLI install, all auth paths, available MCP tools)
-- [Grok Build desktop app documentation](https://docs.cursor.com) - Official docs for the desktop app
+- [Grok Build desktop app documentation](https://docs.grok.com/build) - Official docs for the desktop app
 - [Apify Store](https://apify.com/store) - Browse Actors you can run from the Grok Build desktop app
