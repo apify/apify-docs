@@ -185,7 +185,7 @@ grok plugin install apify/apify-grok-build-plugin
 
 Sign in from `/mcps`: select the Apify MCP server and press `i`.
 
-Read the full [Grok Build CLI guide](/integrations/grok-build-cli).
+Read the full [Grok Build CLI guide](/integrations/grok-build).
 
 </TabItem>
 <TabItem value="kimi-code" label="Kimi Code">

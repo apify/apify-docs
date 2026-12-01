@@ -2,7 +2,7 @@
 title: Grok Build CLI integration
 sidebar_label: Grok Build CLI
 description: Learn how to install the Apify plugin in the Grok Build CLI to discover, run, and build Actors with the Apify MCP server directly from your terminal.
-slug: /integrations/grok-build-cli
+slug: /integrations/grok-build
 ---
 
 import ThirdPartyDisclaimer from '@site/sources/_partials/_third-party-integration.mdx';

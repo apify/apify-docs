@@ -11,7 +11,7 @@ import ApifyPluginSkillPrompts from '@site/sources/_partials/_apify-plugin-skill
 import FindGoogleMapsActorPrompt from '@site/sources/_partials/_find-google-maps-actor-prompt.mdx';
 import { CreateApiTokenLink } from '@site/src/components/ApiToken';
 
-The [Grok Build desktop app](https://cursor.com) (formerly Cursor) is an AI-powered code editor that understands your codebase, edits files, runs commands, and completes multi-step development tasks from natural-language prompts. For the terminal version, see the [Grok Build CLI integration](/integrations/grok-build-cli).
+The [Grok Build desktop app](https://cursor.com) (formerly Cursor) is an AI-powered code editor that understands your codebase, edits files, runs commands, and completes multi-step development tasks from natural-language prompts. For the terminal version, see the [Grok Build CLI integration](/integrations/grok-build).
 
 :::note Formerly Cursor
 
@@ -126,7 +126,7 @@ export APIFY_TOKEN=<YOUR_API_TOKEN>
 
 ## Related integrations
 
-- [Grok Build CLI integration](/integrations/grok-build-cli) - Install the Apify plugin in the Grok Build terminal tool
+- [Grok Build CLI integration](/integrations/grok-build) - Install the Apify plugin in the Grok Build terminal tool
 - [MCP server integration](/mcp) - Use the Apify MCP server with other clients
 
 ## Resources
