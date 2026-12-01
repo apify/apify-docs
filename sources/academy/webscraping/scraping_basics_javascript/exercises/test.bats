@@ -187,5 +187,5 @@ teardown_file() {
   [[ -f dataset.json ]]
   [[ $(cat dataset.json | jq '. | length') == "5" ]]
   [[ $(cat dataset.json | jq -c '.[0] | keys') == '["title","url","user_score"]' ]]
-  [[ $(cat dataset.json | jq '.[].url') == *"https://www.themoviedb.org/"* ]]
+  [[ $(cat dataset.json | jq '.[].url') == *"https://www.rottentomatoes.com/"* ]]
 }

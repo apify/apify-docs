@@ -14,28 +14,29 @@ async def main() -> None:
         name_cells = context.soup.select('[data-uia="top10-table-row-title"] button')
         for name_cell in name_cells[:5]:
             name = name_cell.text.strip()
-            tmdb_search_url = (
-                f"https://www.themoviedb.org/search?query={quote_plus(name)}"
+            search_url = (
+                f"https://www.rottentomatoes.com/search?search={quote_plus(name)}"
             )
-            requests.append(Request.from_url(tmdb_search_url, label="TMDB_SEARCH"))
+            requests.append(Request.from_url(search_url, label="SEARCH"))
         await context.add_requests(requests)
 
-    @crawler.router.handler("TMDB_SEARCH")
-    async def handle_tmdb_search(context: BeautifulSoupCrawlingContext) -> None:
-        await context.enqueue_links(selector=".results a", label="TMDB", limit=1)
+    @crawler.router.handler("SEARCH")
+    async def handle_search(context: BeautifulSoupCrawlingContext) -> None:
+        await context.enqueue_links(
+            selector='[data-qa="info-name"]', label="DETAIL", limit=1
+        )
 
-    @crawler.router.handler("TMDB")
-    async def handle_tmdb(context: BeautifulSoupCrawlingContext) -> None:
-        score_element = context.soup.select_one(".user_score_chart")
-        title_element = context.soup.select_one(".title a")
-        if score_element and title_element:
-            await context.push_data(
-                {
-                    "url": context.request.url,
-                    "title": title_element.text.strip(),
-                    "user_score": f"{score_element.get('data-percent')}%",
-                }
-            )
+    @crawler.router.handler("DETAIL")
+    async def handle_detail(context: BeautifulSoupCrawlingContext) -> None:
+        title = context.soup.select_one("h1").text.strip()
+        score_element = context.soup.select_one('[slot="audience-score"]')
+        await context.push_data(
+            {
+                "url": context.request.url,
+                "title": title,
+                "user_score": score_element.text.strip() or "?",
+            }
+        )
 
     await crawler.run(["https://www.netflix.com/tudum/top10"])
     await crawler.export_data("dataset.json")
