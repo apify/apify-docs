@@ -58,7 +58,7 @@ INFO  CheerioCrawler: Exporting data
 
 :::tip Build it step by step
 
-If you'd like to learn how to build such a scraper step by step, see the [Using a framework](../../scraping_basics_javascript/12_framework.md) lesson of the [Web scraping basics for JavaScript devs](../../scraping_basics_javascript/index.md) course.
+If you'd like to learn how to build such a scraper step by step, see the [Using a framework](../../scraping_basics_javascript/12_framework.md) lesson of the [Web scraping basics](../../scraping_basics_javascript/index.md) course.
 
 :::
 
