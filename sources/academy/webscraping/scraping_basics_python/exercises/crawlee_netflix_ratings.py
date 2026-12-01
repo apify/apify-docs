@@ -23,7 +23,7 @@ async def main() -> None:
     @crawler.router.handler("SEARCH")
     async def handle_search(context: BeautifulSoupCrawlingContext) -> None:
         await context.enqueue_links(
-            selector='[data-qa="info-name"]', label="DETAIL", limit=1
+            selector="search-page-media-row a", label="DETAIL", limit=1
         )
 
     @crawler.router.handler("DETAIL")

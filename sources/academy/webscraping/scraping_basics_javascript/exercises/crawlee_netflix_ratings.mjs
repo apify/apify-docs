@@ -15,7 +15,7 @@ crawler.router.addDefaultHandler(async ({ $, addRequests }) => {
 });
 
 crawler.router.addHandler('SEARCH', async ({ enqueueLinks }) => {
-  await enqueueLinks({ selector: "[data-qa='info-name']", label: 'DETAIL', limit: 1 });
+  await enqueueLinks({ selector: 'search-page-media-row a', label: 'DETAIL', limit: 1 });
 });
 
 crawler.router.addHandler('DETAIL', async ({ $, request, pushData }) => {
