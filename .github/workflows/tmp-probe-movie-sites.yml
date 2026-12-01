@@ -1,0 +1,41 @@
+name: TEMPORARY probe movie sites
+
+# Throwaway: checks which movie sites answer requests from GitHub Actions runners.
+# Delete before merging.
+
+on:
+    pull_request:
+
+permissions:
+    contents: read
+
+jobs:
+    probe:
+        name: Probe movie sites
+        runs-on: ubuntu-latest
+        steps:
+            -   name: Probe
+                run: |
+                    browser_ua='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+                    probe() {
+                        local name=$1 url=$2 marker=$3
+                        for ua in node "$browser_ua"; do
+                            for attempt in 1 2 3; do
+                                code=$(curl -sS -L -A "$ua" -H 'Accept-Language: en-US,en;q=0.9' -o page.html -w '%{http_code}' "$url" || echo ERR)
+                                if grep -qE "$marker" page.html 2>/dev/null; then found=yes; else found=no; fi
+                                printf '%-14s ua=%-7s try=%s HTTP %s bytes=%-7s marker=%s  %s\n' "$name" "${ua:0:7}" "$attempt" "$code" "$(wc -c < page.html 2>/dev/null)" "$found" "$url"
+                                sleep 2
+                            done
+                        done
+                    }
+                    probe tmdb-search 'https://www.themoviedb.org/search?query=Despicable%20Me%204' 'class="results'
+                    probe rt-search 'https://www.rottentomatoes.com/search?search=Despicable%20Me%204' 'data-qa="info-name"'
+                    probe rt-movie 'https://www.rottentomatoes.com/m/despicable_me_4' 'slot="audience-score"'
+                    probe rt-tv 'https://www.rottentomatoes.com/tv/heartland' 'slot="audience-score"'
+                    probe imdb-search 'https://www.imdb.com/find/?q=Despicable+Me+4' 'href="/title/tt'
+                    probe imdb-title 'https://www.imdb.com/title/tt7510222/' 'hero-rating-bar__aggregate-rating__score'
+                    probe mc-search 'https://www.metacritic.com/search/Despicable%20Me%204/' 'href="/movie/'
+                    probe mc-movie 'https://www.metacritic.com/movie/despicable-me-4/' 'c-siteReviewScore'
+                    probe filmaffinity 'https://www.filmaffinity.com/en/search.php?stext=Despicable+Me+4' 'Filmaffinity'
+                    probe csfd-search 'https://www.csfd.cz/hledat/?q=Despicable+Me+4' 'film-title-name'
+                    probe simkl-search 'https://simkl.com/search/?q=Despicable+Me+4' 'Despicable Me 4'
