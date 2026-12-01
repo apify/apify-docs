@@ -1,0 +1,61 @@
+---
+title: Get your Actor listed in Apify Store
+sidebar_label: Get listed in Apify Store
+description: Get your published Actor listed in Apify Store search. Learn the listing requirements, how to fix failed checks, and how to track listing status.
+slug: /actors/publishing/listing
+sidebar_position: 1
+---
+
+Publishing makes your Actor public, so a person with the link can open and run it. To appear in Apify Store search and recommendations, your Actor also needs to get listed.
+
+## Listing requirements
+
+To get listed in Apify Store, your Actor must pass all the following checks:
+
+| Check | How to pass the check |
+| --- | --- |
+| Actor has a README | Add a [README](/actors/publishing/actor-readme). |
+| Actor has an input schema | Define an [input schema](/actors/development/actor-definition/input-schema). |
+| Actor has an output schema | Define an [output schema](/actors/development/actor-definition/output-schema). |
+| Actor isn't deprecated | Change your [Actor status](/actors/publishing/actor-status) from **Deprecated**. |
+
+### View and fix failed checks
+
+To view the checks your Actor failed:
+
+1. Log in to [Apify Console](https://console.apify.com).
+1. In the left-side panel, go to **Development** > **My Actors**.
+1. From the table, select the Actor and go to the **Publishing** tab.
+1. Select **See what to fix**.
+
+The README and schema checks read your Actor's default build. After you fix one of them, rebuild your Actor. The checks then run again automatically.
+
+## Check the listing status {#listing-status}
+
+To view the listing status of your Actor:
+
+1. Log in to [Apify Console](https://console.apify.com).
+1. In the left-side panel, go to **Development** > **My Actors**.
+1. In the table, check the **Publishing** column.
+
+Each of your Actors has one of the following statuses:
+
+| Status | Description |
+| --- | --- |
+| **Private** | The Actor isn't published. Only you can view and run it. |
+| **Listing pending** | The Actor is published, and the listing checks are running. |
+| **Listed** | The Actor appears in search results in Apify Store. |
+| **Not listed** | The Actor is published but doesn't meet the listing requirements. Only users with the direct link can view and run it. |
+
+### Timing and notifications
+
+The checks start when you publish an Actor and can take up to 3 business days. When your Actor is listed or fails its first check, you get an email and a notification in Apify Console.
+
+If a recheck fails, you don't get notified. You can [check the listing status](#listing-status) of your Actor in Console.
+
+## Troubleshooting
+
+If a check fails after you fixed the cause:
+
+- The checks read only your Actor's default build, so set the default build to the new one. For details, see [Version public Actors](/actors/development/version-public-actors).
+- A failed build doesn't replace the default build. Rebuild your Actor and make sure the build is successful.
