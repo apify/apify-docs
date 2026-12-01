@@ -12,7 +12,7 @@ Unblocker is a proxy service designed to scrape any website - from pages without
 
 This makes it a good choice for accessing websites with advanced bot protection while keeping your scraping code simple.
 
-Pricing is based on Unblocker units, which are separate from [compute units](/actors/running/usage-and-resources/compute-units). Each successful request costs 1, 5, or 10 units, depending on how difficult the website is to unblock. For details, see [Pricing](#pricing).
+Pricing is based on Unblocker units, which are separate from [compute units](/actors/running/usage-and-resources/compute-units). The number of units per request depends on how difficult the website is to unblock. For details, see [Pricing](#pricing).
 
 ## Connect to Unblocker
 
@@ -74,7 +74,7 @@ If you need requests to come from a specific country, specify the `country` [use
 
 :::tip Let Unblocker decide
 
-Only set a country when your use case requires it (for example, geo-restricted content). Setting a country limits the pool of available IP addresses and can reduce how effectively Unblocker bypasses anti-bot protection. It also skips the fastest unblocking method, so each request costs at least 5 units.
+Only set a country when your use case requires it (for example, geo-restricted content). Setting a country limits the pool of available IP addresses and can reduce how effectively Unblocker bypasses anti-bot protection.
 
 :::
 
@@ -128,6 +128,8 @@ Each successful request costs units based on its difficulty:
 | High | 10 | The website needs a real browser to load. |
 
 Unblocker always starts with the cheapest method and switches to a more powerful one only when the website blocks the request, so you pay for the least that works. If Unblocker can't get a response from the website, you aren't charged.
+
+If you set a `country`, Unblocker skips the cheapest method, so each request costs at least 5 units.
 
 To see what a request cost, check the `x-apify-unblocker-units` response header. Each successful response includes it with the number of units the request used.
 
