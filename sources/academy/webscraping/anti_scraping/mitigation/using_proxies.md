@@ -152,9 +152,9 @@ const crawler = new CheerioCrawler({ proxyConfiguration });
 // ...
 ```
 
-Notice that we didn't provide it a list of proxy URLs. Apify Proxy serves as our proxy pool, and because we didn't specify any `groups`, it uses all proxy groups available to our account, limited to IP addresses from the US.
+Notice that we didn't provide it a list of proxy URLs. Apify Proxy serves as the proxy pool. It defaults to datacenter IP addresses, which are the fastest and most affordable, but also the most likely to be blocked by anti-scraping protections. Setting `countryCode` to `US` limits the IP addresses to US ones. If they get blocked, you can switch to more expensive types of proxies, such as [residential proxies](/proxy/residential-proxy) or the Apify [Unblocker](/proxy/unblocker).
 
-On the Apify platform, the SDK finds your credentials on its own. When you run the scraper locally, set the `APIFY_TOKEN` or `APIFY_PROXY_PASSWORD` environment variable first. Without them, the SDK only logs a warning, and the requests start failing with `407 Proxy Authentication Required`.
+On the Apify platform, the SDK finds your credentials on its own. When you run the scraper locally, set the `APIFY_TOKEN` or `APIFY_PROXY_PASSWORD` environment variable first. Without them, the SDK logs a warning, and your requests won't go through Apify Proxy.
 
 ## Next up {#next}
 
