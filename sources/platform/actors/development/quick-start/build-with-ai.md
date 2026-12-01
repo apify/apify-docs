@@ -90,7 +90,7 @@ We have prepared the [Apify MCP server configuration](https://mcp.apify.com/), w
 :::
 
 <Tabs>
-<TabItem value="cursor" label="Grok Build desktop app (formerly Cursor)">
+<TabItem value="cursor" label="Grok Build desktop app">
 
 To add Apify MCP server to the Grok Build desktop app (formerly Cursor) manually:
 
