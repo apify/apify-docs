@@ -109,12 +109,12 @@ See [Installation](#installation) below for setup. For deeper reference, the Cam
 
 ## Installation
 
-Each connector release publishes two artifacts on the [GitHub Releases page](https://github.com/apify/apify-camunda-integration/releases):
+Each connector release publishes two artifacts on the [GitHub Releases](https://github.com/apify/apify-camunda-integration/releases):
 
 | Artifact | What it is | Where it goes |
 | --- | --- | --- |
 | `apify-camunda-connector-<version>-c8.8.jar` / `-c8.9.jar` / `-c8.10.jar` | The shaded connector runtime JAR (includes all dependencies), one per Camunda minor | Download the suffix matching your Camunda minor (`-c8.8`, `-c8.9`, or `-c8.10`) and drop it on the connectors runtime classpath - see [Run the connectors runtime](#run-the-connectors-runtime) |
-| `apify-camunda-connector-element-templates-<version>.zip` | All five element template JSONs | Upload to your Camunda **Web Modeler** project (**Camunda Hub** on 8.10), or place into the `resources/element-templates/` directory of **Desktop Modeler** |
+| `apify-camunda-connector-element-templates-<version>.zip` | All five element template JSONs | Upload to your Camunda Web Modeler project (Camunda Hub on 8.10), or place into the `resources/element-templates/` directory of Desktop Modeler |
 
 Use the latest release. Every release includes a JAR for each supported Camunda minor.
 
@@ -144,7 +144,7 @@ The connector also needs to know where your cluster is and how to authenticate. 
 
 #### Self-Managed
 
-You run Zeebe and the connectors runtime yourself. Point the runtime at your cluster's Zeebe gateway (gRPC) and orchestration REST API, and supply its authentication. The example below uses OIDC (Keycloak) and includes the Apify token as an environment variable:
+You run Zeebe and the connectors runtime yourself. Point the runtime at your cluster's Zeebe gateway (gRPC) and orchestration REST API, and supply its authentication. The example below uses OpenID Connect (OIDC) with Keycloak and includes the Apify token as an environment variable:
 
 ```bash
 docker run --rm --name apify-connectors \
@@ -167,13 +167,13 @@ docker run --rm --name apify-connectors \
 
 Placeholder examples for common self-hosted setups:
 
-- `<zeebe-host>`: Zeebe gRPC host, e.g. `orchestration`.
-- `<orchestration-host>`: Orchestration REST host, e.g. `orchestration`.
-- `<keycloak-host>`: OIDC token host, e.g. `host.docker.internal`.
-- `<camunda-network>`: Docker network name, e.g. `camunda-89_camunda-platform` (the 8.10 compose files name it `camunda-platform`).
-- `<client-id>`: OIDC client ID, e.g. `connectors`.
-- `<client-secret>`: OIDC client secret, e.g. `demo-connectors-secret`.
-- `<apify-token>`: Apify API token, e.g. `apify_api_xxxx`.
+- `<zeebe-host>`: Zeebe gRPC host, e.g. `orchestration`
+- `<orchestration-host>`: Orchestration REST host, e.g. `orchestration`
+- `<keycloak-host>`: OIDC token host, e.g. `host.docker.internal`
+- `<camunda-network>`: Docker network name, e.g. `camunda-89_camunda-platform` (the 8.10 compose files name it `camunda-platform`)
+- `<client-id>`: OIDC client ID, e.g. `connectors`
+- `<client-secret>`: OIDC client secret, e.g. `demo-connectors-secret`
+- `<apify-token>`: Apify API token, e.g. `apify_api_xxxx`
 
 In most Self-Managed deployments, run the connectors runtime in the same Docker Compose or Helm release as the rest of Camunda.
 
@@ -216,8 +216,8 @@ If your templates reference `{{secrets.APIFY_TOKEN}}` (recommended over hardcodi
 
 The template always references the secret as `{{secrets.APIFY_TOKEN}}` - the prefix never appears there. The runtime adds it when resolving the value:
 
-- **8.9 and 8.10** apply a default `SECRET_` prefix, so `{{secrets.APIFY_TOKEN}}` resolves against `SECRET_APIFY_TOKEN`.
-- **8.8** has no prefix, so it resolves against `APIFY_TOKEN`.
+- 8.9 and 8.10 apply a default `SECRET_` prefix, so `{{secrets.APIFY_TOKEN}}` resolves against `SECRET_APIFY_TOKEN`.
+- 8.8 has no prefix, so it resolves against `APIFY_TOKEN`.
 
 From 8.10, a secret only resolves in a field that references it directly in the deployed BPMN. Type `{{secrets.APIFY_TOKEN}}` into the **Apify API token** field itself; a placeholder passed in through a process variable no longer resolves. See the [Camunda 8.10 announcements](https://docs.camunda.io/docs/reference/announcements-release-notes/8100/8100-announcements/).
 
@@ -241,7 +241,7 @@ See [Host custom connectors](https://docs.camunda.io/docs/guides/host-custom-con
 The connectors runtime must be reachable from the public internet so Apify can deliver webhook events to it.
 
 - Production: expose the runtime through your ingress, reverse proxy, or load balancer with a stable HTTPS URL.
-- Local development: use a tunneling tool like [ngrok](https://ngrok.com/) pointed at the **host port you published** (e.g. `ngrok http 8086` for the `-p 8086:8080` mapping above, not the container's internal `8080`), and paste the public tunnel URL into the **Camunda webhook URL** field on each inbound template.
+- Local development: use a tunneling tool like [ngrok](https://ngrok.com/) pointed at the _host port you published_ (e.g. `ngrok http 8086` for the `-p 8086:8080` mapping above, not the container's internal `8080`), and paste the public tunnel URL into the **Camunda webhook URL** field on each inbound template.
 
 Whichever address you choose, paste it into the **Camunda webhook URL** field on each inbound template. The connector takes care of registering and removing the Apify-side webhook automatically on BPMN deploy and undeploy. See [Configure the Camunda webhook URL](#configure-the-camunda-webhook-url) below for more on this field.
 
@@ -260,7 +260,7 @@ To learn where to find the Actor, task, or dataset IDs in Apify Console, see [Fi
 
 :::note FEEL expressions
 
-A leading `=` in a value denotes a FEEL expression. For example, `=runResult.data.id` means "evaluate the FEEL expression `runResult.data.id`".
+A leading `=` in a value denotes a Friendly Enough Expression Language (FEEL) expression. For example, `=runResult.data.id` means "evaluate the FEEL expression `runResult.data.id`".
 
 :::
 
@@ -434,7 +434,7 @@ graph LR
 
 #### Find the URL
 
-The URL is the public address of **your connectors runtime** - the one hosting the Apify JAR (see [Installation](#installation)). Apify POSTs event payloads to that URL.
+The URL is the public address of _your_ connectors runtime - the one hosting the Apify JAR (see [Installation](#installation)). Apify POSTs event payloads to that URL.
 
 Self-Managed or Hybrid: Use the public URL of your connectors-runtime reverse proxy or ingress (the host serving the `/inbound/*` endpoints). If you set a `contextPath` in your Helm chart or deployment config, include it in the URL. See [Use connectors in hybrid mode](https://docs.camunda.io/docs/components/connectors/use-connectors-in-hybrid-mode/) for hybrid setup details.
 
@@ -471,8 +471,8 @@ Inbound connectors that resume an in-flight process - message start event, inter
 
 A _correlation key_ is a value present in both:
 
-- A process variable (typically: `runResult.data.id` on the process side), and
-- The webhook payload (typically: `connectorData.runId` on the payload side).
+- A process variable (typically: `runResult.data.id` on the process side)
+- The webhook payload (typically: `connectorData.runId` on the payload side)
 
 The two values must match exactly. If they do not, the event is silently ignored.
 
@@ -649,8 +649,8 @@ graph LR
 
 When to use:
 
-- Long-running Actor (async execution) where you want to wait without blocking process engine resources - see [Async execution with parallel gateway](#async-execution-with-parallel-gateway) for the full implementation
-- Running tasks in parallel while waiting for a scrape to complete
+- Run long-running Actors asynchronously without blocking process engine resources - see [Async execution with parallel gateway](#async-execution-with-parallel-gateway) for the full implementation
+- Run tasks in parallel while waiting for a scrape to complete
 
 Configuration: Uses the [common inbound fields](#common-fields), plus:
 
@@ -913,7 +913,7 @@ graph LR
 
 Steps:
 
-1. Run Actor (async):
+1. Start the run asynchronously:
     - Select `Run Actor` or `Run task`
     - Set **Wait for Finish** to `false`
     - Save the response to a result variable (e.g. `runResult`)
@@ -986,7 +986,7 @@ Find the Actor or task identifier in either of these locations:
 
 #### Actor IDs in dynamic workflows
 
-Names are recommended for identifiers you type by hand. In dynamic workflows the identifier often comes from previous step data - a run result or webhook payload (e.g. `connectorData.actorId`). That value is an ID, which the connector still accepts and resolves automatically.
+Use names for identifiers you type by hand. In dynamic workflows the identifier often comes from previous step data - a run result or webhook payload (e.g. `connectorData.actorId`). That value is an ID, which the connector still accepts and resolves automatically.
 
 #### Find dataset IDs
 
@@ -998,7 +998,7 @@ The connector templates accept two distinct syntaxes that look similar but are e
 
 #### FEEL expressions
 
-FEEL expressions (prefix: `=`) are evaluated by the Zeebe engine before the connector runs. The leading `=` tells the engine to parse the field as FEEL (Friendly Enough Expression Language) and resolve it to a concrete value. Use FEEL to reference process variables, filter events, or build output mappings.
+FEEL expressions (prefix: `=`) are evaluated by the Zeebe engine before the connector runs. The leading `=` tells the engine to parse the field as FEEL and resolve it to a concrete value. Use FEEL to reference process variables, filter events, or build output mappings.
 
 | FEEL expression | Use case |
 | ------------ | ---------- |
