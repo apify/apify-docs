@@ -6,15 +6,18 @@ teardown() {
   rm -rf products.json storage dataset.json
 }
 
-# Like bats' run, but retries up to 3 times if the command fails with HTTP 429
+# Like bats' run, but retries up to 3 times if the output shows the site blocked
+# or rate-limited us (HTTP 403 or 429). Crawlee logs these and still exits 0, so
+# the exit status alone can't tell.
 run_retry() {
   local attempt
+  local blocked='HTTP 4(03|29)|4(03|29) (Forbidden|Too Many Requests|status code)|status code 4(03|29)'
   for attempt in 1 2 3; do
     run "$@"
-    if (( status == 0 )) || [[ "$output" != *429* ]]; then
+    if ! [[ "$output" =~ $blocked ]]; then
       return 0
     fi
-    echo "Attempt $attempt got HTTP 429, retrying..." >&2
+    echo "Attempt $attempt got HTTP 403 or 429, retrying..." >&2
     sleep $(( attempt * 10 ))
   done
 }
