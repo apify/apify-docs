@@ -70,25 +70,24 @@ Free proxies are often slow or offline, so expect some of them to fail. They're 
 
 :::
 
-Next, we'll need to set up a [`ProxyConfiguration`](https://crawlee.dev/js/api/core/class/ProxyConfiguration), configure it with our custom proxies, and pass it into our crawler's options. Change the beginning of `proxies.js` like so, and keep the rest of the code as it is:
+Next, we'll need to set up a [`ProxyConfiguration`](https://crawlee.dev/js/api/core/class/ProxyConfiguration), give it our custom proxies, and pass it into our crawler's options. See the following code for how to change the beginning of `proxies.js`:
 
 ```js
 // highlight-next-line
 import { CheerioCrawler, ProxyConfiguration } from 'crawlee';
 
-// highlight-start
 const proxyConfiguration = new ProxyConfiguration({
     proxyUrls: ['http://192.0.2.10:3128', 'http://198.51.100.20:8080', 'http://203.0.113.30:3128'],
 });
+// highlight-next-line
 const crawler = new CheerioCrawler({ proxyConfiguration });
-// highlight-end
 
 // ...
 ```
 
-Awesome, so there's our proxy pool! The addresses above are placeholders, so replace them with proxies you got from the proxy scraper. Usually, a proxy pool is much larger than this; however, a three-proxy pool is totally fine for tutorial purposes.
+We have a proxy pool! The addresses above are placeholders, so replace them with the proxies you got from the proxy scraper. Usually, a proxy pool is much larger than this, but a three-proxy pool should be okay for tutorial purposes.
 
-That's it! The crawler will now automatically rotate through the proxies we provided in the `proxyUrls` option.
+The crawler will now automatically rotate through the proxies we provided in the `proxyUrls` option.
 
 ## A bit about debugging proxies {#debugging-proxies}
 
