@@ -62,7 +62,13 @@ If you'd like to learn how to build such a scraper step by step, see the [Using 
 
 :::
 
-In order to implement a proxy pool, we will first need some proxies. We'll quickly use the free [proxy scraper](https://apify.com/mstephen190/proxy-scraper) on the Apify platform to get a list of free public proxies. Free proxies are often slow or offline, so expect some of them to fail. They're also a security risk: whoever runs a proxy can see every site you visit through it, and can read or change any plain-HTTP traffic. Don't send anything sensitive through free proxies.
+In order to implement a proxy pool, we will first need some proxies. We'll try the free [Fast proxy tester and scraper](https://apify.com/mstephen190/proxy-scraper) Actor from Apify Store to get a list of free public proxies.
+
+:::caution Free proxies
+
+Free proxies are often slow or offline, so expect some of them to fail. They're also a security risk: whoever runs a proxy can see every site you visit through it, and can read or change any plain-HTTP traffic. Don't send anything sensitive through free proxies.
+
+:::
 
 Next, we'll need to set up a [`ProxyConfiguration`](https://crawlee.dev/js/api/core/class/ProxyConfiguration), configure it with our custom proxies, and pass it into our crawler's options. Change the beginning of `proxies.js` like so, and keep the rest of the code as it is:
 
