@@ -18,7 +18,7 @@ This page covers:
 
 :::note Build with AI
 
-Looking to use AI coding assistants (Claude Code, Grok Build, GitHub Copilot) to help you develop Actors? See [Build Actors with AI](/actors/development/quick-start/build-with-ai).
+Looking to use AI coding assistants (Claude Code, Grok Build (formerly Cursor), GitHub Copilot) to help you develop Actors? See [Build Actors with AI](/actors/development/quick-start/build-with-ai).
 
 :::
 

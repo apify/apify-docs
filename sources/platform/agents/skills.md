@@ -22,7 +22,7 @@ To install the skills on their own, for an agent without a plugin or alongside a
 npx skills add apify/agent-skills
 ```
 
-The skills work in Claude Code, Grok Build, Windsurf, Codex, and Gemini CLI. Run the command again to pick up new skill versions.
+The skills work in Claude Code, Grok Build (formerly Cursor), Windsurf, Codex, and Gemini CLI. Run the command again to pick up new skill versions.
 
 In Claude Code, you can also add the skills marketplace and install skills one at a time:
 

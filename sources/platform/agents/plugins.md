@@ -102,7 +102,7 @@ In the Codex CLI:
 The CLI opens the Apify sign-in the first time it calls a tool that needs authentication, such as running an Actor. Read the full [Codex app guide](/integrations/codex-app) or [Codex CLI guide](/integrations/codex-cli).
 
 </TabItem>
-<TabItem value="cursor" label="Grok Build desktop app">
+<TabItem value="cursor" label="Grok Build desktop app (formerly Cursor)">
 
 1. In the Grok Build desktop app agent chat, run:
 

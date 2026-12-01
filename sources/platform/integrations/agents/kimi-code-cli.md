@@ -174,7 +174,7 @@ Install the Apify CLI with `npm install -g apify-cli` before using the `apify-ac
 
 - [MCP server integration](/mcp) - Use the Apify MCP server with other clients
 - [Claude Code CLI integration](/integrations/claude-code-cli) - The equivalent plugin for Claude Code
-- [Grok Build desktop app integration](/integrations/grok-build-desktop) - The Apify plugin for the Grok Build desktop app, formerly Cursor
+- [Grok Build desktop app integration](/integrations/grok-build-desktop) - The Apify plugin for the Grok Build desktop app (formerly Cursor)
 
 ## Resources
 
