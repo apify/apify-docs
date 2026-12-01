@@ -33,11 +33,11 @@ The OpenClaw, Hermes Agent, and Kilo Code plugins work differently. Instead of c
 | :--- | :---: | :---: | :---: | :--- |
 | Claude Code | Yes | Yes | Yes | [`apify/apify-claude-code-plugin`](https://github.com/apify/apify-claude-code-plugin) |
 | Codex (app and CLI) | Yes | Yes | No | [`apify/apify-codex-plugin`](https://github.com/apify/apify-codex-plugin) |
-| Cursor | Yes | Yes | Yes | [`apify/apify-cursor-plugin`](https://github.com/apify/apify-cursor-plugin) |
+| Grok Build desktop app (formerly Cursor) | Yes | Yes | Yes | [`apify/apify-cursor-plugin`](https://github.com/apify/apify-cursor-plugin) |
 | Antigravity (app and CLI) | Yes | Yes | Yes | [`apify/apify-antigravity-plugin`](https://github.com/apify/apify-antigravity-plugin) |
 | GitHub Copilot and VS Code | Yes | Yes | Yes | [`apify/apify-github-copilot-plugin`](https://github.com/apify/apify-github-copilot-plugin) |
 | OpenCode | Yes | Yes | Yes | [`opencode-apify`](https://github.com/apify/apify-opencode-plugin) |
-| Grok Build | Yes | Yes | Yes | [`apify/apify-grok-build-plugin`](https://github.com/apify/apify-grok-build-plugin) |
+| Grok Build CLI | Yes | Yes | Yes | [`apify/apify-grok-build-plugin`](https://github.com/apify/apify-grok-build-plugin) |
 | Kimi Code | Yes | Yes | No | [`apify/apify-kimi-code-plugin`](https://github.com/apify/apify-kimi-code-plugin) |
 | Qoder and Qwen Code | Yes | Yes | Yes | [`apify/apify-qoder-plugin`](https://github.com/apify/apify-qoder-plugin) |
 | DeepSeek Harness | Yes | Yes | No | [`dsh-apify-plugin`](https://github.com/apify/apify-deepseek-harness-plugin) |
@@ -102,19 +102,19 @@ In the Codex CLI:
 The CLI opens the Apify sign-in the first time it calls a tool that needs authentication, such as running an Actor. Read the full [Codex app guide](/integrations/codex-app) or [Codex CLI guide](/integrations/codex-cli).
 
 </TabItem>
-<TabItem value="cursor" label="Cursor">
+<TabItem value="cursor" label="Grok Build desktop app">
 
-1. In the Cursor agent chat, run:
+1. In the Grok Build desktop app agent chat, run:
 
     ```text
     /add-plugin apify
     ```
 
-    You can also search for `Apify` under **Plugins** in Cursor Settings, or install it from the [Cursor Marketplace](https://cursor.com/marketplace/apify).
+    You can also search for `Apify` under **Plugins** in the app settings, or install it from the [plugin marketplace](https://cursor.com/marketplace/apify).
 
-1. In Cursor Settings, open **Tools & MCPs**, select **Connect** on the **Apify MCP** server, and complete the Apify sign-in in your browser.
+1. In the app settings, open **Tools & MCPs**, select **Connect** on the **Apify MCP** server, and complete the Apify sign-in in your browser.
 
-Read the full [Cursor guide](/integrations/cursor).
+Read the full [Grok Build desktop app guide](/integrations/grok-build-desktop).
 
 </TabItem>
 <TabItem value="antigravity" label="Antigravity">
@@ -175,7 +175,7 @@ VS Code installs the same plugin as GitHub Copilot. Read the full [VS Code guide
 Read the full [OpenCode guide](/integrations/opencode).
 
 </TabItem>
-<TabItem value="grok-build" label="Grok Build">
+<TabItem value="grok-build" label="Grok Build CLI">
 
 Install the plugin from its repository:
 
@@ -185,7 +185,7 @@ grok plugin install apify/apify-grok-build-plugin
 
 Sign in from `/mcps`: select the Apify MCP server and press `i`.
 
-Read the full [Grok Build guide](/integrations/grok-build).
+Read the full [Grok Build CLI guide](/integrations/grok-build-cli).
 
 </TabItem>
 <TabItem value="kimi-code" label="Kimi Code">

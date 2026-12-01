@@ -55,7 +55,7 @@ The [Apify MCP Proxy](/integrations/mcp-connectors) is the component of the Apif
 
 ## Apify MCP server
 
-The [Apify MCP server](/mcp) is the server that exposes Actors as tools over the Model Context Protocol, so AI assistants and agents can discover and run them. Clients such as Claude, ChatGPT, and Cursor connect to it and call Actors as part of a conversation, without custom integration code.
+The [Apify MCP server](/mcp) is the server that exposes Actors as tools over the Model Context Protocol, so AI assistants and agents can discover and run them. Clients such as Claude, ChatGPT, and Grok Build connect to it and call Actors as part of a conversation, without custom integration code.
 
 ## Apify Proxy
 

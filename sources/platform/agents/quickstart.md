@@ -28,7 +28,7 @@ The [Apify MCP server](/mcp) connects your agent to the Apify platform via the [
 
 If you don't have an Apify account yet, connect to `https://mcp.apify.com/?tools=search-actors,fetch-actor-details,search-apify-docs,fetch-apify-docs`. These tools search Actors and the documentation without an API token, but can't run Actors. For details, see [using the MCP server without an account](/mcp#use-without-an-account).
 
-To connect a client that supports remote MCP servers, such as Claude Code, Cursor, VS Code, or GitHub Copilot, to `https://mcp.apify.com`:
+To connect a client that supports remote MCP servers, such as Claude Code, Grok Build, VS Code, or GitHub Copilot, to `https://mcp.apify.com`:
 
 1. Add the following to your MCP client's configuration:
 
