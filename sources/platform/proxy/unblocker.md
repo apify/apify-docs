@@ -123,13 +123,13 @@ Each successful request costs units based on its difficulty:
 
 | Difficulty | Units per request | When it applies |
 | --- | --- | --- |
-| Low | 1 | The website responds to a fast, browser-like request. |
-| Medium | 5 | The website needs stronger unblocking, but no browser. |
+| Low | 2 | The website responds to a fast, browser-like request. |
+| Medium | 6 | The website needs stronger unblocking, but no browser. |
 | High | 10 | The website needs a real browser to load. |
 
 Unblocker always starts with the cheapest method and switches to a more powerful one only when the website blocks the request, so you pay for the least that works. If Unblocker can't get a response from the website, you aren't charged.
 
-If you set a `country`, Unblocker skips the cheapest method, so each request costs at least 5 units.
+If you set a `country`, Unblocker skips the cheapest method, so each request costs at least 6 units.
 
 To see what a request cost, check the `x-apify-unblocker-units` response header. Each successful response includes it with the number of units the request used.
 
