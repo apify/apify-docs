@@ -136,7 +136,7 @@ INFO  CheerioCrawler: Product detail page: https://warehouse-theme-metal.myshopi
 
 These logs confirm that our proxies are being used and rotated successfully by Crawlee, and can also be used to debug slow or broken proxies.
 
-## Using Apify Proxy {#higher-level-proxy-scraping}
+## Switch to Apify Proxy
 
 The Apify SDK, which builds on Crawlee, integrates with [Apify Proxy](https://apify.com/proxy), a service that provides access to pools of both residential and datacenter IP addresses. A `proxyConfiguration` using Apify Proxy needs the `apify` package, which doesn't come with `crawlee`, so install it first with `npm install apify`. Then the configuration might look something like this:
 
