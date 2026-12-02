@@ -3,6 +3,7 @@ title: Using a scraping framework with Node.js
 sidebar_label: Using a framework
 description: Lesson about building a Node.js application for watching prices. Using the Crawlee framework to simplify creating a scraper.
 slug: /scraping-basics-javascript/framework
+pagination: true
 ---
 
 import CodeBlock from '@theme/CodeBlock';
@@ -419,9 +420,9 @@ If you export the dataset as JSON, it should look something like this:
 
 ### Use Crawlee to find the user scores of popular Netflix titles
 
-The [Global Top 10](https://www.netflix.com/tudum/top10) page has tables listing popular Netflix titles worldwide. Scrape the first 5 title names from this page, search for each title on [TMDb](https://www.themoviedb.org/). Assume the first search result is correct and retrieve the title's user score. Each item you push to Crawlee's default dataset should include the following data:
+The [Global Top 10](https://www.netflix.com/tudum/top10) page has tables listing popular Netflix titles worldwide. Scrape the first 5 title names from this page, search for each title on [Rotten Tomatoes](https://www.rottentomatoes.com/). Assume the first search result is correct and retrieve the title's audience score. If a title has no audience score yet, use `?` instead. Each item you push to Crawlee's default dataset should include the following data:
 
-- URL of the title's TMDb page
+- URL of the title's Rotten Tomatoes page
 - Title
 - User score
 
@@ -431,32 +432,32 @@ If you export the dataset as JSON, it should look something like this:
 ```json
 [
   {
-    "url": "https://www.themoviedb.org/movie/1290417-thrash",
-    "title": "Thrash",
-    "user_score": "59%"
+    "url": "https://www.rottentomatoes.com/m/guarding_stars",
+    "title": "Guarding Stars",
+    "user_score": "69%"
   },
   {
-    "url": "https://www.themoviedb.org/movie/1629369-the-truth-and-tragedy-of-moriah-wilson",
-    "title": "The Truth and Tragedy of Moriah Wilson",
-    "user_score": "71%"
+    "url": "https://www.rottentomatoes.com/m/heartland_2026",
+    "title": "Heartland",
+    "user_score": "56%"
   },
   {
-    "url": "https://www.themoviedb.org/movie/1234731-anaconda",
-    "title": "Anaconda",
-    "user_score": "59%"
+    "url": "https://www.rottentomatoes.com/m/russell_brand_open_secret",
+    "title": "Russell Brand: Open Secret",
+    "user_score": "?"
   },
   ...
 ]
 ```
 
-To scrape TMDb data, you need to construct a `Request` object with the appropriate search URL for each title name. The following code snippet gives you an idea of how to do this:
+To scrape Rotten Tomatoes data, you need to construct a `Request` object with the appropriate search URL for each title name. The following code snippet gives you an idea of how to do this:
 
 ```js
 import { CheerioCrawler, Request } from 'crawlee';
 import { escape } from 'node:querystring';
 
-const tmdbSearchUrl = `https://www.themoviedb.org/search?query=${escape(name)}`;
-const request = new Request({ url: tmdbSearchUrl, label: 'TMDB_SEARCH' });
+const searchUrl = `https://www.rottentomatoes.com/search?search=${escape(name)}`;
+const request = new Request({ url: searchUrl, label: 'SEARCH' });
 ```
 
 Then use the `addRequests()` function to instruct Crawlee that it should follow an array of these manually constructed requests:
@@ -470,7 +471,7 @@ crawler.router.addDefaultHandler(async ({ $, addRequests }) => {
 
 :::tip Need a nudge?
 
-When navigating to the first TMDb search result, you might find it helpful to know that `enqueueLinks()` accepts a `limit` option, letting you specify the max number of HTTP requests to enqueue.
+When navigating to the first Rotten Tomatoes search result, you might find it helpful to know that `enqueueLinks()` accepts a `limit` option, letting you specify the max number of HTTP requests to enqueue.
 
 :::
 

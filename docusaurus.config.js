@@ -118,7 +118,6 @@ module.exports = {
                     // so let's just disable showing author and last modification
                     showLastUpdateAuthor: false,
                     showLastUpdateTime: false,
-                    editUrl: 'https://github.com/apify/apify-docs/edit/master/',
                     path: './sources/platform',
                     routeBasePath: '/',
                     sidebarPath: require.resolve('./sources/platform/sidebars.js'),
@@ -144,7 +143,6 @@ module.exports = {
                 // so let's just disable showing author and last modification
                 showLastUpdateAuthor: false,
                 showLastUpdateTime: false,
-                editUrl: 'https://github.com/apify/apify-docs/edit/master/',
                 sidebarPath: require.resolve('./sources/academy/sidebars.js'),
             },
         ],
@@ -249,13 +247,7 @@ module.exports = {
                 },
             },
         ],
-        [
-            resolve(__dirname, 'src/plugins/docusaurus-plugin-segment'),
-            {
-                writeKey: process.env.SEGMENT_TOKEN,
-                allowedInDev: false,
-            },
-        ],
+        resolve(__dirname, 'src/plugins/docusaurus-plugin-segment'),
         resolve(__dirname, 'src/plugins/docusaurus-plugin-preview-meta'),
         () => ({
             name: 'webpack-loader-fix',
@@ -357,6 +349,10 @@ module.exports = {
                             route: '/platform/**',
                             categoryName: 'Platform documentation',
                         },
+                        {
+                            route: '/glossary',
+                            categoryName: 'Glossary',
+                        },
                     ],
                     // Expand <Tabs> and fix Prism code language tags before HTML→markdown conversion
                     beforeDefaultRehypePlugins: [rehypeExpandTabs, rehypeFixCodeLanguage],
@@ -388,7 +384,10 @@ module.exports = {
         parseFrontMatter: async (params) => {
             const result = await params.defaultParseFrontMatter(params);
 
-            if (result.frontMatter.api || result.content.startsWith('<span class="openapi-clients-box">')) {
+            const isPartial = params.filePath.split('/').pop()[0] === '_';
+
+            // Prev/next buttons are off by default, pages opt in with `pagination: true`
+            if (!isPartial && !result.frontMatter.pagination) {
                 result.frontMatter.pagination_next = null;
                 result.frontMatter.pagination_prev = null;
             }
@@ -396,8 +395,6 @@ module.exports = {
             if (result.frontMatter.id === 'apify-api') {
                 result.frontMatter.slug = '/';
             }
-
-            const isPartial = params.filePath.split('/').pop()[0] === '_';
 
             if (!isPartial) {
                 const ogImageURL = new URL('https://apify.com/og-image/docs-article');
@@ -559,6 +556,7 @@ module.exports = {
     staticDirectories: ['apify-docs-theme/static', 'static'],
     customFields: {
         ...(config.customFields ?? []),
+        segmentWriteKey: process.env.SEGMENT_TOKEN,
     },
     clientModules: ['./clientModule.js'],
 };

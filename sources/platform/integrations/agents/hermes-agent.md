@@ -7,6 +7,7 @@ toc_min_heading_level: 2
 ---
 
 import ThirdPartyDisclaimer from '@site/sources/_partials/_third-party-integration.mdx';
+import { CreateApiTokenLink } from '@site/src/components/ApiToken';
 
 [Hermes Agent](https://hermes-agent.nousresearch.com) is an open-source autonomous AI agent from [Nous Research](https://nousresearch.com/). The Apify plugin for Hermes Agent gives your agent access to thousands of pre-built AI tools, called Actors. The plugin comes with three tools: `apify_discover`, `apify_start`, and `apify_collect`, which your agent can use autonomously.
 
@@ -19,7 +20,7 @@ For more details about Hermes Agent, refer to the [official documentation](https
 Before integrating Apify with Hermes Agent, you'll need:
 
 - _An Apify account_ - If you don't have one, [sign up here](https://console.apify.com/sign-up).
-- _Apify API token_ - Get your token from the **API & Integrations** section in [Apify Console](https://console.apify.com/settings/integrations?utm_source=hermes-agent&utm_medium=integrations).
+- _Apify API token_ - <CreateApiTokenLink />
 - _Hermes Agent_ - Version 0.18.1 or later. Install the CLI from the [official documentation](https://hermes-agent.nousresearch.com/docs).
 - _Python 3.11 to 3.13_ - Required to install the plugin.
 
@@ -42,7 +43,7 @@ Run the setup command to save your Apify API token:
 hermes apify-setup
 ```
 
-This prompts for your `APIFY_API_TOKEN`, saves it to `~/.hermes/.env`, and enables the `apify` toolset for the CLI. You can find your token in the **API & Integrations** section of [Apify Console](https://console.apify.com/settings/integrations?utm_source=hermes-agent&utm_medium=integrations).
+This prompts for your `APIFY_API_TOKEN`, saves it to `~/.hermes/.env`, and enables the `apify` toolset for the CLI.
 
 To skip the interactive prompt, pass the token directly:
 
@@ -78,7 +79,7 @@ Actor IDs accept either the unique ID or the `username~actor-name` format (for e
 
 Once the plugin is set up, your Hermes Agent can:
 
-- _Search for Actors_ - Ask the agent to find an Actor to add to its AI tools. Actors can be scrapers, lead generation tools, or any other kind of tool - for example, try asking it to `find me an Actor to scrape Instagram` and it discovers the right one from [Apify Store](https://apify.com/store).
+- _Search for Actors_ - Ask the agent to find an Actor to add to its AI tools. Actors can be scrapers, lead generation tools, or any other kind of tool - for example, try asking it to "find me an Actor to scrape Instagram" and it discovers the right one from [Apify Store](https://apify.com/store).
 - _Inspect input requirements_ - Fetch an Actor's input schema and README with `apify_discover` before starting a run, so the agent knows exactly what input to provide.
 - _Extract data from any website_ - Scrapers are just one category of Actor. The agent can extract data from Google Search, Instagram, TikTok, YouTube, Google Maps, e-commerce sites, and more.
 - _Batch multiple targets_ - Start up to 10 Actor runs in a single `apify_start` call and collect all results together with `apify_collect`.
@@ -106,7 +107,7 @@ Actor execution time varies depending on the task complexity. `apify_collect` re
 ### Authentication errors
 
 - _Check your API token_ - Verify `APIFY_API_TOKEN` is set in `~/.hermes/.env`. Re-run `hermes apify-setup` to update it.
-- _Get a new token_ - Find or generate one in the **API & Integrations** section of [Apify Console](https://console.apify.com/settings/integrations?utm_source=hermes-agent&utm_medium=integrations).
+- _Get a new token_ - Apify Console shows a token only once, so create a new one or rotate an existing one in the **API & Integrations** section of [Apify Console](https://console.apify.com/settings/integrations?utm_source=hermes-agent&utm_medium=integrations).
 
 ### Plugin or tool not available
 

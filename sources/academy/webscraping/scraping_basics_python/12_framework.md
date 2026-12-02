@@ -3,6 +3,7 @@ title: Using a scraping framework with Python
 sidebar_label: Using a framework
 description: Lesson about building a Python application for watching prices. Using the Crawlee framework to simplify creating a scraper.
 slug: /scraping-basics-python/framework
+pagination: true
 ---
 
 import CodeBlock from '@theme/CodeBlock';
@@ -470,9 +471,9 @@ If you export the dataset as JSON, it should look something like this:
 
 ### Use Crawlee to find the user scores of popular Netflix titles
 
-The [Global Top 10](https://www.netflix.com/tudum/top10) page has tables listing popular Netflix titles worldwide. Scrape the first 5 title names from this page, then search for each title on [TMDb](https://www.themoviedb.org/). Assume the first search result is correct and retrieve the title's user score. Each item you push to Crawlee's default dataset should include the following data:
+The [Global Top 10](https://www.netflix.com/tudum/top10) page has tables listing popular Netflix titles worldwide. Scrape the first 5 title names from this page, then search for each title on [Rotten Tomatoes](https://www.rottentomatoes.com/). Assume the first search result is correct and retrieve the title's audience score. If a title has no audience score yet, use `?` instead. Each item you push to Crawlee's default dataset should include the following data:
 
-- URL of the title's TMDb page
+- URL of the title's Rotten Tomatoes page
 - Title
 - User score
 
@@ -482,25 +483,25 @@ If you export the dataset as JSON, it should look something like this:
 ```json
 [
   {
-    "url": "https://www.themoviedb.org/movie/1290417-thrash",
-    "title": "Thrash",
-    "user_score": "59%"
+    "url": "https://www.rottentomatoes.com/m/guarding_stars",
+    "title": "Guarding Stars",
+    "user_score": "69%"
   },
   {
-    "url": "https://www.themoviedb.org/movie/1629369-the-truth-and-tragedy-of-moriah-wilson",
-    "title": "The Truth and Tragedy of Moriah Wilson",
-    "user_score": "71%"
+    "url": "https://www.rottentomatoes.com/m/heartland_2026",
+    "title": "Heartland",
+    "user_score": "56%"
   },
   {
-    "url": "https://www.themoviedb.org/movie/1234731-anaconda",
-    "title": "Anaconda",
-    "user_score": "59%"
+    "url": "https://www.rottentomatoes.com/m/russell_brand_open_secret",
+    "title": "Russell Brand: Open Secret",
+    "user_score": "?"
   },
   ...
 ]
 ```
 
-To scrape TMDb data, you need to construct a `Request` object with the appropriate search URL for each title name. The following code snippet gives you an idea of how to do this:
+To scrape Rotten Tomatoes data, you need to construct a `Request` object with the appropriate search URL for each title name. The following code snippet gives you an idea of how to do this:
 
 ```py
 from urllib.parse import quote_plus
@@ -513,8 +514,8 @@ async def main():
         requests = []
         for name_cell in context.soup.select(...):
             name = name_cell.text.strip()
-            tmdb_search_url = f"https://www.themoviedb.org/search?query={quote_plus(name)}"
-            requests.append(Request.from_url(tmdb_search_url, label="..."))
+            search_url = f"https://www.rottentomatoes.com/search?search={quote_plus(name)}"
+            requests.append(Request.from_url(search_url, label="..."))
         await context.add_requests(requests)
 
     ...
@@ -522,7 +523,7 @@ async def main():
 
 :::tip Need a nudge?
 
-When navigating to the first TMDb search result, you might find it helpful to know that `context.enqueue_links()` accepts a `limit` keyword argument, letting you specify the max number of HTTP requests to enqueue.
+When navigating to the first Rotten Tomatoes search result, you might find it helpful to know that `context.enqueue_links()` accepts a `limit` keyword argument, letting you specify the max number of HTTP requests to enqueue.
 
 :::
 

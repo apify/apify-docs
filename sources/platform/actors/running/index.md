@@ -1,7 +1,7 @@
 ---
 title: Run Actors
 description: Start an Actor from Apify Console or via API. Learn about Actor lifecycles, how to specify settings and version, provide input, and resurrect finished runs.
-sidebar_position: 1
+sidebar_position: 1.1
 sidebar_label: Run
 slug: /actors/running
 ---
@@ -121,4 +121,4 @@ Internally, the `call()` function invokes the [Run Actor](/api/v2/actors-runs-po
 
 ## Run Actors from AI agents
 
-AI agents can discover and run Actors on their own. Connect your agent to the platform through the [Apify MCP server](/mcp), call the [Apify API](/api) directly, or add [Apify Agent Skills](/agents/skills) for pre-built workflows. For a complete guide, see the [agent quickstart](/get-started/agent-onboarding).
+AI agents can discover and run Actors on their own. Connect your agent to the platform through the [Apify MCP server](/mcp), call the [Apify API](/api) directly, or add [Apify Agent Skills](/agents/skills) for pre-built workflows. For a complete guide, see the [agent quickstart](/agents/quickstart).

@@ -109,4 +109,4 @@ Some Actors need more access than a restricted run gets, for example to create a
 
 Some Actors run other Actors and read their results. With the default settings, these Actors fail because they can't read the other runs' storages. To fix this, turn on **Allow this token to access default run storages** on the scoped token. See [Read results with a separate token](#read-results-with-a-separate-token) for the trade-off.
 
-You can't call Actors in [Standby mode](/actors/running/standby) with a scoped token set to **Restricted access**. The request fails with a `400` error of type `actor-restricted-access-permission-mode-not-supported`.
+You can't call [Server Actors](/actors/running/server-actors) with a scoped token set to **Restricted access**. The request fails with a `400` error of type `actor-restricted-access-permission-mode-not-supported`.
