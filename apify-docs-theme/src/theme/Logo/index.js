@@ -45,7 +45,7 @@ export default function Logo(props) {
     const alt = logo?.alt ?? fallbackAlt;
     if (!logo) {
         return (
-            <Link to={logoLink} {...propsRest} {...(logo?.target && { target: logo.target })}>
+            <Link to={logoLink} {...propsRest}>
                 <b className={titleClassName}>{navbarTitle}</b>
             </Link>
         );
