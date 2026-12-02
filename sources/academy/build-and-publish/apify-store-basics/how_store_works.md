@@ -18,7 +18,7 @@ The term "Actor" is used because, like human actors, these programs follow a scr
 
 ## What is Apify Store?
 
-[Apify Store](https://apify.com/store) is a public library of Actors that is constantly growing and evolving. It's basically a publicly visible (and searchable) part of the Apify platform. With thousands of Actors currently available, most of them are created and maintained by the community. Actors that consistently perform well remain on Apify Store, while those reported as malfunctioning or under maintenance are eventually removed. This keeps the tools in our ecosystem reliable, effective, and competitive.
+[Apify Store](https://apify.com/store) is a public library of Actors that is constantly growing and evolving. It's a publicly visible and searchable part of the Apify platform. Thousands of Actors are available, most of them created and maintained by the community. Actors that consistently perform well remain on Apify Store, while those reported as malfunctioning or under maintenance are eventually removed. This keeps the tools in our ecosystem reliable, effective, and competitive.
 
 ### Types of Actors
 
@@ -32,8 +32,8 @@ Learn more about bundles here: [Actor bundles](/academy/build-and-publish/how-to
 
 Actors on Apify Store can be public or private:
 
-- _Private Actors_: these are only accessible to you in Apify Console. You can use them without exposing them to the web. However, you can still share the results they produce.
-- _Public Actors_: these are available to everyone on Apify Store. You can choose to make them free or set a price. By publishing your web scrapers and automation solutions, you can attract users and generate income.
+- Private Actors are only accessible to you in Apify Console. You can use them without exposing them to the web. However, you can still share the results they produce.
+- Public Actors can be run by anyone. Once the public Actors meet the [listing requirements](/actors/publishing/listing), they also appear in [Apify Store](https://apify.com/store). You can choose to make them free or set a price. By publishing your web scrapers and automation solutions, you can attract users and generate income.
 
 ## How Actor monetization works (briefly)
 
