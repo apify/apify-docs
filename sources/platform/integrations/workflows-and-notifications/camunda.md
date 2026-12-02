@@ -2,7 +2,6 @@
 title: Camunda integration
 description: Integrate Apify Actors with Camunda 8 to run Actors and tasks, fetch web pages and datasets, and trigger or resume BPMN processes from Apify webhook events.
 sidebar_label: Camunda
-sidebar_position: 9
 slug: /integrations/camunda
 ---
 
