@@ -113,6 +113,12 @@ Once you are happy with the test, you can publish the Zap. When it is turned on,
 
 ### Scrape Single URL
 
+:::caution Scrape Single URL is deprecated
+
+Version 5.0.0 of the Apify app for Zapier deprecated Scrape Single URL and replaced it with the **Web Fetch** action. You can't add Scrape Single URL to new Zaps. Zaps that already use it keep working.
+
+:::
+
 > Runs a scraper for the website and returns its content as text, markdown and HTML.
 > This action is for getting content of a single page to use, for example, in LLM flows.
 

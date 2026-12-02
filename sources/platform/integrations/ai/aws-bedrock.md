@@ -17,6 +17,17 @@ This approach enables the agent to provide more comprehensive and accurate respo
 
 <ThirdPartyDisclaimer />
 
+:::caution Amazon Bedrock Agents is closed to new customers
+
+Amazon Bedrock Agents, now called Agents Classic, stopped accepting new customers on July 30, 2026. In an AWS account that hasn't used it before, creating an agent fails with an `AccessDeniedException`. Existing agents keep working, and AWS recommends [Amazon Bedrock AgentCore](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html) for new agents.
+
+Even in an account that already uses Bedrock Agents, this tutorial doesn't work as written:
+
+- The tutorial uses Anthropic Claude 3.5 Sonnet. AWS scheduled its [end of life](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html) for November 13, 2026, and requests to it fail on or soon after that date.
+- The link to the RAG Web Browser OpenAPI schema returns a 404 error. The RAG Web Browser repository now has only an OpenAPI 3.1.0 schema, and Bedrock action groups require OpenAPI 3.0.0.
+
+:::
+
 ## AWS Bedrock AI agents
 
 Amazon Bedrock allows you to create AI agents powered by large language models to analyze user input and determine the required data sources, and execute actions needed to fulfill the user requests.

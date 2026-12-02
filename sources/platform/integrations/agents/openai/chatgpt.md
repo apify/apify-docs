@@ -82,7 +82,6 @@ You should see ChatGPT calling Apify tools - such as [Web Search](https://apify.
 
 ## Related integrations
 
-- [OpenAI Assistants integration](/integrations/openai-assistants) - Use Apify Actors with OpenAI Assistants API via function calling
 - [OpenAI Agents SDK integration](/integrations/openai-agents) - Integrate Apify MCP server with OpenAI Agents SDK
 
 ## Resources
