@@ -42,7 +42,7 @@ Then select which trigger you want to use.
 
 Next, connect your Apify account.
 
-Select **Select** next to **Connect to Apify**. Or you can select an account if you already have one connected.
+Next to **Connect to Apify**, select **Select**. Or you can select an account if you already have one connected.
 
 The connection configuration options open in a new tab in your browser.
 
@@ -80,7 +80,7 @@ Fill in the input for the Actor and select **Continue** to advance to the next s
 
 The **Run synchronously** field controls whether the Zap waits for the run:
 
-- **Yes** (default) - The step waits until the run finishes and passes its results to the next steps. The run stops at its timeout, which is capped at 1 hour.
+- **Yes** (default) - The step waits until the run finishes and passes its results to the next steps. The run stops at its timeout, which can't exceed 1 hour.
 - **No** - The step returns as soon as the run starts. Get the results later with the **Fetch Dataset Items** search, or in a second Zap that starts with the **Finished Actor Run** trigger.
 
 Use the **Test step** button to test the action. It starts the Actor run on Apify and shows its data in Zapier. When you test a single step, Zapier waits about 25 seconds and shows the results produced so far. Test the whole Zap to see all results.
