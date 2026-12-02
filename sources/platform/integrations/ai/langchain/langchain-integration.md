@@ -100,6 +100,8 @@ The Actor call may take some time as it crawls the LangChain documentation websi
 
 The `dataset_mapping_function` converts each raw Apify dataset item into a LangChain `Document`, mapping dataset fields (for example `text` and `url`) onto the `Document`'s `page_content` and `metadata`. Whatever keys the function assigns to `metadata` are the ones available downstream.
 
+If the run doesn't succeed, for example because it fails, times out, or is aborted, `call_actor` raises a `RuntimeError` with the run ID, its status, and the platform's status message. It doesn't return a loader over a partial dataset.
+
 #### Load results from an existing dataset
 
 If the results are already in an Apify dataset, skip the Actor call and load them directly with `ApifyDatasetLoader`, passing the dataset ID and the same kind of mapping function:
@@ -395,6 +397,14 @@ result = tool.invoke({"run_input": {"searchTerms": ["web scraping", "data extrac
 ```
 
 The tool returns the Actor's dataset items as JSON between [untrusted content markers](#work-with-untrusted-content-markers), with the Actor ID as the source. Pass `mark_output_untrusted=False` to get the items as a Python list instead.
+
+If the Actor run doesn't succeed, `ApifyActorsTool` raises a `ToolException`, which stops an agent. To return the error to the agent as the tool result instead, so it can retry or try another approach, set LangChain's `handle_tool_error`:
+
+```python
+tool = ApifyActorsTool("apify/google-trends-scraper", handle_tool_error=True)
+```
+
+The dedicated tools always return a failed run to the agent as the tool result, so they don't need this setting.
 
 ## Next steps
 
