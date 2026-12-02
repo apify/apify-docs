@@ -18,7 +18,8 @@ response.raise_for_status()
 soup = BeautifulSoup(response.text, "html.parser")
 
 for product in soup.select(".plp-mastercard"):
-    description_text = product.select_one(".plp-text").text
+    description_text = product.select_one(".plp-price-module__description").text
     if dimensions := parse_dimensions(description_text):
-        price = product.select_one(".plp-price__integer").text.replace(" ", "").strip()
+        price_element = product.select_one(".plp-price-module__current-price .plp-price__integer")
+        price = price_element.text.replace(" ", "").strip()
         print(f"{dimensions[0]} | {dimensions[1]} | {dimensions[2]} ... {price} SEK")
