@@ -7,9 +7,9 @@ slug: /integrations/zapier
 
 import ThirdPartyDisclaimer from '@site/sources/_partials/_third-party-integration.mdx';
 
-With [Apify integration for Zapier](https://zapier.com/apps/apify/integrations), you can connect your Apify Actors to Slack, Trello, Google Sheets, Dropbox, Salesforce, and thousands of other apps.
+With [Apify integration for Zapier](https://zapier.com/apps/apify/integrations), you can connect your Apify Actors to Slack, Trello, Google Sheets, Dropbox, Salesforce, and more.
 
-Your Zaps can run Actors and tasks, fetch a web page, search Apify Store, read datasets and key-value stores, and look up or abort Actor runs. A Zap can also start whenever an Actor or a task run finishes.
+Your Zaps can run Actors and tasks, fetch a web page, search Apify Store, read datasets, read and write key-value store records, and look up or abort Actor runs. A Zap can also start whenever an Actor or a task run finishes.
 
 You can build Zaps in the Zap editor, or describe a workflow to an AI tool like Claude, ChatGPT, or Cursor and let it build the Zap for you. For the full list of operations, see [Triggers](#triggers), [Actions](#actions), and [Searches](#searches).
 
@@ -42,7 +42,7 @@ Then select which trigger you want to use.
 
 Next, connect your Apify account.
 
-Select the **Select** button next to the **Connect to Apify** title. Or you can select an account if you already have one connected.
+Select **Select** next to **Connect to Apify**. Or you can select an account if you already have one connected.
 
 The connection configuration options open in a new tab in your browser.
 
@@ -70,7 +70,7 @@ After you select Apify as an action, select the action you want to use. This exa
 
 ![Zapier Action](../images/zapier-action-1.png)
 
-Select the connection you want to use. If you don't have any connections, create a new one by selecting **Sign in** and following the steps in Step 2.
+Select the connection you want to use. If you don't have any connections, create a new one by selecting **Sign in** and following [Step 2](#step-2-create-a-connection-to-your-apify-account).
 
 Next, select the Actor you want to use. You can use the search box to find the Actor. This example uses the Web Scraper Actor.
 
@@ -80,8 +80,8 @@ Fill in the input for the Actor and select **Continue** to advance to the next s
 
 The **Run synchronously** field controls whether the Zap waits for the run:
 
-- `yes` (default) - The step waits until the run finishes and passes its results to the next steps. The run stops when it reaches its timeout, at most 1 hour.
-- `no` - The step returns as soon as the run starts. Get the results later with the **Fetch Dataset Items** search, or in a second Zap that starts with the **Finished Actor Run** trigger.
+- **Yes** (default) - The step waits until the run finishes and passes its results to the next steps. The run stops at its timeout, which is capped at 1 hour.
+- **No** - The step returns as soon as the run starts. Get the results later with the **Fetch Dataset Items** search, or in a second Zap that starts with the **Finished Actor Run** trigger.
 
 Use the **Test step** button to test the action. It starts the Actor run on Apify and shows its data in Zapier. When you test a single step, Zapier waits about 25 seconds and shows the results produced so far. Test the whole Zap to see all results.
 
@@ -91,7 +91,7 @@ When the test passes, publish the Zap. Once you turn it on, the Zap runs the Act
 
 ## Build Zaps with Apify from AI tools
 
-Describe an automation to an AI tool you already use, such as Claude, ChatGPT, or Cursor, and it builds a Zap that connects Apify with your other apps. Your AI tool builds the Zap, and Zapier keeps it running after the conversation ends. The Zap starts on a schedule, a webhook, or an app event, like a finished Actor run.
+Describe an automation to an AI tool, such as Claude, ChatGPT, or Cursor, and it builds a Zap that connects Apify with your other apps. Zapier keeps the Zap running after the conversation ends. The Zap starts on a schedule, a webhook, or an app event, like a finished Actor run.
 
 The AI tool can use all Apify [triggers](#triggers), [actions](#actions), and [searches](#searches). Zapier handles authentication with each connected app, so you don't give your Apify credentials to the AI tool.
 
@@ -109,7 +109,7 @@ This prompt builds a Zap that collects places from Google Maps every week and sa
 
 ```prompt title="Build a Zap that saves Google Maps places to a sheet"
 Use Zapier to build a Zap that runs every Monday at 9 AM.
-It uses the Apify "Run Actor and Fetch Results" action to run the Actor compass/crawler-google-places,
+It uses the Apify "Run Actor and Fetch Results" action to run the Actor compass~crawler-google-places,
 searching for "coffee shops" in "Austin, TX" with at most 50 places.
 For each place, add a row with its title, address, rating, and website to the "Leads" Google Sheet.
 ```
@@ -144,7 +144,7 @@ Runs a saved Actor task. To run an Actor with custom input, use **Run Actor** in
 
 Runs an Actor, waits for it to finish, and returns the items from its default dataset. You can limit the number of items and choose which fields to return.
 
-This action works best for Actors that finish in under 5 minutes. For longer runs, use **Run Actor** with **Run synchronously** set to `no`, then **Fetch Dataset Items**.
+This action works best for Actors that finish in under 5 minutes. For longer runs, use **Run Actor** with **Run synchronously** set to **No**, then **Fetch Dataset Items**.
 
 ### Web Fetch
 
@@ -158,11 +158,11 @@ Aborts a ready or running Actor run by its ID. Use it to stop a run you no longe
 
 ### Set key-value store record
 
-Creates or updates a record in a [key-value store](/storage/key-value-store). AI agents can use it as memory and read the value later with **Get Key-Value Store Record**.
+Creates or updates a record in a [key-value store](/storage/key-value-store). Read the value later with **Get Key-Value Store Record**.
 
-### Deprecated actions
+### Legacy actions
 
-Zapier hides the deprecated **Scrape Single URL** action from new Zaps. Existing Zaps that use it keep working. Use **Web Fetch** instead.
+The legacy **Scrape Single URL** action no longer appears in new Zaps. Existing Zaps that use it keep working. Use **Web Fetch** instead.
 
 ## Searches
 
@@ -174,7 +174,7 @@ Fetches items from a [dataset](/storage/dataset).
 
 ### Get Actor details
 
-Retrieves the details of an Actor, such as its title, description, and whether it's public. Use it to check that an Actor fits the job before you run it.
+Retrieves the details of an Actor, such as its title, description, and whether it's public.
 
 ### Get Actor run by ID
 
