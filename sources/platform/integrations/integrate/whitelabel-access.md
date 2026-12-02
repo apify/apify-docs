@@ -66,12 +66,14 @@ Apify doesn't know which of your users started a run, so keep that mapping in yo
 
 ## Pass costs on to your users
 
-Apify bills all runs to your account. Before you offer an Actor to your users, check its [pricing model](/actors/running/actors-in-store#pricing-models), because it decides which cost fields you get. To charge your users for what they use, read the cost of each finished run from the [Get run](/api/v2/actor-run-get) API response:
+Apify bills all runs to your account. Before you offer an Actor to your users, check its [pricing model](/actors/store#pricing-models), because it decides which cost fields you get. To charge your users for what they use, read the cost of each finished run from the [Get run](/api/v2/actor-run-get) API response:
 
-- `usageTotalUsd` is the total cost of the run in USD. For pay-per-event Actors, it includes the charged events and any platform usage the Actor charges on top. For pay-per-usage Actors, it's the platform usage. The value can still change after the run finishes, while Apify accounts for the last charged events.
+- `usageTotalUsd` is the final cost of the run in USD, with all discounts of your plan applied. It stays accurate even if your plan changes later. For pay-per-event Actors, it's the sum of the charged events, plus platform usage if the Actor charges it separately. For pay-per-usage Actors, it's the platform usage. The value can still change after the run finishes, while Apify accounts for the last charged events.
 - `eventUsage` breaks down the cost of a pay-per-event run by event type, which you can show to your users.
 
-Runs of pay-per-result Actors don't include these fields, so you can't read their cost from the run object.
+Don't charge your users based on `usageUsd`. It breaks platform usage down by service, but Apify calculates it from your current plan, which might differ from the plan you had during the run.
+
+The sum of `usageTotalUsd` over a billing period won't exactly match your Apify invoice.
 
 To limit what a single run can cost, set `maxTotalChargeUsd` when you start it, for example based on the user's remaining budget in your product. The run stops when it reaches the limit.
 
