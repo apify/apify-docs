@@ -3,6 +3,7 @@ title: Gumloop - YouTube Actor integration
 description: Use the Gumloop YouTube node powered by Apify to extract video details, channel data, playlists, and search results without managing API keys or tasks.
 sidebar_label: YouTube
 slug: /integrations/gumloop/youtube
+last_review: 2026-12-02
 ---
 
 import ThirdPartyDisclaimer from '@site/sources/_partials/_third-party-integration.mdx';

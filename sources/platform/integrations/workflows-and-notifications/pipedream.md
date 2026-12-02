@@ -27,8 +27,8 @@ Before you begin, make sure you have:
 
 ## Connect Apify with Pipedream
 
-1. Log into your Pipedream account and [create a new workflow](https://pipedream.com/docs/workflows).
-1. [Add an Apify step](https://pipedream.com/docs/workflows/building-workflows/steps) (trigger or action) to your workflow. Select one of two Apify apps:
+1. Log into your Pipedream account and [create a new workflow](https://pipedream.com/docs/workflows/quickstart).
+1. [Add an Apify step](https://pipedream.com/docs/workflows/building-workflows/actions) (trigger or action) to your workflow. Select one of two Apify apps:
 
     ![Selecting the Apify app in Pipedream](../images/pipedream/pipedream-select-app.webp)
 
@@ -43,7 +43,7 @@ Before you begin, make sure you have:
 
 [Triggers](https://pipedream.com/docs/workflows/building-workflows/triggers) start your Pipedream workflow automatically when an event occurs in Apify.
 
-1. [Create a new workflow](https://pipedream.com/docs/workflows) in Pipedream.
+1. [Create a new workflow](https://pipedream.com/docs/workflows/quickstart) in Pipedream.
 1. Select **Add Trigger** and search for **Apify**.
 1. Select the trigger you want to use, e.g. **New Finished Actor Run (Instant)**.
 1. Configure the trigger by selecting the Actor or task to monitor. Leave **Trigger on run states** empty to fire on every terminal state (**Succeeded**, **Failed**, **Timed out**, and **Aborted**), or pick the states you care about.
@@ -55,7 +55,7 @@ Before you begin, make sure you have:
 
 [Actions](https://pipedream.com/docs/workflows/building-workflows/actions) let you perform Apify operations as part of a workflow. For example, you can run an Actor and then retrieve its dataset items.
 
-1. [Create a new workflow](https://pipedream.com/docs/workflows) in Pipedream with any trigger.
+1. [Create a new workflow](https://pipedream.com/docs/workflows/quickstart) in Pipedream with any trigger.
 1. Click **+** to add a step and search for **Apify**.
 1. Select the action you want to use, e.g. **Run Actor**.
 1. Configure the action parameters:
@@ -111,9 +111,9 @@ Each trigger takes a **Trigger on run states** field listing the terminal run st
 ## Actions
 
 - **Run Actor** - Runs a selected Actor and, by default, waits for it to finish and returns the run with its `OUTPUT` record. A run that doesn't succeed fails the step. With **Wait for finish** set to `false`, it returns the run right after starting it. Input fields are generated from the Actor's input schema. Optional fields: **Build**, **Timeout (seconds)**, **Memory (MB)**, **Max Items**, **Max Total Charge USD**, **Webhook URL**, and **Output Record Key**.
-- **Run Task** - Runs a selected task and, by default, waits up to 720 seconds for it to finish and returns the run, without its output. A run that doesn't succeed, or is still running after 720 seconds, fails the step. Use **Override Input (JSON)** to replace the task's saved input for a single run, and leave it empty to use the saved input. Optional fields: **Build**, **Timeout (seconds)**, and **Memory (MB)**.
-- **Scrape Single URL** - Runs [Website Content Crawler](https://apify.com/apify/website-content-crawler) on a specified URL and returns its content as HTML. Use this for extracting content from a single page, e.g. in LLM workflows. **Crawler Type** selects the engine: **Firefox (Headless Browser)** renders JavaScript (the default), **Cheerio (Raw HTTP)** sends raw HTTP requests and renders none, and **Adaptive** switches per page.
-- **Get Dataset Items** - Retrieves items from a [dataset](/storage/dataset), specified by ID or name. **Limit** (100 by default; clear it to return all items) and **Offset** page through the items, and **Fields**, **Omit**, **Flatten**, and **Clean** shape each item.
+- **Run Task** - Runs a selected task and, by default, waits up to 720 seconds for it to finish and returns the run, without its output. A run that doesn't succeed, or is still running after 720 seconds, fails the step. Use **Override Input (JSON)** to override fields of the task's saved input for a single run. Fields you leave out keep their saved values, and an empty field uses the saved input. Optional fields: **Build**, **Timeout (seconds)**, and **Memory (MB)**.
+- **Scrape Single URL** - Runs [Website Content Crawler](https://apify.com/apify/website-content-crawler) on a specified URL and returns its content as text and Markdown. Use this for extracting content from a single page, e.g. in LLM workflows. **Crawler Type** selects the engine: **Firefox (Headless Browser)** renders JavaScript (the default), **Cheerio (Raw HTTP)** sends raw HTTP requests and renders none, and **Adaptive** switches per page.
+- **Get Dataset Items** - Retrieves items from a [dataset](/storage/dataset), specified by ID or name. **Limit** (100 by default; clear it to return all items) and **Offset** page through the items, and **Fields**, **Omit**, and **Clean** shape each item.
 - **Get Key-Value Store Record** - Retrieves a record from a [key-value store](/storage/key-value-store). It returns a JSON record as parsed fields, a text record as text, and a large or binary record as a file reference.
 - **Set Key-Value Store Record** - Creates or updates a record in a [key-value store](/storage/key-value-store).
 
