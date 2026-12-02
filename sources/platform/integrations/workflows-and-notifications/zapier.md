@@ -42,7 +42,7 @@ Then select which trigger you want to use.
 
 Next, connect your Apify account.
 
-Next to **Connect to Apify**, select **Select**. Or you can select an account if you already have one connected.
+Next to **Connect to Apify**, select the **Select** button. Or you can select an account if you already have one connected.
 
 The connection configuration options open in a new tab in your browser.
 
