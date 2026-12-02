@@ -64,7 +64,7 @@ Tools cap numeric arguments at the ceilings in the table before calling Apify. `
 
 ### Cost limit
 
-Some Actors use [pay-per-event](/actors/running/actors-in-store#pay-per-event) or pay-per-result pricing, and the agent decides which Actors to run and with what input. Set `STRANDS_APIFY_MAX_TOTAL_CHARGE_USD` to cap what each run can cost:
+Some Actors use [pay-per-event](/actors/store#pay-per-event) or pay-per-result pricing, and the agent decides which Actors to run and with what input. Set `STRANDS_APIFY_MAX_TOTAL_CHARGE_USD` to cap what each run can cost:
 
 ```bash
 export STRANDS_APIFY_MAX_TOTAL_CHARGE_USD=0.50
