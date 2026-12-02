@@ -19,12 +19,12 @@ This approach enables the agent to provide more comprehensive and accurate respo
 
 :::caution Amazon Bedrock Agents is closed to new customers
 
-Amazon Bedrock Agents, now called Agents Classic, stopped accepting new customers on July 30, 2026. In an AWS account that hasn't used it before, creating an agent fails with an `AccessDeniedException`. Existing agents keep working, and AWS recommends [Amazon Bedrock AgentCore](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html) for new agents.
+Amazon Bedrock Agents, now called Agents Classic, stopped accepting new customers on July 30, 2026. In an AWS account with no Bedrock Agents activity in the past 12 months, creating an agent fails with an `AccessDeniedException`. Existing agents keep working, and AWS recommends [Amazon Bedrock AgentCore](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html) for new agents.
 
-Even in an account that already uses Bedrock Agents, this tutorial doesn't work as written:
+Even in an account that can still create agents, this tutorial doesn't work as written:
 
-- The tutorial uses Anthropic Claude 3.5 Sonnet. AWS scheduled its [end of life](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html) for November 13, 2026, and requests to it fail on or soon after that date.
-- The link to the RAG Web Browser OpenAPI schema returns a 404 error. The RAG Web Browser repository now has only an OpenAPI 3.1.0 schema, and Bedrock action groups require OpenAPI 3.0.0.
+- The tutorial uses Anthropic Claude 3.5 Sonnet, which Amazon Bedrock lists as a [Legacy model](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html), with an end-of-life date in some Regions. New customers can't use Legacy models.
+- The RAG Web Browser no longer publishes an OpenAPI 3.0.0 schema. Its repository has only an OpenAPI 3.1.0 schema, and Bedrock action groups require OpenAPI 3.0.0.
 
 :::
 
@@ -55,7 +55,7 @@ The following image illustrates the key components of an AWS Bedrock AI agent:
 ### Build an Agent
 
 To begin, open the Amazon Bedrock console and select agents from the left navigation panel.
-On the next screen, click Create agent to start building your agent.
+On the next screen, select Create agent to start building your agent.
 
 ![aws-bedrock-menu.png](../images/aws-bedrock-menu.png)
 
@@ -101,7 +101,7 @@ For this example, use the following settings:
 
 ![AWS-Bedrock-Agent-Builder-Create-Action](../images/aws-bedrock-agent-builder-create-action.png)
 
-In the in-line editor, paste the OpenAPI schema of the [RAG Web Browser](https://raw.githubusercontent.com/apify/rag-web-browser/refs/heads/master/docs/standby-openapi-3.0.0.json).
+In the in-line editor, paste the OpenAPI schema of the RAG Web Browser.
 At this point, the Agent is almost ready to integrate with Apify.
 Save the action to create a new, empty Lambda function.
 The final step is to update the Lambda function to implement the OpenAPI schema and enable real-time web search capabilities.

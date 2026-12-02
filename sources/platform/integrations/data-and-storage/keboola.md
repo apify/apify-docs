@@ -23,21 +23,21 @@ To use the Apify integration on Keboola, you will need to:
 
 ### Step 1: Create a new Data Source in Keboola
 
-Once your Keboola account is ready and you are logged in, navigate to the **Components** section in the top menu and click the **Add Component** button.
+Once your Keboola account is ready and you are logged in, navigate to the **Components** section in the top menu and select the **Add Component** button.
 
 ![Keboola dashboard](../images/keboola/keboola-dashboard.png)
 
-In the list of available Components, find and select the **Apify** from Data Sources and click on the **Create configuration** button.
+In the list of available Components, find and select the **Apify** from Data Sources and select the **Create configuration** button.
 
 ![Keboola component search](../images/keboola/keboola-components.png)
 
-Provide a name and description for your configuration, then click the **Create Configuration** button.
+Provide a name and description for your configuration, then select the **Create Configuration** button.
 
 ![Keboola configuration setup](../images/keboola/keboola-create-configuration.png)
 
 ### Step 2: Configure the Apify Data Source
 
-With the new configuration created, you can now configure the data source to retrieve the needed data. Click on the **Configure Component** button to begin the setup process.
+With the new configuration created, you can now configure the data source to retrieve the needed data. Select the **Configure Component** button to begin the setup process.
 
 ![Keboola component configuration](../images/keboola/keboola-configure-component.png)
 
@@ -72,13 +72,13 @@ In the specifications step, you can set up various options for your Actor run:
 - **Build**: Adjust if you want to run a specific build of an Actor. Tag or number of the build to run.
 - **Actor Input**: Pass any JSON data as input to the Actor.
 
-Once you have filled in all the necessary options, click the **Save** button to save your configuration.
+Once you have filled in all the necessary options, select the **Save** button to save your configuration.
 
 ![Keboola component specification setup](../images/keboola/keboola-setup-specification.png)
 
 ### Step 3: Run the configured Data Source
 
-After your data source has been configured, you can run it by clicking the **Run** button in the upper-right corner of your configuration.
+After your data source has been configured, you can run it by selecting the **Run** button in the upper-right corner of your configuration.
 
 ![Keboola run configured component](../images/keboola/keboola-run-component.webp)
 

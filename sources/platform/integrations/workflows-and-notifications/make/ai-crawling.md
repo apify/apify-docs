@@ -15,9 +15,9 @@ Use the Apify Scraper for AI Crawling module in [Make](https://www.make.com/) to
 
 ## Apify Scraper for AI Crawling
 
-Apify Scraper for AI Crawling from [Apify](https://apify.com/) lets you extract text content from websites to feed AI models, LLM applications, vector databases, or Retrieval Augmented Generation (RAG) pipelines. It supports rich formatting using Markdown, cleans the HTML of irrelevant elements, downloads linked files, and integrates with AI ecosystems like LangChain, LlamaIndex, and other LLM frameworks.
+Apify Scraper for AI Crawling from [Apify](https://apify.com/) lets you extract text content from websites to feed AI models, LLM applications, vector databases, or Retrieval Augmented Generation (RAG) pipelines. Its modules run the [Website Content Crawler](https://apify.com/apify/website-content-crawler) Actor, which removes navigation, footers, and other irrelevant elements and returns each page as Markdown.
 
-To use these modules, you need an [Apify account](https://console.apify.com) and, if you don't use OAuth, an API token, which you can [create in Apify Console](/integrations/api#create-api-token). After connecting, you can automate content extraction at scale and incorporate the results into your AI workflows.
+To use these modules, you need an [Apify account](https://console.apify.com) and an API token, which you can [create in Apify Console](/integrations/api#create-api-token). After connecting, you can automate content extraction at scale and incorporate the results into your AI workflows.
 
 ## Connect Apify Scraper for AI Crawling
 
@@ -25,56 +25,52 @@ To use these modules, you need an [Apify account](https://console.apify.com) and
 
     ![Sign up page](images/ai-crawling/wcc-signup.png)
 
-1. To connect your Apify account to Make, you can use an OAuth connection (recommended) or an Apify API token. To get the token, go to **[Settings > API & Integrations](https://console.apify.com/settings/integrations)** in Apify Console.
+1. To connect your Apify account to Make, you need an Apify API token. To get the token, go to **[Settings > API & Integrations](https://console.apify.com/settings/integrations)** in Apify Console.
 
 1. <CreateTokenStep />
 1. <CopyTokenStep /> Then, return to your Make scenario.
 
-1. In Make, click **Add** to open the **Create a connection** dialog of the chosen Apify Scraper module.
-1. In the **API token** field, paste the API token you copied from Apify. Provide a clear **Connection name**, and click **Save**.
+1. In Make, select **Add** to open the **Create a connection** dialog of the chosen Apify Scraper module.
+1. In the **API token** field, paste the API token you copied from Apify. Provide a clear **Connection name**, and select **Save**.
 
     ![Make API token](images/ai-crawling/apify-token-for-module-on-make.png)
 
 Once connected, you can build workflows to automate website extraction and integrate results into your AI applications.
 
-## Apify Scraper for Website Content modules
+## Apify Scraper for AI Crawling modules
 
-After connecting the app, you can use one of the two modules as native scrapers to extract website content.
+The app has two modules: Standard Settings and Advanced Settings. Both start a Website Content Crawler run, wait for it to finish, and then output each crawled page as a separate bundle.
 
 ### Standard Settings module
 
-The Standard Settings module is a streamlined component of the Website Content Crawler that allows you to quickly extract content from websites using optimized default settings. This module is perfect for extracting content from blogs, documentation sites, knowledge bases, or any text-rich website to feed into AI models.
+Use the Standard Settings module to crawl a website with the Actor's default settings. It has two fields:
 
-#### How it works
+- **Start URLs**: One or more URLs where the crawler starts. The crawler also crawls sub-pages of each URL. For example, for `https://example.com/blog`, it also crawls `https://example.com/blog/post`.
+- **Crawler type**: Adaptive switching between a browser and raw HTTP, a headless Firefox browser, or a raw HTTP client (Cheerio). The raw HTTP client is the fastest, but it doesn't render JavaScript content.
 
-The crawler starts with one or more **Start URLs** you provide, typically the top-level URL of a documentation site, blog, or knowledge base. It then:
+The module doesn't set crawl limits, so the Actor defaults apply: it follows links up to 20 levels deep from the start URLs, with no practical page limit. To cap the crawl, use the Advanced Settings module.
 
-- Crawls these start URLs
-- Finds links to other pages on the site
-- Recursively crawls those pages as long as their URL is under the start URL
-- Respects URL patterns for inclusion/exclusion
-- Automatically skips duplicate pages with the same canonical URL
-- Provides various settings to customize crawling behavior (crawler type, max pages, depth, concurrency, etc.)
+### Advanced Settings module
 
-Once a web page is loaded, the Actor processes its HTML to ensure quality content extraction:
+Use the Advanced Settings module to control how far the crawler goes. Besides **Start URLs** and **Crawler type**, it has these fields:
 
-- Waits for dynamic content to load if using a headless browser
-- Can scroll to a certain height to ensure all page content is loaded
-- Can expand clickable elements to reveal hidden content
-- Removes DOM nodes matching specific CSS selectors (like navigation, headers, footers)
-- Optionally keeps only content matching specific CSS selectors
-- Removes cookie warnings using browser extensions
-- Transforms the page using the selected HTML transformer to extract the main content
+- **Consider URLs from Sitemaps**: The crawler also looks for sitemaps on the domains of the start URLs and crawls the matching pages it finds there. Off by default.
+- **Max crawling depth**: How many links the crawler follows from the start URLs. Start URLs have depth `0`. Set it to `0` to crawl only the start URLs. Defaults to `20`.
+- **Max pages**: The maximum number of pages to crawl, including the start URLs. Defaults to `9999999`, which is effectively unlimited, so set it to keep the crawl small.
 
-#### Output data
+### How the crawler processes pages
 
-For each crawled web page, you'll receive:
+Both modules use the Actor's default content processing. The crawler skips pages that report the same canonical URL as a page it already crawled, so a page can be missing from the results even though the crawler visited it.
 
-- _Page metadata_: URL, title, description, canonical URL
-- _Cleaned text content_: The main article content with irrelevant elements removed
-- _Markdown formatting_: Structured content with headers, lists, links, and other formatting preserved
-- _Crawl information_: Loaded URL, referrer URL, timestamp, HTTP status
-- _Optional file downloads_: PDFs, DOCs, and other linked documents
+### Output data
+
+Both modules return the same fields for each crawled page:
+
+- `url`: The crawled URL.
+- `crawl`: The loaded URL, load time, referrer URL, crawl depth, and HTTP status code.
+- `metadata`: The canonical URL, title, description, author, keywords, and language code.
+- `text`: The page content as plain text.
+- `markdown`: The page content as Markdown.
 
 ```json title="Sample output (shortened)"
 {
@@ -90,58 +86,12 @@ For each crawled web page, you'll receive:
     "canonicalUrl": "https://docs.apify.com/academy/scraping-basics-javascript",
     "title": "Web scraping basics for JavaScript devs | Apify Documentation",
     "description": "Learn how to use JavaScript to extract information from websites in this practical course, starting from the absolute basics.",
-    "languageCode": "en",
-    "markdown": "# Web scraping basics for JavaScript devs\n\nWelcome to our comprehensive web scraping tutorial for beginners. This guide will take you through the fundamentals of extracting data from websites, with practical examples and exercises.\n\n## What is web scraping?\n\nWeb scraping is the process of extracting data from websites. It involves making HTTP requests to web servers, downloading HTML pages, and parsing them to extract the desired information.\n\n## Why learn web scraping?\n\n- **Data collection**: Gather information for research, analysis, or business intelligence\n- **Automation**: Save time by automating repetitive data collection tasks\n- **Integration**: Connect web data with your applications or databases\n- **Monitoring**: Track changes on websites automatically\n\n## Getting started\n\nTo begin web scraping, you'll need to understand the basics of HTML, CSS selectors, and HTTP. This tutorial will guide you through these concepts step by step.\n\n...",
-    "text": "Web scraping basics for JavaScript devs\n\nWelcome to our comprehensive web scraping tutorial for beginners. This guide will take you through the fundamentals of extracting data from websites, with practical examples and exercises.\n\nWhat is web scraping?\n\nWeb scraping is the process of extracting data from websites. It involves making HTTP requests to web servers, downloading HTML pages, and parsing them to extract the desired information.\n\nWhy learn web scraping?\n\n- Data collection: Gather information for research, analysis, or business intelligence\n- Automation: Save time by automating repetitive data collection tasks\n- Integration: Connect web data with your applications or databases\n- Monitoring: Track changes on websites automatically\n\nGetting started\n\nTo begin web scraping, you'll need to understand the basics of HTML, CSS selectors, and HTTP. This tutorial will guide you through these concepts step by step.\n\n..."
-  }
+    "languageCode": "en"
+  },
+  "text": "Web scraping basics for JavaScript devs\n\nWelcome to our comprehensive web scraping tutorial for beginners. This guide will take you through the fundamentals of extracting data from websites, with practical examples and exercises.\n\n...",
+  "markdown": "# Web scraping basics for JavaScript devs\n\nWelcome to our comprehensive web scraping tutorial for beginners. This guide will take you through the fundamentals of extracting data from websites, with practical examples and exercises.\n\n..."
 }
 ```
-
-### Advanced Settings module
-
-The Advanced Settings module provides complete control over the content extraction process, allowing you to fine-tune every aspect of the crawling and transformation pipeline. This module is ideal for complex websites, JavaScript-heavy applications, or when you need precise control over content extraction.
-
-#### Key features
-
-- _Multiple Crawler Options_: Choose between headless browsers (Playwright) or faster HTTP clients (Cheerio)
-- _Custom Content Selection_: Specify exactly which elements to keep or remove
-- _Advanced Navigation Control_: Set crawling depth, scope, and URL patterns
-- _Dynamic Content Handling_: Wait for JavaScript-rendered content to load
-- _Interactive Element Support_: Click expandable sections to reveal hidden content
-- _Multiple Output Formats_: Save content as Markdown, HTML, or plain text
-- _Proxy Configuration_: Use proxies to handle geo-restrictions or avoid IP blocks
-- _Content Transformation Options_: Multiple algorithms for optimal content extraction
-
-#### How it works
-
-The Advanced Settings module provides granular control over the entire crawling process:
-
-1. _Crawler Selection_: Choose from Playwright (Firefox/Chrome), or Cheerio based on website complexity
-1. _URL Management_: Define precise scoping with include/exclude URL patterns
-1. _DOM Manipulation_: Control which HTML elements to keep or remove
-1. _Content Transformation_: Apply specialized algorithms for content extraction
-1. _Output Formatting_: Select from multiple formats for AI model compatibility
-
-#### Configuration options
-
-Advanced Settings offers numerous configuration options, including:
-
-- _Crawler Type_: Select the rendering engine (browser or HTTP client)
-- _Content Extraction Algorithm_: Choose from multiple HTML transformers
-- _Element Selectors_: Specify which elements to keep, remove, or click
-- _URL Patterns_: Define URL inclusion/exclusion patterns with glob syntax
-- _Crawling Parameters_: Set concurrency, depth, timeouts, and retries
-- _Proxy Configuration_: Configure proxy settings for robust crawling
-- _Output Options_: Select content formats and storage options
-
-#### Output data
-
-In addition to the standard output fields, Advanced Settings provides:
-
-- _Multiple Format Options_: Content in Markdown, HTML, or plain text
-- _Debug Information_: Detailed extraction diagnostics and snapshots
-- _HTML Transformations_: Results from different content extraction algorithms
-- _File Storage Options_: Flexible storage for HTML, screenshots, or downloaded files
 
 ## Other scrapers available
 

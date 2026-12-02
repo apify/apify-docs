@@ -97,7 +97,7 @@ Add the **Run Actor task** tool to your workflow and enter the **Task** you want
 
 #### Scrape Single URL  
 
-The Scrape Single URL tool is deprecated and will be removed in a future release of the plugin. Dify lists it as **(Deprecated) Scrape Single URL**, and the plugin recommends the **Web Fetch** tool instead.
+Dify lists this tool as **(Deprecated) Scrape Single URL**. The plugin will remove it in a future release and recommends the **Web Fetch** tool instead.
 
 Add the **(Deprecated) Scrape Single URL** tool and enter the **URL to scrape** (for example, `https://docs.apify.com/`). Select the **Crawler type**, use **Cheerio (Raw HTTP)** for faster execution within Dify's timeout limits. Add an **Output** node and map its output variable to the result.  
 
@@ -123,7 +123,7 @@ Triggers enable your Dify application to respond automatically to Apify events, 
 
 ### Set up a webhook endpoint
 
-In Dify, navigate to **Plugins** from the top menu. Click on your plugin and look for **Endpoints** section. Select the **+** icon to create a new endpoint. Choose the **Workflow** or **Chatflow** application you want to trigger and give it a name. Select **Save**. Dify will generate two URLs.  
+In Dify, navigate to **Plugins** from the top menu. Select your plugin and look for **Endpoints** section. Select the **+** icon to create a new endpoint. Choose the **Workflow** or **Chatflow** application you want to trigger and give it a name. Select **Save**. Dify will generate two URLs.  
 
 ![Create Dify Endpoint](../images/dify-workflow-endpoints.png)
 ![Create Dify Endpoint](../images/dify-workflow-input.png)  

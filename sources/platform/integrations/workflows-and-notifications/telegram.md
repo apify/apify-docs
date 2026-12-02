@@ -6,11 +6,10 @@ slug: /integrations/telegram
 ---
 
 import ThirdPartyDisclaimer from '@site/sources/_partials/_third-party-integration.mdx';
-import CreateApiToken from '@site/sources/_partials/_create-api-token.mdx';
 
 With [Apify integration for Zapier](https://zapier.com/apps/apify/integrations), you can connect your Apify Actors to Slack, Trello, Google Sheets, Dropbox, Salesforce, and loads more.
 
-Your Zapier workflows can start Apify Actors or tasks, fetch items from a dataset, set and get records from key-value stores, or find Actor or task runs.
+Your Zapier workflows can run Apify Actors or tasks, fetch a web page, fetch items from a dataset, set and get records from key-value stores, look up Actor or task runs, and search Apify Store.
 
 You can use the Zapier integration to trigger a workflow whenever an Actor or a task finishes.
 
@@ -35,41 +34,28 @@ Go to the Zaps section and find the **Create Zap** button.
 
 In the create Zap form, you can choose whether you want to use Apify as the trigger or action for the Zap.
 
-Click on Trigger and find Apify using the search box.
+Select **Trigger** and find Apify using the search box.
 
 ![Zapier choosing source of trigger](../images/zapier-trigger.png)
 
 You have two possible triggers that you can choose while setting up your Telegram integration
 
-- Finished Actor Run - triggers upon the completion of a selected Actor run.
+- **Finished Actor Run** - triggers when a run of the selected Actor finishes.
 
-- Finished Task Run - triggers upon the completion of a selected Actor task run.
+- **Finished Task Run** - triggers when a run of the selected task finishes.
 
 ![Zapier choosing trigger event](../images/zapier-zap-choose-event.png)
 
-:::info Available Actors & Tasks
-
-Please note that only Actors or Actor tasks that you previously run will be available to choose from.
-
-:::
+The **Actor** and **Task** lists show only the Actors and tasks you created or used.
 
 ### Step 2: Create a connection to your Apify account
 
-The next step is to connect your Apify account.
+The next step is to connect your Apify account, or select an account you already connected. The Apify app signs in through Apify Console, so you don't need an API token.
 
-Click on the "Sign in" button next to the Connect to Apify title. Or you can select an account if you already have one connected.
+1. In the Apify window that opens, choose the account you want to connect.
+1. Review the permissions Zapier asks for and select **Allow access**.
 
-The connection configuration options open in a new tab in your browser or in a modal window.
-
-![Apify Zapier connection](../images/zapier-new-connection.png)
-
-In connection configuration, you need to provide your Apify API token.
-
-<CreateApiToken />
-
-Paste the token into the configuration form and continue with the **Yes, Continue to Apify** button.
-
-The connection is now created and the configuration form closed.
+The connection is now created. For screenshots of these steps, see the [Zapier integration](/integrations/zapier#step-2-create-a-connection-to-your-apify-account) page.
 
 ## Connect Telegram bot with Zapier
 
@@ -91,9 +77,9 @@ After you choose your event that will be happening after trigger, you need to co
 
 ![Telegram bot HTTP token](../images/zapier-zap-telegram-access.png)
 
-The best way to do it's to:
+To get the bot token:
 
-1. Start conversation with Telegrams BotFather, a bot that manages bots on Telegram.
+1. Start a conversation with Telegram's BotFather, a bot that manages bots on Telegram.
 
     ![BotFather conversation](../images/botfather-start.png)
 
@@ -107,7 +93,7 @@ Once you've setup your new bot within Zapier, it's time to setup an action.
 
 Start new conversation with your bot and copy the **Chat-Id** and input it within Zapier.
 
-Select **Chat-Id**, **Text Format**, and a **Message Text** that suits your need for example
+Select **Chat-Id**, **Text Format**, and a **Message Text** that suits your need. In **Message Text**, you can map fields from the Apify trigger, such as **Status** or **Details page URL**.
 
 ![Zapier choosing Action event](../images/zapier-zap-action.png)
 

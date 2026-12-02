@@ -84,7 +84,7 @@ If your agent needs to act on a user's third-party accounts - posting to Slack, 
 
 ## Access LLMs with OpenRouter
 
-The [OpenRouter](https://apify.com/apify/openrouter) Actor provides access to 100+ LLMs through your Apify account. Supported providers include OpenAI, Anthropic, Google, Mistral, Meta, and more. No separate API keys or billing setup required - the Actor charges usage to your Apify account with pay-per-event pricing (the `openrouter-api-usage` event).
+The [OpenRouter](https://apify.com/apify/openrouter) Actor provides access to 100+ LLMs through your Apify account. Supported providers include OpenAI, Anthropic, Google, Mistral, Meta, and more. No separate API keys or billing setup required - the Actor charges usage to your Apify account with pay-per-event pricing.
 
 :::caution Paid account recommended
 

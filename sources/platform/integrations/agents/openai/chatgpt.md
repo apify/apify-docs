@@ -31,7 +31,7 @@ Before connecting ChatGPT to Apify, you'll need:
 
 ## Create an MCP connector
 
-1. In ChatGPT, go to [Plugins](https://chatgpt.com/plugins), select **+**, and then select **Add custom MCP server**.
+1. In ChatGPT, go to **Plugins**, select **+**, and then select **Add custom MCP server**.
 
 1. Fill in the following fields:
 
