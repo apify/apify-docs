@@ -11,7 +11,7 @@ With [Apify integration for Zapier](https://zapier.com/apps/apify/integrations),
 
 Your Zaps can run Actors and tasks, fetch a web page, search Apify Store, read datasets and key-value stores, and look up or abort Actor runs. A Zap can also start whenever an Actor or a task run finishes.
 
-You can build Zaps in the Zapier editor, or describe a workflow to an AI tool like Claude, ChatGPT, or Cursor and let it build the Zap for you. For the full list of operations, see [Triggers](#triggers), [Actions](#actions), and [Searches](#searches).
+You can build Zaps in the Zap editor, or describe a workflow to an AI tool like Claude, ChatGPT, or Cursor and let it build the Zap for you. For the full list of operations, see [Triggers](#triggers), [Actions](#actions), and [Searches](#searches).
 
 <ThirdPartyDisclaimer />
 
@@ -91,17 +91,17 @@ When the test passes, publish the Zap. Once you turn it on, the Zap runs the Act
 
 ## Build Zaps with Apify from AI tools
 
-With [Next Gen Zaps](https://docs.zapier.com/zaps/what-is-a-zap), you describe a workflow in plain language to an AI tool, such as Claude, ChatGPT, or Cursor. The AI tool builds the Zap through [Zapier MCP](https://docs.zapier.com/mcp/home), tests a draft, and publishes it. The Zap then runs on Zapier, on a schedule or when an app event happens, without your AI tool.
+Describe an automation to an AI tool you already use, such as Claude, ChatGPT, or Cursor, and it builds a Zap that connects Apify with your other apps. Your AI tool builds the Zap, and Zapier keeps it running after the conversation ends. The Zap starts on a schedule, a webhook, or an app event, like a finished Actor run.
 
-All Apify [triggers](#triggers), [actions](#actions), and [searches](#searches) are available to the AI tool.
+The AI tool can use all Apify [triggers](#triggers), [actions](#actions), and [searches](#searches). Zapier handles authentication with each connected app, so you don't give your Apify credentials to the AI tool.
 
-Next Gen Zaps are in open beta. To build one:
+To build a Zap from an AI tool:
 
 1. Connect your Apify account in Zapier, as described in [Step 2](#step-2-create-a-connection-to-your-apify-account).
-1. Connect Zapier MCP to your AI tool. Follow the [Zapier MCP quickstart](https://docs.zapier.com/mcp/get-started/quickstart).
+1. Connect Zapier to Claude or ChatGPT, or add Zapier to Cursor. For other AI tools, follow the [Zapier MCP quickstart](https://docs.zapier.com/mcp/get-started/quickstart).
 1. Describe the workflow and ask the AI tool to build it as a Zap.
 
-For the full flow, prerequisites, and pricing, see Zapier's guide to [getting started with Next Gen Zaps](https://docs.zapier.com/zaps/get-started-with-zaps).
+The AI tool connects through Zapier MCP, a hosted MCP server at `https://mcp.zapier.com/api/v1/connect`. For availability, plans, and pricing, see Zapier's guide to [building Zaps from an AI tool](https://help.zapier.com/hc/en-us/articles/48391476448141).
 
 ### Example: Collect Google Maps leads weekly
 
