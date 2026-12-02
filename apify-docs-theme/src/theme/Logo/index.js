@@ -51,22 +51,28 @@ export default function Logo(props) {
         );
     }
     // The "apify" part of the logo links to apify.com, the "docs" part to the docs homepage.
-    // Two links are laid over the image, since links can't be nested.
-    const { className, style, ...wrapperRest } = propsRest;
+    // Two links are laid over the image, since links can't be nested. They sit in an image-sized
+    // wrapper, so the split stays correct even when the outer element is stretched (e.g. sidebar logo).
+    const { className, tabIndex, ...wrapperRest } = propsRest;
+    const overlayStyle = { position: 'absolute', top: 0, bottom: 0 };
     return (
-        <div className={className} style={{ ...style, position: 'relative' }} {...wrapperRest}>
-            <LogoThemedImage logo={logo} alt={alt} imageClassName={imageClassName} />
-            <a
-                href={APIFY_URL}
-                aria-label="Apify"
-                style={{ position: 'absolute', top: 0, bottom: 0, left: 0, width: APIFY_PART_WIDTH }}
-            />
-            <Link
-                to={logoLink}
-                aria-label="Apify documentation"
-                {...(logo.target && { target: logo.target })}
-                style={{ position: 'absolute', top: 0, bottom: 0, right: 0, left: APIFY_PART_WIDTH }}
-            />
+        <div className={className} {...wrapperRest}>
+            <span style={{ position: 'relative', display: 'inline-flex' }}>
+                <LogoThemedImage logo={logo} alt={alt} imageClassName={imageClassName} />
+                <a
+                    href={APIFY_URL}
+                    aria-label="Apify"
+                    tabIndex={tabIndex}
+                    style={{ ...overlayStyle, left: 0, width: APIFY_PART_WIDTH }}
+                />
+                <Link
+                    to={logoLink}
+                    aria-label="Apify documentation"
+                    tabIndex={tabIndex}
+                    {...(logo.target && { target: logo.target })}
+                    style={{ ...overlayStyle, right: 0, left: APIFY_PART_WIDTH }}
+                />
+            </span>
         </div>
     );
 }
