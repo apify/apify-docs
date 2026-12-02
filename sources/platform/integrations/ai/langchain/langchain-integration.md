@@ -15,11 +15,13 @@ Start with the [quick start](#quick-start) to scrape a single URL and confirm yo
 
 ## Quick start
 
-Install the package:
+Install the package. It requires Python 3.11 or newer and LangChain 1.x (`langchain-core` 1.0 or newer):
 
 ```bash
 pip install langchain-apify
 ```
+
+If you're upgrading from `langchain-apify` 0.x, see the [upgrade guide](https://github.com/apify/langchain-apify/blob/main/UPGRADING.md) for the breaking changes in 1.0.
 
 Then scrape a page to markdown with a single tool. This needs no LLM and no OpenAI key:
 
