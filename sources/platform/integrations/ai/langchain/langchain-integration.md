@@ -81,7 +81,7 @@ Run the Actor, wait for it to finish, and fetch its results from the Apify datas
 
 ```python
 apify = ApifyWrapper()
-llm = ChatOpenAI(model="gpt-5.4-mini")
+llm = ChatOpenAI(model="gpt-6-luna")
 
 loader = apify.call_actor(
     actor_id="apify/website-content-crawler",
@@ -164,7 +164,7 @@ os.environ["OPENAI_API_KEY"] = "Your OpenAI API key"
 os.environ["APIFY_TOKEN"] = "Your Apify API token"
 
 apify = ApifyWrapper()
-llm = ChatOpenAI(model="gpt-5.4-mini")
+llm = ChatOpenAI(model="gpt-6-luna")
 
 print("Call website content crawler ...")
 loader = apify.call_actor(

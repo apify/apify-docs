@@ -36,7 +36,7 @@ from langchain_openai import ChatOpenAI
 os.environ["APIFY_TOKEN"] = "Your Apify API token"
 os.environ["OPENAI_API_KEY"] = "Your OpenAI API key"
 
-agent = create_agent(ChatOpenAI(model="gpt-5.4-mini"), [ApifyRAGWebBrowserTool()])
+agent = create_agent(ChatOpenAI(model="gpt-6-luna"), [ApifyRAGWebBrowserTool()])
 result = agent.invoke({"messages": [("human", "Search the web and tell me what Apify is.")]})
 print(result["messages"][-1].content)
 ```
@@ -82,7 +82,7 @@ os.environ["APIFY_TOKEN"] = "Your Apify API token"
 Instantiate the LLM and the Apify tools:
 
 ```python
-llm = ChatOpenAI(model="gpt-5.4-mini")
+llm = ChatOpenAI(model="gpt-6-luna")
 
 browser = ApifyRAGWebBrowserTool()
 tiktok = ApifyTikTokScraperTool()
@@ -176,7 +176,7 @@ from langchain_openai import ChatOpenAI
 os.environ["OPENAI_API_KEY"] = "Your OpenAI API key"
 os.environ["APIFY_TOKEN"] = "Your Apify API token"
 
-llm = ChatOpenAI(model="gpt-5.4-mini")
+llm = ChatOpenAI(model="gpt-6-luna")
 
 browser = ApifyRAGWebBrowserTool()
 tiktok = ApifyTikTokScraperTool()
@@ -203,7 +203,7 @@ from langchain.agents import create_agent
 from langchain_apify import APIFY_SEARCH_TOOLS, APIFY_SOCIAL_TOOLS
 from langchain_openai import ChatOpenAI
 
-llm = ChatOpenAI(model="gpt-5.4-mini")
+llm = ChatOpenAI(model="gpt-6-luna")
 tools = [tool_cls() for tool_cls in APIFY_SEARCH_TOOLS + APIFY_SOCIAL_TOOLS]
 agent_executor = create_agent(llm, tools)
 ```
@@ -217,7 +217,7 @@ from langchain.agents import create_agent
 from langchain_apify import ApifyActorsTool
 from langchain_openai import ChatOpenAI
 
-llm = ChatOpenAI(model="gpt-5.4-mini")
+llm = ChatOpenAI(model="gpt-6-luna")
 trends = ApifyActorsTool("apify/google-trends-scraper", handle_tool_error=True)
 agent_executor = create_agent(llm, [trends])
 ```
