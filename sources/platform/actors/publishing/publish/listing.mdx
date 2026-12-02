@@ -1,12 +1,12 @@
 ---
 title: Get your Actor listed in Apify Store
 sidebar_label: Get listed in Apify Store
-description: Get your published Actor listed in Apify Store search. Learn the listing requirements, how to fix failed checks, and how to track listing status.
+description: Make your published Actor discoverable in Apify Store search. See which requirements it must meet, fix failed checks, and track its listing status.
 slug: /actors/publishing/listing
 sidebar_position: 1
 ---
 
-Publishing makes your Actor public, so a person with the link can open and run it. To appear in Apify Store search and recommendations, your Actor also needs to get listed.
+Publishing makes your Actor public, so anyone with the link can open and run it. To appear in Apify Store search and recommendations, your Actor also needs to get listed.
 
 ## Listing requirements
 
@@ -15,9 +15,13 @@ To get listed in Apify Store, your Actor must pass all the following checks:
 | Check | How to pass the check |
 | --- | --- |
 | Actor has a README | Add a [README](/actors/publishing/actor-readme). |
+| README isn't a template | Update the README that comes with the Actor template with instructions on how to use your Actor. |
 | Actor has an input schema | Define an [input schema](/actors/development/actor-definition/input-schema). |
 | Actor has an output schema | Define an [output schema](/actors/development/actor-definition/output-schema). |
+| Actor doesn't use the default name | Replace the default `my-actor` name with a custom name. |
 | Actor isn't deprecated | Change your [Actor status](/actors/publishing/actor-status) from **Deprecated**. |
+
+Apify runs the listing checks after you publish your Actor. The checks also run regularly for your already listed Actors.
 
 ### View and fix failed checks
 
@@ -44,13 +48,13 @@ Each of your Actors has one of the following statuses:
 | --- | --- |
 | **Private** | The Actor isn't published. |
 | **Listing pending** | The Actor is published, and the listing checks are running. |
-| **Listed** | The Actor appears in search results in Apify Store. |
-| **Not listed** | The Actor is published but doesn't meet the listing requirements. Users can open the Actor from a direct link and run it from Apify Console or through the API using its full name. |
-| **Delisting on _date_** | The Actor is published and listed, but it fails a listing check. If you don't fix the issue, the Actor will get delisted on the specified date. |
+| **Listed** | The Actor is published and appears in search results in Apify Store. |
+| **Not listed** | The Actor is published but doesn't meet the listing requirements. Users can open the Actor from a direct link and run it from Apify Console or through the API using its full name, such as `username/actor-name`. |
+| **Delisting on _date_** | The Actor is published and listed, but it fails a listing check. If you don't fix the issue, your Actor's status will change to **Not listed** on the specified date. |
 
 ### Timing and notifications
 
-The checks start when you publish an Actor and can take up to 3 business days. When your Actor is listed or fails its first check, you get an email and a notification in Apify Console.
+The checks start when you publish an Actor and can take up to 3 business days. When your Actor is listed or fails the check for the first time, you get an email and a notification in Apify Console.
 
 If a recheck fails, you don't get notified. You can [check the listing status](#listing-status) of your Actor in Console.
 
