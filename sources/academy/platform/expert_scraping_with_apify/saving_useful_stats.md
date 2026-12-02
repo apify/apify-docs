@@ -11,17 +11,17 @@ pagination: true
 
 ---
 
-Using Crawlee and the Apify SDK, we are now able to collect and format data coming directly from websites and save it into a Key-Value store or Dataset. This is great, but sometimes, we want to store some extra data about the run itself, or about each request. We might want to store some extra general run information separately from our results or potentially include statistics about each request within its corresponding dataset item.
+Our scraper uses Crawlee and the Apify SDK to collect data from websites and save it into a dataset. This is great, but sometimes, we want to store some extra data about the run itself, or about each request. We might want to store some extra general run information separately from our results or potentially include statistics about each request within its corresponding dataset item.
 
-The types of values that are saved are totally up to you, but the most common are error scores, number of total saved items, number of request retries, number of CAPTCHAs hit, etc. Storing these values is not always necessary, but can be valuable when debugging and maintaining an Actor. As your projects scale, this will become more and more useful and important.
+The types of values that are saved are up to you, but the most common are error scores, number of total saved items, number of request retries, number of CAPTCHAs hit, etc. Storing these values is not always necessary, but can be valuable when debugging and maintaining an Actor. As your projects scale, this will become more and more useful and important.
 
 ## Learning 🧠 {#learning}
 
 Before moving on, give these valuable resources a quick lookover:
 
 - Refamiliarize with the various available data on the [Request object](https://crawlee.dev/api/core/class/Request).
-- Learn about the [`failedRequestHandler` function](https://crawlee.dev/api/browser-crawler/interface/BrowserCrawlerOptions#failedRequestHandler).
-- Understand how to use the [`errorHandler`](https://crawlee.dev/api/browser-crawler/interface/BrowserCrawlerOptions#errorHandler) function to handle request failures.
+- Learn about the [`failedRequestHandler` function](https://crawlee.dev/api/basic-crawler/interface/BasicCrawlerOptions#failedRequestHandler).
+- Understand how to use the [`errorHandler`](https://crawlee.dev/api/basic-crawler/interface/BasicCrawlerOptions#errorHandler) function to handle request failures.
 - Ensure you are comfortable using [key-value stores](/sdk/js/docs/guides/result-storage#key-value-store) and [datasets](/sdk/js/docs/guides/result-storage#dataset), and understand the differences between the two storage types.
 
 ## Knowledge check 📝 {#quiz}
@@ -42,7 +42,7 @@ In our Amazon Actor, each dataset result must now have the following extra keys:
 }
 ```
 
-Also, an object including these values should be persisted during the run in th Key-Value store and logged to the console every 10 seconds:
+Also, an object including these values should be persisted during the run in the key-value store and logged to the console every 10 seconds:
 
 ```json
 {
@@ -55,6 +55,8 @@ Also, an object including these values should be persisted during the run in th 
     "totalSaved": 43 // total number of saved items throughout the entire run
 }
 ```
+
+When you're done, [deploy your changes](./managing_source_code.md#deploying-changes-to-the-amazon-scraper): commit them, including new files, and run `git push`. Once the new build finishes, run the Actor in Apify Console to check that it works.
 
 [**Solution**](./solutions/saving_stats.md)
 
