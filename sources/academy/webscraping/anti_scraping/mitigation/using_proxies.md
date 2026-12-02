@@ -56,17 +56,17 @@ INFO  CheerioCrawler: Exporting data
 ...
 ```
 
-:::tip Build it step by step
+:::tip Build a scraper step by step
 
 If you'd like to learn how to build such a scraper step by step, see the [Using a framework](../../scraping_basics_javascript/12_framework.md) lesson of the [Web scraping basics](../../scraping_basics_javascript/index.md) course.
 
 :::
 
-In order to implement a proxy pool, we will first need some proxies. We'll try the free [Fast proxy tester and scraper](https://apify.com/mstephen190/proxy-scraper) Actor from Apify Store to get a list of free public proxies.
+To implement a proxy pool, we'll first need some proxies. We'll try the free [Fast proxy tester and scraper](https://apify.com/mstephen190/proxy-scraper) Actor from Apify Store to get a list of free public proxies.
 
 :::caution Free proxies
 
-Free proxies are often slow or offline, so expect some of them to fail. They're also a security risk: whoever runs a proxy can see every site you visit through it, and can read or change any plain-HTTP traffic. Don't send anything sensitive through free proxies.
+Free proxies are often slow or offline, so expect some of them to fail. They're also a security risk. Whoever runs a proxy can see every site you visit through it, and can read or change any plain-HTTP traffic. Don't send anything sensitive through free proxies.
 
 :::
 
@@ -136,7 +136,7 @@ These logs confirm that our proxies are being used and rotated successfully by C
 
 ## Switch to Apify Proxy
 
-The Apify SDK, which builds on Crawlee, integrates with [Apify Proxy](https://apify.com/proxy), a service that provides access to pools of both residential and datacenter IP addresses. A `proxyConfiguration` using Apify Proxy needs the `apify` package, which doesn't come with `crawlee`, so install it first with `npm install apify`. Then the configuration might look something like this:
+The Apify SDK, which builds on Crawlee, integrates with [Apify Proxy](https://apify.com/proxy), a service that provides access to pools of both residential and datacenter IP addresses. A `proxyConfiguration` using Apify Proxy needs the `apify` package, so install it first with `npm install apify`. Then the configuration might look something like this:
 
 ```js
 import { Actor } from 'apify';
@@ -150,7 +150,7 @@ const crawler = new CheerioCrawler({ proxyConfiguration });
 // ...
 ```
 
-Notice that we didn't provide it a list of proxy URLs. Apify Proxy serves as the proxy pool. It defaults to datacenter IP addresses, which are the fastest and most affordable, but also the most likely to be blocked by anti-scraping protections. If they get blocked, you can switch to more expensive types of proxies, such as [residential proxies](/proxy/residential-proxy) or [Unblocker](/proxy/unblocker). Setting `countryCode` to `US` limits the IP addresses to US ones.
+Notice that we didn't provide a list of proxy URLs. Apify Proxy serves as the proxy pool. It defaults to datacenter IP addresses, which are the fastest and most affordable, but also the most likely to be blocked by anti-scraping protections. If they get blocked, you can switch to more expensive types of proxies, such as [residential proxies](/proxy/residential-proxy) or [Unblocker](/proxy/unblocker). Setting `countryCode` to `US` limits the IP addresses to US ones.
 
 On the Apify platform, the SDK finds your credentials on its own. When you run the scraper locally, set the `APIFY_TOKEN` or `APIFY_PROXY_PASSWORD` environment variable first. Without them, the SDK logs a warning, and your requests won't go through Apify Proxy.
 
