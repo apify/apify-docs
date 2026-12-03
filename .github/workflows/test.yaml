@@ -79,7 +79,7 @@ jobs:
                         extra_args=("$@")
                         actual=$(curl -s -D - -o "$body_sink" "${retry_opts[@]}" "${extra_args[@]}" "$url" | grep -i "^$header" | tr -d '\r' | tail -1 || true)
                         echo "→ $url → $actual"
-                        echo "$actual" | grep -q "$expected" || (echo "❌ Expected '$expected' in '$header' for $url" && exit 1)
+                        grep -q "$expected" <<< "$actual" || (echo "❌ Expected '$expected' in '$header' for $url" && exit 1)
                     }
 
                     function assert_status() {
@@ -117,7 +117,7 @@ jobs:
                         extra_args=("$@")
                         actual=$(curl -s -L -o "$body_sink" -w "%{content_type}" "${retry_opts[@]}" "${extra_args[@]}" "$url")
                         echo "→ $url → final Content-Type: $actual"
-                        echo "$actual" | grep -q "$expected" || (echo "❌ Expected '$expected' in final Content-Type for $url, got '$actual'" && exit 1)
+                        grep -q "$expected" <<< "$actual" || (echo "❌ Expected '$expected' in final Content-Type for $url, got '$actual'" && exit 1)
                     }
 
                     # Asserts that the HTML at $url contains a
