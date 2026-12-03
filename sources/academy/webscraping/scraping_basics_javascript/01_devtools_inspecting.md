@@ -6,10 +6,7 @@ slug: /scraping-basics-javascript/devtools-inspecting
 pagination: true
 ---
 
-import LegacyJsCourseAdmonition from '@site/src/components/LegacyJsCourseAdmonition';
 import Exercises from '../scraping_basics/_exercises.mdx';
-
-<LegacyJsCourseAdmonition />
 
 **In this lesson we'll use the browser tools for developers to inspect and manipulate the structure of a website.**
 
