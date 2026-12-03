@@ -30,7 +30,7 @@ Learn more about bundles here: [Actor bundles](/academy/build-and-publish/how-to
 
 ## Public and private Actors
 
-Actors on Apify Store can be public or private:
+Actors can be public or private:
 
 - Private Actors are only accessible to you in Apify Console. You can use them without exposing them to the web. However, you can still share the results they produce.
 - Public Actors can be run by anyone. Once the public Actors meet the [listing requirements](/actors/publishing/listing), they also appear in [Apify Store](https://apify.com/store). You can choose to make them free or set a price. By publishing your web scrapers and automation solutions, you can attract users and generate income.
