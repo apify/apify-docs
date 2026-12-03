@@ -240,7 +240,7 @@ See [Host custom connectors](https://docs.camunda.io/docs/guides/host-custom-con
 The connectors runtime must be reachable from the public internet so Apify can deliver webhook events to it.
 
 - Production: expose the runtime through your ingress, reverse proxy, or load balancer with a stable HTTPS URL.
-- Local development: use a tunneling tool like [ngrok](https://ngrok.com/) pointed at the _host port you published_ (e.g. `ngrok http 8086` for the `-p 8086:8080` mapping above, not the container's internal `8080`), and paste the public tunnel URL into the **Camunda webhook URL** field on each inbound template.
+- Local development: use a tunneling tool like [ngrok](https://ngrok.com/) pointed at the _host port you published_ (e.g. `ngrok http 8086` for the `-p 8086:8080` mapping above, not the container's internal `8080`).
 
 Whichever address you choose, paste it into the **Camunda webhook URL** field on each inbound template. The connector takes care of registering and removing the Apify-side webhook automatically on BPMN deploy and undeploy. See [Configure the Camunda webhook URL](#configure-the-camunda-webhook-url) below for more on this field.
 
@@ -257,13 +257,9 @@ The Apify Outbound Connector lets your BPMN process invoke operations on Apify. 
 
 To learn where to find the Actor, task, or dataset IDs in Apify Console, see [Find resource IDs](#find-resource-ids).
 
-:::note FEEL expressions
+### Actions
 
 A leading `=` in a value denotes a Friendly Enough Expression Language (FEEL) expression. For example, `=runResult.data.id` means "evaluate the FEEL expression `runResult.data.id`".
-
-:::
-
-### Actions
 
 #### Run Actor
 
@@ -277,7 +273,7 @@ Start a new execution of an Actor.
 | **Wait for Finish** | `true` (Synchronous) or `false` (Asynchronous) |
 | **Timeout (seconds)** | _(Optional)_ Maximum duration for the run |
 | **Memory (MB)** | _(Optional)_ Memory allocation; one of 128, 256, 512, 1024, 2048, 4096, 8192, 16384, or 32768 MB |
-| **Build** | _(Optional)_ Build tag to use (defaults to `latest`) |
+| **Build tag** | _(Optional)_ Build tag to use (defaults to the Actor's default build) |
 
 Wait for Finish options:
 
@@ -296,7 +292,7 @@ Execute a saved Actor task.
 | **Wait for Finish** | `true` (Synchronous) or `false` (Asynchronous) |
 | **Timeout (seconds)** | _(Optional)_ Maximum duration |
 | **Memory (MB)** | _(Optional)_ Memory allocation; one of 128, 256, 512, 1024, 2048, 4096, 8192, 16384, or 32768 MB |
-| **Build** | _(Optional)_ Build tag to use (defaults to `latest`) |
+| **Build tag** | _(Optional)_ Build tag to use (defaults to the task's default build) |
 
 #### Web Fetch
 
@@ -385,7 +381,7 @@ The connector distinguishes user-input errors from transient errors automaticall
 
 Inbound connectors enable Apify to start or resume your Camunda processes via webhooks.
 
-- The connector receives webhooks whenever a run reaches a terminal status (`SUCCEEDED`, `FAILED`, `TIMED_OUT`, or `ABORTED`). The connector monitors all four simultaneously; use the Activation Condition to filter which events trigger your process.
+- The connector receives webhooks whenever a run reaches a terminal status (`SUCCEEDED`, `FAILED`, `TIMED-OUT`, or `ABORTED`).
 - Activation Condition: Use this optional filter to specify which events should actually trigger the connector.
 - Compatibility: Inbound connectors work in Self-Managed and Hybrid setups (your connectors runtime hosts the Apify code; see [Installation](#installation)).
 
@@ -396,11 +392,7 @@ For end-to-end examples, refer to [Usage patterns](#usage-patterns).
 
 When an Actor or task run reaches a terminal status, Apify needs to know where to send (POST) the event data. The destination is your Camunda cluster's inbound webhook endpoint.
 
-:::note Managed connectors runtime
-
-The Camunda Connector SDK does not expose its own callback address - especially in Camunda SaaS environments, where Camunda manages the connectors runtime.
-
-:::
+The Camunda Connector SDK doesn't expose the runtime's callback address, so you provide it.
 
 To set it up:
 
@@ -474,12 +466,6 @@ A _correlation key_ is a value present in both:
 - The webhook payload (typically: `connectorData.runId` on the payload side)
 
 The two values must match exactly. If they do not, the event is silently ignored.
-
-:::note Start event exception
-
-The plain start event does not require correlation; each event creates a new top-level process instance.
-
-:::
 
 ### Common fields
 
@@ -660,8 +646,6 @@ Configuration: Uses the [common inbound fields](#common-fields), plus:
 | **Message ID Expression** | _(Optional)_ Expression to extract a unique ID from the webhook payload for deduplication |
 | **Message TTL** | _(Optional)_ Time-to-live for the message in the broker as an ISO-8601 duration (e.g. `PT1H`) |
 
-![Configuring the Intermediate Catch Event connector](../images/camunda/modeler/intermediate-setup.webp)
-
 ### Boundary event
 
 The Apify Boundary Event Connector allows your Camunda process to respond to Apify events while an activity (such as a user task or subprocess) is still running.
@@ -741,7 +725,7 @@ Apify Connectors are packaged as _element templates_ (JSON files defining the co
 
     ![Uploading the connector template](../images/camunda/modeler/upload-template.webp)
 
-1. Publish the connector template to the project.
+1. Select **Publish** > **Publish to project**.
 
     ![Publishing the connector template](../images/camunda/modeler/publish-template.webp)
 
@@ -826,8 +810,6 @@ In Web Modeler, switch to the **Play** tab and click **Start instance with cache
 
 ![Play mode: completed instance with variables](../images/camunda/operate/select-finished.webp)
 
-![Deploying the process](../images/camunda/modeler/set-inputs-and-deploy.webp)
-
 ## Usage patterns
 
 ### Trigger a workflow on Actor run completion
@@ -877,11 +859,7 @@ Steps:
 
 1. In the process body, use `runResult.connectorData.defaultDatasetId` to fetch dataset items, post to Slack, write to a database, or hand off to other services.
 
-:::tip Deploy, do not Play
-
-Start event flows require a persistent webhook in Apify. Deploy the process without running it, then trigger it from Apify - see [Deploy vs play mode](#deploy-vs-play-mode).
-
-:::
+1. Deploy the process without running it, then trigger it from Apify - see [Deploy vs play mode](#deploy-vs-play-mode).
 
 If you need deduplication (e.g. to avoid double-processing an event that fires twice), use the [message start event](#message-start-event) instead.
 
@@ -1063,12 +1041,10 @@ Top-level structure:
 
 Event types (`eventType`):
 
-- `ACTOR.RUN.CREATED`: A new Actor run has been created
 - `ACTOR.RUN.SUCCEEDED`: Run finished with status `SUCCEEDED`
 - `ACTOR.RUN.FAILED`: Run finished with status `FAILED`
 - `ACTOR.RUN.ABORTED`: Run finished with status `ABORTED`
 - `ACTOR.RUN.TIMED_OUT`: Run finished with status `TIMED-OUT`
-- `ACTOR.RUN.RESURRECTED`: Run has been resurrected (moved back to `RUNNING`)
 
 Run statuses (`status`):
 
