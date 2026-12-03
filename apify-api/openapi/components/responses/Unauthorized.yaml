@@ -1,9 +1,18 @@
-description: Unauthorized - authentication required or invalid token.
+description: Unauthorized - the authentication token is missing or not valid.
 content:
   application/json:
     schema:
       $ref: ../schemas/common/ErrorResponse.yaml
-    example:
-      error:
-        type: invalid-token
-        message: Authentication token is not valid.
+    examples:
+      token-not-provided:
+        summary: The request doesn't include an API token.
+        value:
+          error:
+            type: token-not-provided
+            message: Authentication token was not provided
+      user-or-token-not-found:
+        summary: The API token isn't valid, or its user no longer exists.
+        value:
+          error:
+            type: user-or-token-not-found
+            message: User was not found or authentication token is not valid

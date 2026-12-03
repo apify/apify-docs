@@ -24,10 +24,11 @@ const $ = cheerio.load(html);
 for (const element of $('.plp-mastercard').toArray()) {
   const $productCard = $(element);
 
-  const descriptionText = $productCard.find('.plp-text').text();
+  const descriptionText = $productCard.find('.plp-price-module__description').text();
   const dimensions = parseDimensions(descriptionText);
   if (dimensions) {
-    const price = $productCard.find('.plp-price__integer').text().replaceAll(' ', '').trim();
+    const $price = $productCard.find('.plp-price-module__current-price .plp-price__integer');
+    const price = $price.text().replaceAll(' ', '').trim();
     console.log(`${dimensions.join(' | ')} ... ${price} SEK`);
   }
 }
