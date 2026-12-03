@@ -93,6 +93,6 @@ The example above focuses on accessing a run's default dataset, but the approach
 
 ## Make your Actor available to other users
 
-To allow other users to use your Actor as an integration, [publish it in Apify Store](/actors/publishing). Users can then find it in the **Add integration** dialog on the **Integrations** tab of any Actor.
+To allow other users to use your Actor as an integration, [publish it](/actors/publishing). Once your Actor meets the [listing requirements](/actors/publishing/listing), it becomes available in Apify Store. Users can then find it in the **Add integration** dialog on the **Integrations** tab of any Actor.
 
 Some Actors are only relevant to a few - or even just one - other Actor. For example, an Actor that scrapes profiles from a social network is relevant for Actors that produce usernames from that network, but not for Actors that produce product lists. Apify curates these pairings, and a paired Actor appears under **Suggested for this Actor** on the source Actor's **Integrations** tab.
