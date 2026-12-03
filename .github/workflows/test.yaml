@@ -149,6 +149,13 @@ jobs:
                     # Literal backslash (simulates CDN pre-decoding %5C before forwarding)
                     assert_no_redirect "http://localhost:8080" --request-target '/\evil.com/'
                     assert_no_redirect "http://localhost:8080" --request-target '///\evil.com/'
+                    # Server-level rewrites run before location matching, so the
+                    # /platform catch-all must not copy a backslash into Location
+                    assert_no_redirect "http://localhost:8080/platform/%5C%5Cevil.com/path"
+                    assert_no_redirect "http://localhost:8080/platform/%5Cevil.com"
+                    assert_no_redirect "http://localhost:8080" --request-target '/platform/\\evil.com/path'
+                    # The /platform catch-all must still redirect normal URLs
+                    assert_status "http://localhost:8080/platform/actors" "301"
                     # Normal trailing-slash redirect must still work
                     assert_status "http://localhost:8080/proxy/datacenter-proxy/" "302"
 
