@@ -19,7 +19,7 @@ Thus far, every time we've updated our code on the Apify platform, we've used th
 
 If you're not yet familiar with Git, please get familiar with it through the [Git documentation](https://git-scm.com/docs), then take a quick moment to read about [GitHub integration](/integrations/github) in the Apify docs.
 
-Also, try to explore the **Multifile editor** in **filter-actor**, which you created in the previous lesson, before moving forward.
+Also, try to explore the **Web IDE** in **filter-actor**, which you created in the previous lesson, before moving forward.
 
 ## Knowledge check 📝 {#quiz}
 
@@ -48,9 +48,9 @@ git push -u origin main
 
 Once the code is on GitHub, open your **academy-amazon-scraper** Actor in Apify Console. On the **Source** tab, change **Source type** from **Web IDE**, which is what we've been using so far, to **Git repository**.
 
-Then, go ahead and paste the link to your repository into the **Git URL** text field and click **Save**.
+Select **Change** in the **Provider** row and connect your GitHub account. Then, go ahead and paste the link to your repository into the **Git URL** text field and click **Save**. For more details, see [Source types](/actors/development/deployment/source-types#git-repository).
 
-The final step is to check your **Build settings**. Under the Git URL field, there're two options: **Automatic builds** and **Manual builds**. Select **Automatic builds**. It tells Apify to rebuild your Actor whenever you push to GitHub, with no extra configuration needed.
+The final step is to check your **Build settings**. Under the Git URL field, there're two options: **Automatic builds** and **Manual builds**. Select **Automatic builds**. It tells Apify to rebuild your Actor whenever you push to GitHub. Automatic builds work only if your connected GitHub account can administer the repository, which is the case for a repository you own. See [Continuous integration](/actors/development/deployment/continuous-integration) for details.
 
 ![Build settings with Automatic builds selected](./images/build-settings.webp)
 

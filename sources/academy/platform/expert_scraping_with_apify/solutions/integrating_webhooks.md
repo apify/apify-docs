@@ -259,7 +259,7 @@ Additionally, the **filter-actor** should have a new run. Its **Output** tab sho
 
 **Q: Within itself, can you get the exact time that an Actor was started?**
 
-**A:** Yes. The time the Actor was started can be retrieved through the `startedAt` property from the `Actor.getEnv()` function, or directly from `process.env.APIFY_STARTED_AT`
+**A:** Yes. The time the Actor was started can be retrieved through the `startedAt` property from the `Actor.getEnv()` function, or directly from the `ACTOR_STARTED_AT` [environment variable](/actors/development/programming-interface/environment-variables).
 
 **Q: What are the types of default storages connected to an Actor's run?**
 
@@ -272,6 +272,10 @@ Additionally, the **filter-actor** should have a new run. Its **Output** tab sho
 **Q: How can you run an Actor with Puppeteer on the Apify platform with headless mode set to `false`?**
 
 **A:** This can be done by using the `actor-node-puppeteer-chrome` Docker image and making sure that `launchContext.launchOptions.headless` in `PuppeteerCrawlerOptions` is set to `false`.
+
+**Q: How do Actor-to-Actor integrations relate to webhooks, and why does this lesson use a raw webhook instead?**
+
+**A:** [Actor-to-Actor integrations](/integrations/actors) are webhooks underneath. You set them up in the **Integrations** tab of an Actor, and their form fills in the input of the called Actor for you, so you can't make mistakes in the payload template, such as the quoting mistake this lesson warns about. In practice, they're the easiest way to chain Actors. This lesson uses a raw webhook because it shows what happens under the hood: the event, the API call, and the payload sent to the other Actor.
 
 ## Wrap up {#wrap-up}
 
