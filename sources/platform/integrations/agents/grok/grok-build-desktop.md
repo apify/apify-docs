@@ -11,7 +11,7 @@ import ApifyPluginSkillPrompts from '@site/sources/_partials/_apify-plugin-skill
 import FindGoogleMapsActorPrompt from '@site/sources/_partials/_find-google-maps-actor-prompt.mdx';
 import { CreateApiTokenLink } from '@site/src/components/ApiToken';
 
-The [Grok Build desktop app](https://cursor.com) (formerly Cursor) is an AI-powered code editor that understands your codebase, edits files, runs commands, and completes multi-step development tasks from natural-language prompts. For the terminal version, see the [Grok Build CLI integration](/integrations/grok-build). Some menus, settings, and screenshots in this guide still show the Cursor name.
+The [Grok Build desktop app](https://cursor.com) (formerly Cursor) is an AI-powered code editor that understands your codebase, edits files, runs commands, and completes multi-step development tasks from natural-language prompts. For the terminal version, see the [Grok Build CLI integration](/integrations/grok-build).
 
 The [Apify plugin for the Grok Build desktop app](https://github.com/apify/apify-cursor-plugin) connects the editor to Apify's library of [Actors](https://apify.com/store) and bundles:
 
@@ -115,7 +115,7 @@ export APIFY_TOKEN=<YOUR_API_TOKEN>
 ## Limitations
 
 - Long-running Actors may exceed the time a single tool call waits for completion. Reduce the scope or split the work across multiple prompts.
-- Each Actor run consumes Apify platform usage from your plan in addition to any Grok Build usage. See [Billing](/account/billing) for details.
+- Each Actor run consumes Apify platform usage from your plan in addition to any Grok Build usage. For details, see [Billing](/account/billing).
 - Skills that edit files in your project (Actor development, actorization, SDK integration) make local changes - review them before deploying or committing.
 
 ## Related integrations
