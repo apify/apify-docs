@@ -1,7 +1,8 @@
 title: TieredPricingPerDatasetItem
 description: |
-  Tiered price-per-dataset-item pricing, keyed by subscription tier (e.g. `FREE`, `BRONZE`, `SILVER`, `GOLD`,
-  `PLATINUM`, `DIAMOND`). The actual price applied to a run is resolved from the user's tier.
+  Price per dataset item, keyed by subscription tier. `FREE`, `BRONZE`, `SILVER`, and `GOLD` are
+  always present. `PLATINUM` and `DIAMOND` appear only if the caller has access to them.
+  The price charged for a run is determined by the user's tier.
 type: object
 additionalProperties:
   $ref: ./TieredPricingPerDatasetItemEntry.yaml
