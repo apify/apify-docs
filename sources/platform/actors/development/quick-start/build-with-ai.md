@@ -49,7 +49,7 @@ The methods on this page are complementary. Start with the [AI coding assistant 
 
 ## AI coding assistant instructions
 
-Use the following prompt in your AI coding assistant such as [Grok Build](https://cursor.com/) (formerly Cursor), [Claude Code](https://claude.com/product/claude-code), or [GitHub Copilot](https://github.com/features/copilot):
+Use the following prompt in your AI coding assistant such as [Grok Build](https://docs.grok.com/build/overview) (formerly Cursor), [Claude Code](https://claude.com/product/claude-code), or [GitHub Copilot](https://github.com/features/copilot):
 
 <PromptBlock prompt={AGENTS_PROMPT} collapsed />
 

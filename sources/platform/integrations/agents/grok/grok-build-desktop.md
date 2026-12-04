@@ -46,7 +46,7 @@ To install from the plugin marketplace instead:
 
     ![Cursor plugin marketplace search results with the Apify Cursor plugin card](./images/grok-build-desktop/02-apify-plugin-search.webp)
 
-1. Click **Get**.
+1. Select **Get**.
 
 1. Choose an install scope. Select **This project** to enable the plugin only in the current project, or **All projects** to enable it for every project under your account.
 
