@@ -44,12 +44,17 @@ Cheerio requires us to wrap each element with `$()` again before we can work wit
 ```text
 $ node index.js
 
+
+
     JBL
 JBL Flip 4 Waterproof Portable Bluetooth Speaker
+
+
 
                     Black
 
                   +7
+
 
                     Blue
 
