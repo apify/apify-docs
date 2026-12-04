@@ -12,7 +12,7 @@ Unblocker is a proxy service designed to scrape any website - from pages without
 
 This makes it a good choice for accessing websites with advanced bot protection while keeping your scraping code simple.
 
-Pricing is based on Unblocker units, which are separate from [compute units](/actors/running/usage-and-resources/compute-units). Each successful request costs 10 units. Units are priced per 1,000 at a rate that depends on your plan, and your consumption is displayed on your [proxy usage dashboard](https://console.apify.com/proxy/usage) in Apify Console.
+Pricing is based on Unblocker units, which are separate from [compute units](/actors/running/usage-and-resources/compute-units). The number of units per request depends on how difficult the website is to unblock. For details, see [Pricing](#pricing).
 
 ## Connect to Unblocker
 
@@ -114,6 +114,24 @@ async def main():
 
 </TabItem>
 </Tabs>
+
+## Pricing
+
+Unblocker units are priced per 1,000 at a rate that depends on your plan. For current rates, see [Apify pricing](https://apify.com/pricing). Your consumption is displayed on your [proxy usage dashboard](https://console.apify.com/proxy/usage) in Apify Console.
+
+Each successful request costs units based on its difficulty:
+
+| Difficulty | Units per request | When it applies |
+| --- | --- | --- |
+| Low | 2 | The website responds to a fast, browser-like request. |
+| Medium | 6 | The website needs stronger unblocking, but no browser. |
+| High | 10 | The website needs a real browser to load. |
+
+Unblocker always starts with the cheapest method and switches to a more powerful one only when the website blocks the request, so you pay for the least that works. If Unblocker can't get a response from the website, you aren't charged.
+
+If you set a `country`, Unblocker skips the cheapest method, so each request costs at least 6 units.
+
+To see what a request cost, check the `x-apify-unblocker-units` response header. Each successful response includes it with the number of units the request used.
 
 ## Related features
 
