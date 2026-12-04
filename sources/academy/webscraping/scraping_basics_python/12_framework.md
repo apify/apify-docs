@@ -211,9 +211,11 @@ The code above assumes the `.select_one()` call doesn't return `None`. If your e
 
 :::
 
-Now for the price. We're not doing anything new here - just copy-paste the code from our old scraper. The only change will be in the selector.
+Now for the price. We can mostly reuse the code from our old scraper, but the selector needs a few changes.
 
-The only change will be in the selector. In `oldmain.py`, we look for `.price` within a `product_soup` object representing a product card. Here, we're looking for `.price` within the entire product detail page. It's better to be more specific so we don't accidentally match another price on the same page:
+In `oldmain.py`, we look for `.price` within a `product_soup` object representing a product card. Here, we're looking for `.price` within the entire product detail page. It's better to be more specific so we don't accidentally match another price on the same page.
+
+Discounted products show two prices on the detail page: the sale price and the crossed-out regular price. Both match our selector, but `.select_one()` returns only the first match, which is the sale price. The detail page also always shows the price of the currently selected variant instead of a `From $…` range, so we don't need `min_price` anymore. We'll get the price of each variant later:
 
 ```py
 async def main():
