@@ -31,7 +31,7 @@ In one of the later lessons, we'll be learning how to integrate our Actor on the
 
 ### Docker {#docker}
 
-Docker is a massive topic on its own, but don't be worried! We only expect you to know and understand the very basics of it, which can be learned about in [this short article](https://docs.docker.com/guides/docker-overview/) (10 minute read).
+Docker is a massive topic on its own, but don't be worried! We only expect you to know and understand the very basics of it, which can be learned about in [this short article](https://docs.docker.com/learn/content/what-is-a-container/) (10 minute read).
 
 ### The basics of Actors {#actor-basics}
 
