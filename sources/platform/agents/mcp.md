@@ -18,7 +18,7 @@ using [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-star
 discover and run Actors from [Apify Store](https://apify.com/store), access storages and results,
 and enables AI coding assistants to access Apify documentation and tutorials.
 
-To connect a coding agent such as Claude Code, Cursor, GitHub Copilot, or Codex, install the [Apify plugin](/agents/plugins) instead. It sets up this server together with [Agent Skills](/agents/skills) in one step.
+To connect a coding agent such as Claude Code, Grok Build (formerly Cursor), GitHub Copilot, or Codex, install the [Apify plugin](/agents/plugins) instead. It sets up this server together with [Agent Skills](/agents/skills) in one step.
 
 ![Apify MCP server](../images/apify_mcp_server.png)
 

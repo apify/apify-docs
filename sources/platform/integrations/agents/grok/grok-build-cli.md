@@ -1,7 +1,7 @@
 ---
-title: Grok Build integration
-sidebar_label: Grok Build
-description: Learn how to install the Apify plugin for Grok Build to discover, run, and build Actors with the Apify MCP server directly from your terminal.
+title: Grok Build CLI integration
+sidebar_label: Grok Build CLI
+description: Learn how to install the Apify plugin in the Grok Build CLI to discover, run, and build Actors with the Apify MCP server directly from your terminal.
 slug: /integrations/grok-build
 ---
 
@@ -11,7 +11,7 @@ import ApifyPluginSkillPrompts from '@site/sources/_partials/_apify-plugin-skill
 import FindGoogleMapsActorPrompt from '@site/sources/_partials/_find-google-maps-actor-prompt.mdx';
 import { CreateApiTokenLink } from '@site/src/components/ApiToken';
 
-[Grok Build](https://docs.x.ai/build/overview) is xAI's agentic coding tool that runs in your terminal. It reads and edits your codebase, runs commands, and completes multi-step development tasks.
+The [Grok Build CLI](https://docs.grok.com/build/overview) is the terminal version of Grok Build, an agentic coding tool. It reads and edits your codebase, runs commands, and completes multi-step development tasks. For the desktop app (formerly Cursor), see the [Grok Build desktop app integration](/integrations/grok-build-desktop).
 
 The [Apify plugin for Grok Build](https://github.com/apify/apify-grok-build-plugin) connects Grok Build to Apify's library of [Actors](https://apify.com/store) and bundles:
 
@@ -113,6 +113,7 @@ apify login -t <YOUR_API_TOKEN>
 
 ## Related integrations
 
+- [Grok Build desktop app integration](/integrations/grok-build-desktop) - Install the Apify plugin in the Grok Build desktop app
 - [Claude Code CLI integration](/integrations/claude-code-cli) - Install the Apify plugin for Claude Code
 - [MCP server integration](/mcp) - Use the Apify MCP server with other clients
 
