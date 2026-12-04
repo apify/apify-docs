@@ -16,7 +16,7 @@ jobs:
             -   name: Use Node.js 24
                 uses: actions/setup-node@v7.1.0
                 with:
-                    node-version: 24
+                    node-version: 26
                     check-latest: true
 
             -   uses: apify/actions/pnpm-install@v1.7.0
@@ -295,7 +295,7 @@ jobs:
             -   name: Use Node.js 24
                 uses: actions/setup-node@v7.1.0
                 with:
-                    node-version: 24
+                    node-version: 26
                     check-latest: true
 
             -   uses: apify/actions/pnpm-install@v1.7.0
@@ -320,7 +320,7 @@ jobs:
             -   name: Use Node.js 24
                 uses: actions/setup-node@v7.1.0
                 with:
-                    node-version: 24
+                    node-version: 26
                     check-latest: true
 
             -   uses: apify/actions/pnpm-install@v1.7.0
