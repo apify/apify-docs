@@ -21,7 +21,7 @@ When a migration happens, you want to do a so-called "state transition", which m
 
 Read this [article](/actors/development/builds-and-runs/state-persistence) on migrations and dealing with state transitions.
 
-Before moving forward, read about Actor [events](/sdk/js/docs/upgrading/upgrading-to-v3#events) and how to listen for them.
+Before moving forward, read about Actor [system events](/actors/development/programming-interface/system-events) and how to listen for them. Pay attention to the `migrating` and `aborting` events.
 
 ## Knowledge check 📝 {#quiz}
 

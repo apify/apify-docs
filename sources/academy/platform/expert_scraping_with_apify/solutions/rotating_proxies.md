@@ -99,7 +99,7 @@ Amazon adjusts the page to the location of the visitor. If our scraper used prox
 
 **Q: Construct a proxy URL that will select proxies only from the US.**
 
-**A:** `http://country-US:<proxy_password>@proxy.apify.com:8000`
+**A:** Add the `country-US` parameter to the proxy [username](/proxy#username-parameters), next to the proxy group. For example, to use US residential proxies: `http://groups-RESIDENTIAL,country-US:<proxy_password>@proxy.apify.com:8000`
 
 **Q: What do you need to do to rotate a proxy (one proxy usually has one IP)? How does this differ for CheerioCrawler and PuppeteerCrawler?**
 

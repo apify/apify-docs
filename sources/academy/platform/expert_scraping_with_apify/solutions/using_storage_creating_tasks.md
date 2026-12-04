@@ -15,13 +15,13 @@ pagination: true
 
 **Q: What are the differences between default (unnamed) and named storage? Which one would you use for everyday usage?**
 
-**A:** Unnamed storage is persisted for only 7 days, while named storage is persisted indefinitely. For everyday usage, it is best to use default unnamed storages unless the data should explicitly be persisted for more than 7 days.
+**A:** Unnamed storages are deleted once your plan's data retention period expires, while named storages are kept indefinitely. For everyday usage, it's best to use the default unnamed storages, and to name a storage only when its data needs to outlive the retention period.
 
 > With named storages, it's easier to verify that you're using the correct store, as they can be referred to by name rather than by an ID.
 
 **Q: What is data retention, and how does it work for all types of storages (default and named)?**
 
-**A:** Default/unnamed storages expire after 7 days unless otherwise specified. Named storages are retained indefinitely.
+**A:** Data retention is how long Apify keeps your data, and it depends on your plan. On the free plan, the storages of your 10 most recent runs are kept for 4 months. On paid plans, the retention period follows your plan and you can configure it in your billing settings. Unnamed storages are deleted when the retention period expires, while named storages are retained indefinitely, regardless of the plan. For details, see [Data retention](/storage#data-retention).
 
 ## Wrap up {#wrap-up}
 
