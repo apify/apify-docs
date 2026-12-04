@@ -25,10 +25,10 @@
     "dependencies": {
         "@apify/docs-search-modal": "^1.4.0",
         "@apify/ui-icons": "^1.61.3",
-        "@apify/ui-library": "^1.177.1",
+        "@apify/ui-library": "^1.178.0",
         "@docusaurus/theme-common": "^3.10.2",
         "@stackql/docusaurus-plugin-hubspot": "^1.1.0",
-        "algoliasearch": "^5.65.0",
+        "algoliasearch": "^5.65.1",
         "algoliasearch-helper": "^3.30.3",
         "babel-loader": "^10.1.1",
         "docusaurus-gtm-plugin": "^0.0.2",
