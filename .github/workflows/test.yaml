@@ -266,6 +266,11 @@ jobs:
                     assert_header "http://localhost:8080/platform/actors/running/standby.md" "Location" "^Location: http://[^/]*/actors/running/server-actors[.]md$"
                     assert_header "http://localhost:8080/actors/development/programming-interface/standby" "Location" "^Location: http://[^/]*/actors/development/programming-interface/server-actors$"
 
+                    echo "🧪 Checking removed legacy JS course redirects..."
+                    assert_header "http://localhost:8080/academy/scraping-basics-javascript/legacy" "Location" "^Location: http://[^/]*/academy/scraping-basics-javascript$"
+                    assert_header "http://localhost:8080/academy/scraping-basics-javascript/legacy/data-extraction/save-to-csv.md" "Location" "^Location: http://[^/]*/academy/scraping-basics-javascript/saving-data[.]md$"
+                    assert_header "http://localhost:8080/academy/web-scraping-for-beginners/challenge" "Location" "^Location: http://[^/]*/academy/expert-scraping-with-apify$"
+
                     echo "✅ All Nginx header checks passed."
 
             -   name: Verify per-page .md navigation headers
