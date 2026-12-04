@@ -269,7 +269,6 @@ For a comprehensive example with error handling and reporting, refer to the [Ope
 ## Related integrations
 
 - [ChatGPT integration](/integrations/chatgpt) - Add Apify MCP server as a custom connector in ChatGPT
-- [OpenAI Assistants integration](/integrations/openai-assistants) - Use Apify Actors with OpenAI Assistants API via function calling
 
 ## Resources
 

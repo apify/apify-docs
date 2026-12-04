@@ -9,9 +9,9 @@ toc_max_heading_level: 4
 import ThirdPartyDisclaimer from '@site/sources/_partials/_third-party-integration.mdx';
 import { CreateTokenStep, CopyTokenStep } from '@site/src/components/ApiToken';
 
-Website Content Crawler from [Apify](https://apify.com/apify/website-content-crawler) lets you extract text content from websites to feed AI models, LLM applications, vector databases, or Retrieval Augmented Generation (RAG) pipelines. It supports rich formatting using Markdown, cleans the HTML of irrelevant elements, downloads linked files, and integrates with AI ecosystems like Langchain, LlamaIndex, and other LLM frameworks.
+Website Content Crawler from [Apify](https://apify.com/apify/website-content-crawler) lets you extract text content from websites to feed AI models, LLM applications, vector databases, or Retrieval Augmented Generation (RAG) pipelines. It cleans the HTML of irrelevant elements and returns the content as text and Markdown.
 
-To use these modules, you need an Apify account and, if you don't use OAuth, an API token, which you can [create in Apify Console](/integrations/api#create-api-token). After connecting, you can automate content extraction at scale and incorporate the results into your AI workflows.
+To use the Website Content Crawler by Apify node, you need an Apify account and, if you don't use OAuth, an API token, which you can [create in Apify Console](/integrations/api#create-api-token). After connecting, you can automate content extraction at scale and incorporate the results into your AI workflows.
 
 <ThirdPartyDisclaimer />
 
@@ -32,7 +32,7 @@ For n8n Cloud users, installation is even simpler and doesn't require manual pac
 
 1. Go to the **Canvas** and open the **nodes panel**
 1. Search for **Website Content Crawler by Apify** in the community node registry
-1. Click **Install node** to add the Apify node to your instance
+1. Select **Install node** to add the Apify node to your instance
 
 ![Website Content Crawler by Apify on n8n](images/operations.webp)
 
@@ -45,9 +45,10 @@ On n8n Cloud, instance owners can toggle visibility of verified community nodes 
 ### Connect
 
 1. In n8n Cloud, select **Create Credential**.
-1. Search for Apify OAuth2 API and select **Continue**.
+1. Search for **Apify OAuth2 API** and select **Continue**.
 1. Select **Connect my account** and authorize with your Apify account.
 1. n8n automatically retrieves and stores the OAuth2 tokens.
+1. In the Website Content Crawler by Apify node, set **Authentication** to **OAuth2**. The default is **API Key**.
 
   ![Apify Auth](images/credentials.png)
 
@@ -71,7 +72,7 @@ If you're running a self-hosted n8n instance, you can install the Apify communit
 1. Open your n8n instance.
 1. Go to **Settings > Community Nodes**.
 1. Select **Install**.
-1. Enter the npm package name: `@apify/n8n-nodes-apify-content-crawler` (for latest version). To install a specific [version](https://www.npmjs.com/package/@apify/n8n-nodes-apify-content-crawler?activeTab=versions) enter e.g `@apify/n8n-nodes-apify-content-crawler@0.0.1`.
+1. Enter the npm package name: `@apify/n8n-nodes-apify-content-crawler` (for latest version). To install a specific [version](https://www.npmjs.com/package/@apify/n8n-nodes-apify-content-crawler?activeTab=versions) enter, for example, `@apify/n8n-nodes-apify-content-crawler@0.0.1`.
 1. Agree to the [risks](https://docs.n8n.io/integrations/community-nodes/risks/) of using community nodes and select **Install**.
 1. You can now use the node in your workflows.
 
@@ -85,48 +86,56 @@ If you're running a self-hosted n8n instance, you can install the Apify communit
 
     ![Sign up page](../make/images/ai-crawling/wcc-signup.png)
 
-1. To connect your Apify account to n8n, you can use an OAuth connection (recommended) or an Apify API token. To get the token, go to **[Settings > API & Integrations](https://console.apify.com/settings/integrations)** in Apify Console.
+1. To connect your Apify account to a self-hosted n8n instance, use an Apify API token. OAuth2 is available only on n8n Cloud. To get the token, go to **[Settings > API & Integrations](https://console.apify.com/settings/integrations)** in Apify Console.
 
 1. <CreateTokenStep />
 1. <CopyTokenStep /> Then, return to your n8n workflow interface.
 
-1. In n8n, click **Create new credential** of the chosen Apify Scraper module.
-1. In the **API key** field, paste the API token you copied from Apify and click **Save**.
+1. In the Website Content Crawler by Apify node, keep **Authentication** set to **API Key** and select **Create new credential**.
+1. In the **API Key** field, paste the API token you copied from Apify and select **Save**.
 
 ![Apify token on n8n](images/token.png)
 
-## Website Content Crawler by Apify module
+## Website Content Crawler by Apify node
 
-This module provides complete control over the content extraction process, allowing you to fine-tune every aspect of the crawling and transformation pipeline. This module is ideal for complex websites, JavaScript-heavy applications, or when you need precise control over content extraction.
+The node starts a [Website Content Crawler](https://apify.com/apify/website-content-crawler) run, waits for it to finish, and returns one n8n item for each crawled page. It has two operations: **Scrape URL** and **Crawl Website**.
 
-### Key features
+The node exposes only the fields listed below. All other Actor input uses the values prefilled in the Actor's input schema, or the Actor's defaults. To set other options, such as URL globs, CSS selectors, or HTML output, run the Actor with your own JSON input through the [Apify node](/integrations/n8n) instead.
 
-- _Multiple Crawler Options_: Choose between headless browsers (Playwright) or faster HTTP clients (Cheerio)
-- _Custom Content Selection_: Specify exactly which elements to keep or remove
-- _Advanced Navigation Control_: Set crawling depth, scope, and URL patterns
-- _Dynamic Content Handling_: Wait for JavaScript-rendered content to load
-- _Interactive Element Support_: Click expandable sections to reveal hidden content
-- _Multiple Output Formats_: Save content as Markdown, HTML, or plain text
-- _Proxy Configuration_: Use proxies to handle geo-restrictions or avoid IP blocks
-- _Content Transformation Options_: Multiple algorithms for optimal content extraction
+### Scrape URL
 
-### How it works
+Extracts the content of a single page. The node limits the crawl to one page.
 
-the Website Content Crawler by Apify module provides granular control over the entire crawling process. For _Crawler selection_, you can choose from Playwright (Firefox/Chrome) or Cheerio, depending on the complexity of the target website. _URL management_ allows you to define the crawling scope with include and exclude URL patterns. You can also exercise precise _DOM manipulation_ by controlling which HTML elements to keep or remove. To ensure the best results, you can apply specialized algorithms for _Content transformation_ and select from various _Output formatting_ options for better AI model compatibility.
+- **Start URL**: The page to scrape.
+- **Crawler Type**: The crawling engine. See [Crawler types](#crawler-types).
+
+### Crawl Website
+
+Crawls one or more websites, starting from the URLs you enter. By default, the Actor also crawls sub-pages of each start URL.
+
+- **Start URLs**: One or more URLs where the crawl starts. Select **Add URL** to add another one.
+- **Consider URLs From Sitemaps**: Also enqueue matching URLs from the sitemaps of the start URL domains. Off by default.
+- **Crawler Type**: The crawling engine. See [Crawler types](#crawler-types).
+- **Max Crawling Depth**: How many links deep to follow from the start URLs. Start URLs have depth `0`. Default: `20`.
+- **Max Pages**: The maximum number of pages to crawl, including start URLs and pages with no content. Default: `9999`.
+
+### Crawler types
+
+The **Crawler Type** field offers three engines:
+
+- **Adaptive Switching Between Browser and Raw HTTP** (default): Fast, and renders JavaScript content if present. This is the recommended option.
+- **Headless Browser (Firefox+Playwright)**: Reliable, renders JavaScript content, and is the best at avoiding blocking, but it might be slow.
+- **Raw HTTP Client (Cheerio)**: The fastest option, but it doesn't render JavaScript content.
 
 ### Output data
 
-For each crawled web page, you'll receive:
+Each item includes:
 
-- _Page metadata_: URL, title, description, canonical URL
-- _Cleaned text content_: The main article content with irrelevant elements removed
-- _Markdown formatting_: Structured content with headers, lists, links, and other formatting preserved
-- _Crawl information_: Loaded URL, referrer URL, timestamp, HTTP status
-- _Optional file downloads_: PDFs, DOCs, and other linked documents
-- _Multiple format options_: Content in Markdown, HTML, or plain text
-- _Debug information_: Detailed extraction diagnostics and snapshots
-- _HTML transformations_: Results from different content extraction algorithms
-- _File storage options_: Flexible storage for HTML, screenshots, or downloaded files
+- `url`: The URL of the crawled page.
+- `crawl`: How and when the page was loaded, including the loaded URL, referrer URL, load time, crawl depth, and HTTP status code.
+- `metadata`: Page metadata, such as the canonical URL, title, description, and language code.
+- `text`: The page content as plain text.
+- `markdown`: The page content as Markdown.
 
 ```json title="Sample output (shortened)"
 {
@@ -142,30 +151,26 @@ For each crawled web page, you'll receive:
     "canonicalUrl": "https://docs.apify.com/academy/web-scraping-for-beginners",
     "title": "Web scraping for beginners | Apify Documentation",
     "description": "Learn the basics of web scraping with a step-by-step tutorial and practical exercises.",
-    "languageCode": "en",
-    "markdown": "# Web scraping for beginners\n\nWelcome to our comprehensive web scraping tutorial for beginners. This guide will take you through the fundamentals of extracting data from websites, with practical examples and exercises.\n\n## What is web scraping?\n\nWeb scraping is the process of extracting data from websites. It involves making HTTP requests to web servers, downloading HTML pages, and parsing them to extract the desired information.\n\n## Why learn web scraping?\n\n- **Data collection**: Gather information for research, analysis, or business intelligence\n- **Automation**: Save time by automating repetitive data collection tasks\n- **Integration**: Connect web data with your applications or databases\n- **Monitoring**: Track changes on websites automatically\n\n## Getting started\n\nTo begin web scraping, you'll need to understand the basics of HTML, CSS selectors, and HTTP. This tutorial will guide you through these concepts step by step.\n\n...",
-    "text": "Web scraping for beginners\n\nWelcome to our comprehensive web scraping tutorial for beginners. This guide will take you through the fundamentals of extracting data from websites, with practical examples and exercises.\n\nWhat is web scraping?\n\nWeb scraping is the process of extracting data from websites. It involves making HTTP requests to web servers, downloading HTML pages, and parsing them to extract the desired information.\n\nWhy learn web scraping?\n\n- Data collection: Gather information for research, analysis, or business intelligence\n- Automation: Save time by automating repetitive data collection tasks\n- Integration: Connect web data with your applications or databases\n- Monitoring: Track changes on websites automatically\n\nGetting started\n\nTo begin web scraping, you'll need to understand the basics of HTML, CSS selectors, and HTTP. This tutorial will guide you through these concepts step by step.\n\n..."
-  }
+    "languageCode": "en"
+  },
+  "text": "Web scraping for beginners\n\nWelcome to our comprehensive web scraping tutorial for beginners. This guide will take you through the fundamentals of extracting data from websites, with practical examples and exercises.\n\nWhat is web scraping?\n\nWeb scraping is the process of extracting data from websites. It involves making HTTP requests to web servers, downloading HTML pages, and parsing them to extract the desired information.\n\nWhy learn web scraping?\n\n- Data collection: Gather information for research, analysis, or business intelligence\n- Automation: Save time by automating repetitive data collection tasks\n- Integration: Connect web data with your applications or databases\n- Monitoring: Track changes on websites automatically\n\nGetting started\n\nTo begin web scraping, you'll need to understand the basics of HTML, CSS selectors, and HTTP. This tutorial will guide you through these concepts step by step.\n\n...",
+  "markdown": "# Web scraping for beginners\n\nWelcome to our comprehensive web scraping tutorial for beginners. This guide will take you through the fundamentals of extracting data from websites, with practical examples and exercises.\n\n## What is web scraping?\n\nWeb scraping is the process of extracting data from websites. It involves making HTTP requests to web servers, downloading HTML pages, and parsing them to extract the desired information.\n\n## Why learn web scraping?\n\n- **Data collection**: Gather information for research, analysis, or business intelligence\n- **Automation**: Save time by automating repetitive data collection tasks\n- **Integration**: Connect web data with your applications or databases\n- **Monitoring**: Track changes on websites automatically\n\n## Getting started\n\nTo begin web scraping, you'll need to understand the basics of HTML, CSS selectors, and HTTP. This tutorial will guide you through these concepts step by step.\n\n..."
 }
 ```
 
-You can access any of thousands of our scrapers on Apify Store by using the [general Apify app](https://n8n.io/integrations/apify).
-
-### Configuration options
-
-You can select the _Crawler type_ by choosing the rendering engine (browser or HTTP client) and the _Content extraction algorithm_ from multiple HTML transformers. _Element selectors_ allow you to specify which elements to keep, remove, or click, while _URL patterns_ let you define inclusion and exclusion rules with glob syntax. You can also set _Crawling parameters_ like concurrency, depth, timeouts, and retries. For robust crawling, you can configure _Proxy configuration_ settings and select from various _Output options_ for content formats and storage.
-
 ## Usage as an AI agent tool
 
-You can setup Apify's Scraper for AI Crawling node as a tool for your AI Agents.
+You can add the Website Content Crawler by Apify node as a tool for your AI agents.
 
 ![Setup AI Agent](./images/setup.webp)
 
+When the node runs as an AI agent tool, each output item contains only the `markdown` field.
+
 ### Dynamic URL crawling
 
-In the Website Content Crawler module you can set the **Start URLs** to be filled in by your AI Agent dynamically. This allows the Agent to decide on which pages to scrape off the internet.
+In the **Crawl Website** operation, you can let your AI agent fill in the **Start URLs** dynamically. This lets the agent decide which pages to scrape.
 
-Two key parameters to configure for optimized AI Agent usage are **Max crawling depth** and **Max pages**. Remember that the scraping results are passed into the AI Agent’s context, so using smaller values helps stay within context limits.
+Two key parameters to configure for AI agent usage are **Max Crawling Depth** and **Max Pages**. The scraping results are passed into the agent's context, so smaller values help you stay within context limits.
 
 ![Apify Configuration](./images/config.png)
 
