@@ -24,6 +24,8 @@ You manage scoped tokens in the same place as other API tokens. For the other fi
 
 To limit the permissions of an existing token, edit the token, change its permissions, and select **Save**.
 
+For example, to let a service run only one Actor, add that Actor under **Resource-specific permissions** and give the token the **Run** permission on it.
+
 ## Token permissions
 
 There are two types of token permissions:
@@ -56,7 +58,7 @@ Other dependencies are more complex, so you need to configure them yourself:
 - To create or update a schedule, the token needs access to the schedule and to what the schedule runs. For an Actor, the token needs the **Run** permission. For a task, the token needs the **Read** permission.
 - To create or update a task, the token needs the **Run** permission on the task's Actor. To run a task, it also needs the **Read** permission on the task.
 
-For example, to create schedules for one Actor programmatically, give the token two permissions: the account-level **Create** permission on schedules, and the resource-specific **Run** permission on that Actor. Such a token has the permissions it needs and no more. The runs that the schedule starts aren't limited by the token's scope, as [Schedules](#schedules) explains.
+For example, to create schedules for one Actor programmatically, give the token two permissions: the account-level **Create** permission on schedules, and the resource-specific **Run** permission on that Actor. The runs that the schedule starts aren't limited by the token's scope, as [Schedules](#schedules) explains.
 
 ## Actor execution
 
@@ -122,7 +124,7 @@ The token needs permissions both to set up the webhook and to perform the webhoo
 
 ## Troubleshooting
 
-Most problems with scoped tokens come from a missing permission.
+This section covers two problems with scoped tokens.
 
 ### Allow a token to run a task
 
