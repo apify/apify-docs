@@ -29,7 +29,7 @@ This guide will demonstrate two different ways to use Apify Actors with Langflow
 
 :::note Cloud vs local setup
 
-Langflow can either be installed locally or used in the cloud. The cloud version is available on the [Langflow](https://www.langflow.org/) website. If you are using the cloud version, you can skip the installation step, and go straight to [Creating a new flow](#creating-a-new-flow)
+Langflow can either be installed locally or used in the cloud. The cloud version is available on the [Langflow](https://www.langflow.org/) website. If you are using the cloud version, you can skip the installation step, and go straight to [Create a new flow](#create-a-new-flow).
 
 :::
 
