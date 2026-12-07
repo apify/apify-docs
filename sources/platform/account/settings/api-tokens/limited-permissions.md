@@ -13,14 +13,16 @@ Scoped tokens can't create or modify Actors. To create or modify Actors through 
 
 ## Create a scoped token
 
-You manage scoped tokens in the same place as other API tokens. For the other fields of the token form, see [Create an API token](/account/api-tokens#create-api-token).
+You manage scoped tokens in the same place as other API tokens. For the other fields, see [Create an API token](/account/api-tokens#create-api-token).
 
 1. In Apify Console, go to [**Settings > API & Integrations**](https://console.apify.com/settings/integrations).
-1. Select **Create a new token**, or edit an existing token.
+1. Select **Create a new token**.
 1. Turn on **Limit token permissions**.
 1. Choose the account-level and resource-specific permissions that the token needs.
-1. Select **Create** for a new token, or **Save** for an existing one.
-1. Copy a new token and store it somewhere safe. Apify Console shows it only once.
+1. Select **Create**.
+1. Copy the token and store it somewhere safe. Apify Console shows it only once.
+
+To limit the permissions of an existing token, edit the token, change its permissions, and select **Save**.
 
 ## Token permissions
 
@@ -31,11 +33,9 @@ There are two types of token permissions:
 
 A single token can combine both types. For example, a token can read any storage but write to only one key-value store.
 
-![An example scoped token that combines account-level permissions and resource-specific permissions](../../images/api-token-scoped-with-combining-permissions.webp)
-
 ## Allow tokens to create resources
 
-To create new resources with the token, such as a task or a storage, you need to allow that explicitly.
+To let a token create new resources, such as a task or a storage, give the token the account-level **Create** permission for that type of resource.
 
 After the token creates a resource, the token has full access to that resource, regardless of its other permissions. You can't create a token that can create a dataset but can't write to it.
 
@@ -47,24 +47,24 @@ Some permissions require other permissions alongside them. These are called _per
 
 ### Automatic dependencies
 
-The token form enforces some dependencies automatically. For example, when you grant the **Write** permission for a dataset, the form also selects the **Read** permission. This way, a token that can write to a dataset can also read from it.
+Apify Console enforces some dependencies automatically. For example, when you grant the **Write** permission for a dataset, Apify Console also selects the **Read** permission. This way, a token that can write to a dataset can also read from it.
 
 ### Manual dependencies
 
 Other dependencies are more complex, so you need to configure them yourself:
 
-- To create or update a schedule, the token needs access to the schedule and to what the schedule runs. For an Actor, that is the **Run** permission. For a task, it is the **Read** permission.
+- To create or update a schedule, the token needs access to the schedule and to what the schedule runs. For an Actor, the token needs the **Run** permission. For a task, the token needs the **Read** permission.
 - To create or update a task, the token needs the **Run** permission on the task's Actor. To run a task, it also needs the **Read** permission on the task.
 
 For example, to create schedules for one Actor programmatically, give the token two permissions: the account-level **Create** permission on schedules, and the resource-specific **Run** permission on that Actor. Such a token has the permissions it needs and no more. The runs that the schedule starts aren't limited by the token's scope, as [Schedules](#schedules) explains.
 
 ## Actor execution
 
-When you run an Actor, Apify creates a short-lived run API token and injects it into the Actor's environment. This also applies to scoped tokens. An Actor that you run with a scoped token runs with a different token, and you choose that token's scope.
+When you run an Actor, Apify creates a short-lived run API token and injects it into the Actor's environment. As a result, an Actor that you run with a scoped token runs with a different token, and you choose that token's scope.
 
-In the token form, **Permission mode** sets the scope of the run API token. That scope determines what the Actor can access during its run. Apify supports two modes, and **Full access** is the default:
+When you create or edit a scoped token, **Permission mode** sets the scope of the run API token. That scope determines what the Actor can access during its run. Apify supports two modes:
 
-- With **Full access**, Actors can access all your account's data.
+- With **Full access** (default), Actors can access all your account's data.
 - With **Restricted access**, Actors can access only what the scoped token's scope allows.
 
 ### Full access
@@ -91,14 +91,14 @@ The restriction is transitive: if the Actor runs another Actor, that Actor's acc
 
 When Apify [runs an Actor](/actors/running/runs-and-builds#runs), it creates a set of default storages that the Actor can use: a dataset, a key-value store, and a request queue.
 
-The **Allow this token to access default run storages** setting controls whether the scoped token you use to run the Actor gets access to these default storages. The setting is off by default.
+The **Allow this token to access default run storages** setting controls whether the scoped token you use to run the Actor gets access to these default storages.
 
-If the setting is on, the token can read and write to the default storages of the Actor runs it starts, without an explicit permission. It can also read the default storages of other runs that it can access through the **List runs** permission on an Actor. Use this to let a third-party service, such as an AI agent, run an Actor and then read its output.
-
-If the setting is off, the token can still trigger and inspect runs, but its access to the default storages is restricted:
+The setting is off by default. With the setting off, the token can still trigger and inspect runs, but its access to the default storages is restricted:
 
 - In an account with **Restricted** [general resource access](/account/collaboration/general-resource-access), the token can't read or write to default storages.
 - In an account with **Unrestricted** general resource access, the default storages can still be read anonymously using their IDs, but the token can't write to them.
+
+With the setting on, the token can read and write to the default storages of the Actor runs it starts, without an explicit permission. It can also read the default storages of other runs that it can access through the **List runs** permission on an Actor. Turn the setting on to let a third-party service, such as an AI agent, run an Actor and then read its output.
 
 For example, your Actor might produce data that you want to delete right after the run finishes. Turn the setting on so that the scoped token can delete that data.
 
@@ -135,7 +135,7 @@ For details, see [permission dependencies](#permission-dependencies).
 
 ### A run fails with `insufficient permissions` in the log
 
-This error usually means that the Actor runs with a scoped token set to **Restricted access**.
+The `insufficient permissions` error usually means that the Actor runs with a scoped token set to **Restricted access**.
 
 The Actor is trying to access a resource, such as a dataset or a key-value store, or to perform an operation that the token's scope doesn't allow.
 
