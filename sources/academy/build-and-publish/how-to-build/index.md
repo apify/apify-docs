@@ -76,12 +76,11 @@ This should help you navigate through the options and choose the right scraper b
 
 </details>
 
-
 📚 Resources:
 
 - How to use [Web Scraper](https://www.youtube.com/watch?v=5kcaHAuGxmY) to scrape any website
 - How to use [Beautiful Soup](https://www.youtube.com/watch?v=1KqLLuIW6MA) to scrape the web
-- Learn about our $1/month [Creator plan](https://apify.com/pricing/creator-plan) that encourages devs to build Actors based on universal scrapers
+- Learn about our $1/month [Creator plan](https://apify.com/pricing/creator-plan) for building and testing Actors
 
 ## Web scraping code templates
 
