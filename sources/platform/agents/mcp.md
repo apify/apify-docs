@@ -41,14 +41,7 @@ Actor ranking on both surfaces uses parameters similar to those evaluated by the
 
 The `search-actors` tool filters Actor search results for agents. It returns free and pay-per-event Actors from three groups: Actors that Apify maintains, Actors you own, and [limited-permission](/actors/running/permissions) Actors from developers who verified their identity. Most [full-permission Actors](/actors/running/permissions#full-permission-actors) don't appear in search results.
 
-Your agent can still run full-permission Actors, such as [Web Scraper](https://apify.com/apify/web-scraper). Before your agent can run a full-permission Actor you don't own, approve its permissions in Apify Console. Until you do, the tool call that starts the run (`call-actor`, `call-actor-task`, or an Actor tool) fails with an error that links to the approval page:
-
-```text
-This Actor requires full access to your account. You must approve its permissions before running it: https://console.apify.com/actors/<ACTOR_ID>?approvePermissions=true
-Approve here: https://console.apify.com/actors/<ACTOR_ID>?approvePermissions=true
-```
-
-Open the link, approve the permissions, and ask your agent to run the Actor again. You can approve only in Apify Console, so an agent can't approve an Actor on your behalf. With [approvals skipped](/actors/running/permissions#skip-approval) in your account settings, full-permission Actors run without this step.
+Your agent can still run full-permission Actors, such as [Web Scraper](https://apify.com/apify/web-scraper). If you haven't approved a full-permission Actor you don't own, the tool call returns a link where you approve the Actor's permissions in Apify Console. Then ask your agent to run the Actor again.
 
 ## Prerequisites
 
