@@ -57,9 +57,9 @@ Every account gets $1 of free Apify AI usage per 24-hour window, on both free an
 
 Free usage covers only the default AI model, Claude Haiku. Actor runs and the sandbox are billed to your account separately, as described in [Approvals and costs](#approvals-and-costs).
 
-You can switch to a more capable model, such as Claude Sonnet or Claude Opus, in the model menu. Other models are always billed to your Apify account. Before the first paid message with a model in a conversation, Apify AI shows the model's token prices and asks for your approval. For the price of each model, see the [Apify AI Inference](https://apify.com/apify/aws-bedrock-proxy) Actor.
+To use a more capable model, such as Claude Sonnet or Claude Opus, select it in the model menu. These models are always billed to your Apify account. You approve the token prices once per model in each conversation. For the price of each model, see the [Apify AI Inference](https://apify.com/apify/aws-bedrock-proxy) Actor.
 
-When you use up your free usage, Apify AI asks whether to continue the conversation with paid usage, billed to your Apify account. If you decline, Apify AI asks again with your next message until your free usage resets.
+When you use up your free usage, choose whether to continue with paid usage, billed to your Apify account. If you don't, Apify AI asks again with your next message until your free usage resets.
 
 ## Excluded Actors
 
