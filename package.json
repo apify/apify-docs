@@ -71,7 +71,7 @@
     },
     "dependencies": {
         "@apify/ui-icons": "^1.61.3",
-        "@apify/ui-library": "^1.178.0",
+        "@apify/ui-library": "^1.179.0",
         "@docusaurus/core": "~3.10.2",
         "@docusaurus/faster": "~3.10.2",
         "@docusaurus/plugin-client-redirects": "~3.10.2",
