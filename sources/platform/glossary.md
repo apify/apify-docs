@@ -35,7 +35,7 @@ An [API token](/account/api-tokens) is a secret key tied to your Apify account t
 
 ## Apify AI
 
-[Apify AI](/account/apify-ai) is a conversational interface inside Apify Console for finding and running Actors in natural language, instead of keyword search. It runs on the same search and execution backend as [Apify Store](https://apify.com/store) search and the [Apify MCP server](/mcp).
+[Apify AI](/account/apify-ai) is a chat agent inside Apify Console. You describe a job in natural language, and Apify AI finds and runs Actors, works with the results, and manages your tasks and schedules. It runs on the same search and execution backend as [Apify Store](https://apify.com/store) search and the [Apify MCP server](/mcp).
 
 ## Apify API
 
@@ -55,7 +55,7 @@ The [Apify MCP Proxy](/integrations/mcp-connectors) is the component of the Apif
 
 ## Apify MCP server
 
-The [Apify MCP server](/mcp) is the server that exposes Actors as tools over the Model Context Protocol, so AI assistants and agents can discover and run them. Clients such as Claude, ChatGPT, and Cursor connect to it and call Actors as part of a conversation, without custom integration code.
+The [Apify MCP server](/mcp) is the server that exposes Actors as tools over the Model Context Protocol, so AI assistants and agents can discover and run them. Clients such as Claude, ChatGPT, and Grok Build (formerly Cursor) connect to it and call Actors as part of a conversation, without custom integration code.
 
 ## Apify Proxy
 
@@ -131,7 +131,7 @@ A [proxy](/proxy) is a server that forwards your requests, so target websites se
 
 ## Quality score
 
-A [quality score](/actors/publishing/quality-score) is a 0 to 100 rating of an Apify Store Actor, built from categories such as reliability, popularity, ease of use, and pricing transparency. It influences how the Actor ranks in [Apify Store](/actors/running/actors-in-store).
+A [quality score](/actors/publishing/quality-score) is a 0 to 100 rating of an Apify Store Actor, built from categories such as reliability, popularity, ease of use, and pricing transparency. It influences how the Actor ranks in [Apify Store](/actors/store).
 
 ## Request queue
 

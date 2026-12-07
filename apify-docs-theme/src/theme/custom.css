@@ -779,7 +779,7 @@ aside button[class*='collapseSidebarButton'] svg {
     padding: 5px;
 }
 
-.main-wrapper a[class*='sidebarLogo'] img {
+.main-wrapper [class*='sidebarLogo'] img {
     height: 48px;
     width: 176px;
     padding: 10px 0px;

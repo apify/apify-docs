@@ -18,7 +18,7 @@ The term "Actor" is used because, like human actors, these programs follow a scr
 
 ## What is Apify Store?
 
-[Apify Store](https://apify.com/store) is a public library of Actors that is constantly growing and evolving. It's basically a publicly visible (and searchable) part of the Apify platform. With thousands of Actors currently available, most of them are created and maintained by the community. Actors that consistently perform well remain on Apify Store, while those reported as malfunctioning or under maintenance are eventually removed. This keeps the tools in our ecosystem reliable, effective, and competitive.
+[Apify Store](https://apify.com/store) is a public library of Actors that is constantly growing and evolving. It's a publicly visible and searchable part of the Apify platform. Thousands of Actors are available, most of them created and maintained by the community. Actors that consistently perform well remain on Apify Store, while those reported as malfunctioning or under maintenance are eventually removed. This keeps the tools in our ecosystem reliable, effective, and competitive.
 
 ### Types of Actors
 
@@ -30,10 +30,10 @@ Learn more about bundles here: [Actor bundles](/academy/build-and-publish/how-to
 
 ## Public and private Actors
 
-Actors on Apify Store can be public or private:
+Actors can be public or private:
 
-- _Private Actors_: these are only accessible to you in Apify Console. You can use them without exposing them to the web. However, you can still share the results they produce.
-- _Public Actors_: these are available to everyone on Apify Store. You can choose to make them free or set a price. By publishing your web scrapers and automation solutions, you can attract users and generate income.
+- Private Actors are only accessible to you in Apify Console. You can use them without exposing them to the web. However, you can still share the results they produce.
+- Public Actors can be run by anyone. Once the public Actors meet the [listing requirements](/actors/publishing/listing), they also appear in [Apify Store](https://apify.com/store). You can choose to make them free or set a price. By publishing your web scrapers and automation solutions, you can attract users and generate income.
 
 ## How Actor monetization works (briefly)
 
@@ -46,7 +46,7 @@ There are two types of Actors on Apify Store:
 - Maintained by Apify. These Actors are created and supported by the Apify team.
 - Maintained by the community. These Actors are created and managed by independent developers from the community.
 
-For details, see [Actor developers](/actors/running/store/actor-developers).
+For details, see [Actor developers](/actors/store/actor-developers).
 
 ## Importance of Actor testing and reliability
 
@@ -88,4 +88,4 @@ In [Apify Console](https://console.apify.com), search results are personalized f
 - What are Apify-maintained and [Community-maintained Actors](https://help.apify.com/en/articles/6999799-what-are-apify-maintained-and-community-maintained-actors)? On ownership, maintenance, features, and support
 - Step-by-step guide on how to [publish your Actor](https://docs.apify.com/actors/publishing)
 - Watch our webinar on how to [build, publish and monetize Actors](https://www.youtube.com/watch?v=4nxStxC1BJM)
-- Detailed [guide on pricing models](https://docs.apify.com/actors/running/actors-in-store) for Actors in Store
+- Detailed [guide on pricing models](https://docs.apify.com/actors/store) for Actors in Store

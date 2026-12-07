@@ -1,7 +1,7 @@
 ---
 title: Run Actors
 description: Start an Actor from Apify Console or via API. Learn about Actor lifecycles, how to specify settings and version, provide input, and resurrect finished runs.
-sidebar_position: 1
+sidebar_position: 1.1
 sidebar_label: Run
 slug: /actors/running
 ---
@@ -83,7 +83,9 @@ const client = new ApifyClient({
 
 // Start the Google Maps Scraper Actor and wait for it to finish.
 const actorRun = await client.actor('compass/crawler-google-places').call({
-    queries: 'apify',
+    searchStringsArray: ['restaurant'],
+    locationQuery: 'New York, USA',
+    maxCrawledPlacesPerSearch: 10,
 });
 // Fetch scraped results from the Actor's dataset.
 const { items } = await client.dataset(actorRun.defaultDatasetId).listItems();
@@ -103,7 +105,11 @@ apify_client = ApifyClient('MY-API-TOKEN')
 
 # Start the Google Maps Scraper Actor and wait for it to finish.
 actor_run = apify_client.actor('compass/crawler-google-places').call(
-    run_input={ 'queries': 'apify' }
+    run_input={
+        'searchStringsArray': ['restaurant'],
+        'locationQuery': 'New York, USA',
+        'maxCrawledPlacesPerSearch': 10,
+    }
 )
 
 # Fetch scraped results from the Actor's dataset.

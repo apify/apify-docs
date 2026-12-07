@@ -138,7 +138,7 @@ Start from the **apify** agent. It is the single entry point that detects the av
 - [GitHub Copilot hub](/integrations/github-copilot) - Every client that runs the Apify plugin for GitHub Copilot
 - [GitHub Copilot CLI integration](/integrations/github-copilot-cli) - Install the same plugin in your terminal
 - [GitHub Copilot desktop app integration](/integrations/github-copilot-desktop) - Install the same plugin in the desktop app
-- [Cursor integration](/integrations/cursor) - Install the Apify plugin in Cursor
+- [Grok Build desktop app integration](/integrations/grok-build-desktop) - Install the Apify plugin in the Grok Build desktop app (formerly Cursor)
 - [MCP server integration](/mcp) - Use the Apify MCP server with other clients
 
 ## Resources

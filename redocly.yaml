@@ -29,3 +29,4 @@ plugins:
 decorators:
     apify/legacy-doc-url-decorator: on
     apify/code-samples-decorator: on
+    apify/error-type-docs-decorator: on
