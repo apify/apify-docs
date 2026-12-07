@@ -21,7 +21,7 @@ pagination: true
 
 **Q: What is data retention, and how does it work for all types of storages (default and named)?**
 
-**A:** Default/unnamed storages are deleted when your plan's data retention period ends. Named storages are retained indefinitely.
+**A:** Data retention is how long your plan keeps unnamed storages before it deletes them. Named storages are exempt and stay until you delete them.
 
 ## Wrap up {#wrap-up}
 
