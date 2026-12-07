@@ -8,19 +8,9 @@ slug: /account/api-tokens
 
 To access the Apify API in your integrations, you authenticate with a secret API token. A new personal account has no API token, so [create one](#create-api-token) before your first API call.
 
-## Manage API tokens
-
-To see and manage your tokens, go to [**Settings > API & Integrations**](https://console.apify.com/settings/integrations) in Apify Console.
-
-The token list shows each token's name, a masked preview of its value, when it was last used, and when it expires. Use the preview to tell your tokens apart. From the list, you can edit, [rotate](#rotation), or delete a token. You can delete any token, including your last one.
-
-### Leaked tokens
-
-Apify Console marks tokens identified as compromised with a **Leaked** label. If one of your tokens has the label, [rotate the token](#rotation) immediately.
-
 ## Create an API token {#create-api-token}
 
-To create a personal API token:
+To create a personal API token, follow these steps. For a token that belongs to an organization, see [Organization tokens](#organization-tokens).
 
 1. In Apify Console, go to [**Settings > API & Integrations**](https://console.apify.com/settings/integrations).
 1. In the **Personal API tokens** section, select **Create a new token**.
@@ -50,15 +40,25 @@ To create an organization token, switch into the organization and select **Creat
 
 The Apify CLI doesn't need a copied token. When you sign in with [`apify login`](/cli/docs/reference#apify-auth-login--apify-login) in the browser, the sign-in creates a token for your device, and the CLI stores it for you.
 
+## Manage API tokens
+
+To see and manage your tokens, go to [**Settings > API & Integrations**](https://console.apify.com/settings/integrations) in Apify Console.
+
+The token list shows each token's name, a masked preview of its value, when it was last used, and when it expires. Use the preview to tell your tokens apart. From the list, you can edit, [rotate](#rotation), or delete a token. You can delete any token, including your last one.
+
+### Leaked tokens
+
+Apify Console marks tokens identified as compromised with a **Leaked** label. If one of your tokens has the label, [rotate the token](#rotation) immediately, and turn off the option that keeps the old value active.
+
 ## Expiration
 
 A token you create in Apify Console expires after 90 days by default. An expired token stops working, which limits the damage if the token leaks. When you create a token, choose one of these options in the **Expiration** field:
 
-- If you choose **7 days**, **30 days**, **90 days**, or **365 days**, the token lasts that many full days and then expires at the next 00:00 UTC.
-- If you choose **Custom date**, the token expires at 00:00 UTC at the start of the day you pick.
-- If you choose **No expiration**, the token doesn't expire.
+- A preset of **7 days**, **30 days**, **90 days**, or **365 days** lasts that many full days and then expires at the next 00:00 UTC.
+- A **Custom date** expires at 00:00 UTC at the start of the day you pick.
+- **No expiration** means that the token doesn't expire.
 
-The token list shows the exact time each token expires, for example `Expires on February 15, 2027, 00:00 UTC`. To change the expiration of an existing token, edit the token and pick a new date, or clear the date to remove the expiration.
+The token list shows the exact time each token expires, for example `Expires on February 15, 2027, 00:00 UTC`. To change the expiration of an existing token, edit the token and pick a new date, or clear the date to remove the expiration. The edit form has a date field only, without the preset options.
 
 ### Tokens with no expiration
 
