@@ -15,16 +15,16 @@ Scoped tokens can't create or modify Actors. To create or modify Actors through 
 
 You manage scoped tokens in the same place as other API tokens. For the other fields of the token form, see [Create an API token](/account/api-tokens#create-api-token).
 
-1. Go to [**Settings > API & Integrations**](https://console.apify.com/settings/integrations) in Apify Console.
+1. In Apify Console, go to [**Settings > API & Integrations**](https://console.apify.com/settings/integrations).
 1. Select **Create a new token**, or edit an existing token.
 1. Turn on **Limit token permissions**.
 1. Choose the account-level and resource-specific permissions that the token needs.
 1. Select **Create** for a new token, or **Save** for an existing one.
 1. Copy a new token and store it somewhere safe. Apify Console shows it only once.
 
-## Account-level vs resource-specific permissions
+## Token permissions
 
-A token's permissions come in two types:
+There are two types of token permissions:
 
 - Account-level permissions apply to all resources in the account. For example, they can allow the token to run all your Actors.
 - Resource-specific permissions apply only to specific, existing resources. For example, they can allow the token to read from one dataset.
@@ -69,7 +69,7 @@ In the token form, **Permission mode** sets the scope of the run API token. That
 
 ### Full access
 
-When you run an Actor with a scoped token in this mode, Apify injects an _unscoped_ token into the Actor's runtime.
+When you run an Actor with a scoped token in the full access mode, Apify injects an unscoped token into the Actor's runtime.
 
 The run works whatever the Actor needs to access, so you don't have to work out its permissions. However, you need to trust the Actor.
 
@@ -77,7 +77,7 @@ Use this mode to let a third-party service run your Actors. Create a scoped toke
 
 ### Restricted access
 
-When you run an Actor with a scoped token in this mode, Apify injects a token with the same scope as the original token.
+When you run an Actor with a scoped token in the restricted access mode, Apify injects a token with the same scope as the original token.
 
 Actors can't access data they shouldn't, by accident or on purpose. However, an Actor might not work properly if the scope is insufficient.
 

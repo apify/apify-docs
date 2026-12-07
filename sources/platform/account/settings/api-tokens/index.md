@@ -10,11 +10,11 @@ To access the Apify API in your integrations, you need to authenticate using you
 
 ## Create an API token {#create-api-token}
 
-1. Go to [**Settings > API & Integrations**](https://console.apify.com/settings/integrations) in Apify Console.
+1. In Apify Console, go to [**Settings > API & Integrations**](https://console.apify.com/settings/integrations).
 1. In the **Personal API tokens** section, select **Create a new token**.
 1. Enter a name that says where you will use the token. Optionally, add a description.
 1. In **Expiration**, keep the default of **90 days** or [choose another option](#expiration).
-1. Optionally, [limit the token's permissions](/account/api-tokens/limited-permissions).
+1. _(Optional)_ [Limit the token's permissions](/account/api-tokens/limited-permissions).
 1. Select **Create**.
 1. Copy the token and store it somewhere safe, such as a password manager.
 1. Select **Done**.
@@ -31,7 +31,7 @@ The Apify CLI doesn't need a copied token. When you sign in with [`apify login`]
 
 A token you create in Apify Console expires after 90 days unless you choose otherwise. An expired token stops working, which limits the damage if the token leaks. In the **Expiration** field of the token form, choose one of these options:
 
-- If you choose **7 days**, **30 days**, **90 days**, or **365 days**, the token lasts that many full days and then expires at the next 00:00 UTC. A 90-day token therefore lasts between 90 and 91 days.
+- If you choose **7 days**, **30 days**, **90 days**, or **365 days**, the token lasts that many full days and then expires at the next 00:00 UTC.
 - If you choose **Custom date**, the token expires at 00:00 UTC at the start of the day you pick.
 - If you choose **No expiration**, the token doesn't expire.
 
@@ -45,7 +45,7 @@ The 90-day default applies only to a token you create in the token form. Three k
 
 ## Rotation
 
-Rotating a token replaces its value and keeps its name and permissions. Rotate a token in Apify Console if you suspect that it is compromised or exposed.
+Rotating a token replaces its value and keeps its name and permissions. Rotate a token in Apify Console if you suspect that it's compromised or exposed.
 
 After you confirm the rotation, Apify Console shows the new value. This is the only time you can copy it, so store it somewhere safe. The new value works right away.
 
@@ -65,7 +65,7 @@ A token can access all data in your account unless you limit its permissions whe
 
 ## Organization accounts
 
-When you work under an organization account, the API & Integrations page shows two types of API tokens.
+When you work under an organization account, the **API & Integrations** page shows two types of API tokens.
 
 Personal API tokens in an organization are separate from the tokens of your personal account. If you use a personal token in an integration, it has the same permissions that you have within the organization. Apify attributes every operation made with the token to you. When you join or create an organization, Apify creates one personal token for you in that organization. This token has no expiration. A personal token stops working when you leave the organization.
 
@@ -76,7 +76,7 @@ Organization API tokens have full permissions and are not tied to a specific mem
 Treat an API token like a password:
 
 - Don't share a token with untrusted parties or use it directly in client-side code, unless you fully understand the consequences.
-- Use a separate token for each service, as you would use a separate password for each account.
+- Use a separate token for each service, similar to how you use a separate password for each account.
 - Don't commit a token to code or a repository.
 - Use a [scoped token](/account/api-tokens/limited-permissions) that can reach only what the service needs.
 - Keep an [expiration](#expiration) on tokens you share with third-party services or use for temporary access.
