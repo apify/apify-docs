@@ -10,7 +10,12 @@ Apify AI is a chat agent inside [Apify Console](https://console.apify.com). Desc
 
 ## Access Apify AI
 
-To use Apify AI, sign in to Apify Console. Then select **Apify AI** in the left-side panel. Each time you select it, a new conversation starts. To return to an earlier conversation, open the history menu next to the **Apify AI** item.
+To start a conversation with Apify AI:
+
+1. Log in to Apify Console.
+1. From the left-side panel, select **Apify AI**. 
+
+To return to an earlier conversation, open the history menu next to **Apify AI**.
 
 You can also start a conversation from:
 
@@ -64,7 +69,7 @@ A [full-permission Actor](/actors/running/permissions#full-permission-actors) ca
 
 ## Limitations
 
-Apify AI can't do the following. Use the relevant pages in Apify Console instead:
+Apify AI can't do the following:
 
 - [Publishing](/actors/publishing) Actors to Apify Store
 - Configuring [integrations](/integrations) and webhooks
@@ -74,7 +79,7 @@ Each conversation starts fresh. Apify AI doesn't carry what you told it in one c
 
 ## Search ranking
 
-Search ranking in Apify AI weighs factors similar to the [Actor quality score](/actors/publishing/quality-score), as Apify Store search and the MCP server `search-actors` tool do. Search ranking and the quality score are separate systems, but they correlate strongly: Actors with higher quality scores tend to rank higher in search. To improve your Actor's visibility, focus on improving its quality score.
+Search ranking in Apify AI weighs factors similar to the [Actor quality score](/actors/publishing/quality-score), as Apify Store search and the MCP server `search-actors` tool do. Search ranking and the quality score are separate systems, but they correlate: Actors with higher quality scores tend to rank higher in search.
 
 ## Related
 
