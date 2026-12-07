@@ -80,8 +80,6 @@ To rotate a token:
 1. Select **Rotate**. If you turned the option off, type the confirmation phrase and select **Rotate immediately**.
 1. Copy the new value and store it somewhere safe. Apify Console shows it only once.
 
-The rotation can take a minute to apply.
-
 Rotation removes the token's [expiration](#expiration). To keep one, edit the token after you rotate it and pick a date.
 
 ## Token notifications
