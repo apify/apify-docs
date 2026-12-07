@@ -30,7 +30,7 @@ Requests made through the proxy are automatically routed through a proxy server 
 
 **Important:** Only HTTP requests are allowed, and the Google hostname needs to start with the `www.` prefix.
 
-For code examples on how to connect to Google SERP proxies, see the [examples](#use-the-apify-sdk) section.
+For code examples on how to connect to Google SERP proxies, see [Examples](#examples).
 
 ### Username parameters
 

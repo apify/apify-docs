@@ -283,7 +283,7 @@ If your Actor or Task doesn't appear in list responses, run it at least once in 
 
 ### Timeout errors
 
-Bubble workflows have execution time limits. For long‑running Actors, set the **timeout** to 0 and process results asynchronously via a webhook and a backend workflow or scheduled event. See the [Long-running scrapes and Bubble time limits (async pattern)](#long-running-scrapes-and-bubble-time-limits-async-pattern) section for a step‑by‑step guide.
+Bubble workflows have execution time limits. For long-running Actors, set the **timeout** to 0 and process results asynchronously via a webhook and a backend workflow or scheduled event. See the [Long-running scrapes and Bubble time limits (async pattern)](#long-running-scrapes-and-bubble-time-limits-async-pattern) section for a step-by-step guide.
 
 ### Data format issues
 
