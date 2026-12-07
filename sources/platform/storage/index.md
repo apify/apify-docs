@@ -122,7 +122,7 @@ The SDKs and clients each have their own naming conventions. See:
 
 ## Data retention
 
-How long Apify keeps your data depends on your plan. Unnamed storages and Actor runs are deleted automatically when your plan's retention period ends; [named storages](#named-and-unnamed-storages) are retained indefinitely.
+How long Apify keeps your data depends on your plan. Unnamed storages and Actor runs are deleted automatically when your plan's retention period ends. [Named storages](#named-and-unnamed-storages) are retained indefinitely.
 
 :::info How retention periods are enforced
 

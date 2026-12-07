@@ -15,7 +15,7 @@ pagination: true
 
 **Q: What are the differences between default (unnamed) and named storage? Which one would you use for everyday usage?**
 
-**A:** Unnamed storage is deleted when your plan's data retention period ends, while named storage is persisted indefinitely. For everyday usage, it is best to use default unnamed storages unless the data should explicitly be persisted for longer.
+**A:** Unnamed storage is deleted when your plan's data retention period ends. Named storage is retained indefinitely. For everyday usage, it's best to use default unnamed storages unless the data should be retained for longer.
 
 > With named storages, it's easier to verify that you're using the correct store, as they can be referred to by name rather than by an ID.
 
