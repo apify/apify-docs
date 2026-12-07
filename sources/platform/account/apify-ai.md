@@ -13,13 +13,13 @@ Apify AI is a chat agent inside [Apify Console](https://console.apify.com). Desc
 To start a conversation with Apify AI:
 
 1. Log in to Apify Console.
-1. From the left-side panel, select **Apify AI**. 
+1. From the left-side panel, select **Apify AI**.
 
 To return to an earlier conversation, open the history menu next to **Apify AI**.
 
 You can also start a conversation from:
 
-- The Apify Store search bar. Type a question or a description of a task, then select **Ask Apify AI**. If your text reads like a question, **Ask Apify AI** is the first option in the list.
+- The Apify Store search bar. Type a question or a description of a task, then select **Ask Apify AI**.
 - The **Ask Apify AI** card on the Console dashboard.
 
 ## What you can do with Apify AI
@@ -44,12 +44,12 @@ To help improve Apify AI, rate its responses with a thumbs up or down.
 
 Apify AI asks for your approval before it runs an Actor from Apify Store or changes anything in your account:
 
-- To run an Actor, Apify AI shows a card with the Actor and its run options. Select **Run once**, **Run and allow for this chat**, or **Don't run**.
-- To create or change a task, schedule, or other resource, Apify AI shows a card titled **Apify AI wants to make a change**. Select **Allow** to allow it once, or open **More ways to allow** and select **Allow for this chat**.
+- To let Apify AI run an Actor once, select **Run once**. To let it run that Actor again in this chat without asking, select **Run and allow for this chat**. To decline, select **Don't run**.
+- To let Apify AI create or change a task, schedule, or other resource, select **Allow**. To allow it for the rest of the chat, select **More ways to allow** > **Allow for this chat**.
 
 Actors that Apify AI runs are billed like any other Actor run, according to each Actor's [pricing](/actors/store#pricing-models).
 
-To run code, for example to build an Actor or process files, Apify AI starts a sandbox, an isolated environment that runs as an Actor on your account. The sandbox is billed while it runs. It doesn't show an approval card. The **Sandbox** panel in the chat shows how much it has cost so far, and the sandbox stops on its own when it's idle.
+To run code, for example to build an Actor or process files, Apify AI starts a sandbox, an isolated environment that runs as an Actor on your account. Apify AI starts the sandbox without asking for approval, and the sandbox is billed while it runs. To see how much it has cost so far, check the **Sandbox** panel in the chat. The sandbox stops on its own when it's idle.
 
 ## Free usage and models
 
@@ -73,7 +73,9 @@ Apify AI can't do the following:
 
 - [Publishing](/actors/publishing) Actors to Apify Store
 - Configuring [integrations](/integrations) and webhooks
-- Checking your [billing](/account/billing) and usage. Apify AI can't read them, so cost figures in its answers are estimates.
+- Checking your [billing](/account/billing) and usage
+
+Because Apify AI can't read your billing data, cost figures in its answers are estimates.
 
 Each conversation starts fresh. Apify AI doesn't carry what you told it in one conversation into another. To continue earlier work, open the conversation from the history menu.
 
