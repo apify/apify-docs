@@ -54,9 +54,9 @@ Apify Console marks tokens identified as compromised with a **Leaked** label. If
 
 A token you create in Apify Console expires after 90 days by default. An expired token stops working, which limits the damage if the token leaks. When you create a token, choose one of these options in the **Expiration** field:
 
-- A preset of **7 days**, **30 days**, **90 days**, or **365 days** lasts that many full days and then expires at the next 00:00 UTC.
-- A **Custom date** expires at 00:00 UTC at the start of the day you pick.
-- **No expiration** means that the token doesn't expire.
+- If you choose **7 days**, **30 days**, **90 days**, or **365 days**, the token lasts that many full days and then expires at the next 00:00 UTC.
+- If you choose **Custom date**, the token expires at 00:00 UTC at the start of the day you pick.
+- If you choose **No expiration**, the token doesn't expire.
 
 The token list shows the exact time each token expires, for example `Expires on February 15, 2027, 00:00 UTC`. To change the expiration of an existing token, edit the token and pick a new date, or clear the date to remove the expiration. The edit form has a date field only, without the preset options.
 
