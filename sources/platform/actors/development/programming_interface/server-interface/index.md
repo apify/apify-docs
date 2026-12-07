@@ -49,6 +49,8 @@ Multi-tenant pays off when many different users send the same small piece of wor
 - The work is short and the startup is long. If your median run lasts 1 to 3 seconds, users mostly wait for the container to start, and runs that are already warm remove that wait.
 - The Actor is idle between calls. With shared runs, the same traffic keeps a few runs busy instead of many runs idle.
 
+An Actor that wraps your company's own request-and-response API fits this model. For the full path from API to Apify Store listing, see [Publish an official Actor for your API](/actors/publishing/publish-your-api).
+
 Keep the Actor single-tenant when:
 
 - Users put their own API keys, cookies, or account details in the input. They need their own run.
