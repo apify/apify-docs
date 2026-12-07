@@ -17,10 +17,10 @@ To start a conversation with Apify AI:
 
 To return to an earlier conversation, open the history menu next to **Apify AI**.
 
-You can also start a conversation from:
+You can also start a conversation in two other ways:
 
-- The Apify Store search bar. Type a question or a description of a task, then select **Ask Apify AI**.
-- The **Ask Apify AI** card on the Console dashboard.
+- In the Apify Store search bar, type a question or describe a task, then select **Ask Apify AI**.
+- On the Console dashboard, select the **Ask Apify AI** card.
 
 ## What you can do with Apify AI
 
