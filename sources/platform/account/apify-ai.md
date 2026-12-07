@@ -8,12 +8,6 @@ slug: /account/apify-ai
 
 Apify AI is a chat agent inside [Apify Console](https://console.apify.com). Describe the job you want done, and Apify AI picks the right [Actors](/actors), runs them, and works with the results in the chat. It uses the same search and execution backend as [Apify Store](https://apify.com/store) search and the [Apify MCP server](/mcp).
 
-:::note Apify AI is in beta
-
-Features and limits can change before the full release.
-
-:::
-
 ## Access Apify AI
 
 To use Apify AI, sign in to Apify Console. Then select **Apify AI** in the left-side panel. Each time you select it, a new conversation starts. To return to an earlier conversation, open the history menu next to the **Apify AI** item.
@@ -58,7 +52,7 @@ Every account gets $1 of free Apify AI usage per 24-hour window, on both free an
 
 Free usage covers only the default AI model, Claude Haiku. Actor runs and the sandbox are billed to your account separately, as described in [Approvals and costs](#approvals-and-costs).
 
-You can switch to a more capable model, such as Claude Sonnet or Claude Opus, in the model menu. Other models are always billed to your Apify account. Before the first paid message with a model in a conversation, Apify AI shows the model's token prices and asks for your approval.
+You can switch to a more capable model, such as Claude Sonnet or Claude Opus, in the model menu. Other models are always billed to your Apify account. Before the first paid message with a model in a conversation, Apify AI shows the model's token prices and asks for your approval. For the price of each model, see the [Apify AI Inference](https://apify.com/apify/aws-bedrock-proxy) Actor.
 
 When you use up your free usage, Apify AI asks whether to continue the conversation with paid usage, billed to your Apify account. If you decline, Apify AI asks again with your next message until your free usage resets.
 
@@ -77,7 +71,7 @@ Apify AI can't do the following. Use the relevant pages in Apify Console instead
 - Checking your [billing](/account/billing) and usage. Apify AI can't read them, so cost figures in its answers are estimates.
 - Exporting a full dataset. Apify AI reads results in batches of 20 items, so to download every item, open the dataset in Apify Console.
 
-Apify AI doesn't remember anything between conversations. To continue earlier work, open the conversation from the history menu.
+Each conversation starts fresh. Apify AI doesn't carry what you told it in one conversation into another. To continue earlier work, open the conversation from the history menu.
 
 ## Search ranking
 
