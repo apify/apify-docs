@@ -48,14 +48,13 @@ apify.com publishes machine-readable files for agents. The homepage advertises t
 | File | What it's for |
 | :--- | :--- |
 | [`apify.com/agents.md`](https://apify.com/agents.md) | Apify's instructions for agents: what Apify is, the three ways an agent connects, and how to run a first Actor. Also served at [`/.well-known/agents.md`](https://apify.com/.well-known/agents.md). |
-| [`apify.com/auth.md`](https://apify.com/auth.md) | How an agent gets an Apify credential: device authorization, browser OAuth through an MCP client, an API token from the user, or a prepaid token. |
+| [`apify.com/auth.md`](https://apify.com/auth.md) | How an agent gets an Apify credential: device authorization, browser OAuth through an MCP client, an API token from the user, or a prepaid token. It also lists the OAuth discovery metadata URLs of the MCP server and its authorization server. |
 | [`apify.com/llms.txt`](https://apify.com/llms.txt) | The `llms.txt` index of apify.com, which is also the homepage's Markdown version. |
 | [`apify.com/openapi.json`](https://apify.com/openapi.json) | The OpenAPI definition of the Apify API. |
 | [`/.well-known/ai-catalog.json`](https://apify.com/.well-known/ai-catalog.json) | A catalog of every agent-facing resource, including the MCP server card, the skills, the Apify Store search API, and the payment guide. |
 | [`/.well-known/api-catalog`](https://apify.com/.well-known/api-catalog) | An [RFC 9727](https://www.rfc-editor.org/info/rfc9727) API catalog linking the Apify API and the MCP server. |
 | [`/.well-known/agent-skills/index.json`](https://apify.com/.well-known/agent-skills/index.json) | The standalone [Agent Skills](/agents/skills) in the Agent Skills discovery format. |
 | [`mcp.apify.com/.well-known/mcp/server-card.json`](https://mcp.apify.com/.well-known/mcp/server-card.json) | The server card for the [Apify MCP server](/mcp): its endpoint, transport, and tools. apify.com serves a copy at the same path. |
-| [`mcp.apify.com/.well-known/oauth-protected-resource`](https://mcp.apify.com/.well-known/oauth-protected-resource), [`console-backend.apify.com/.well-known/oauth-authorization-server`](https://console-backend.apify.com/.well-known/oauth-authorization-server) | OAuth discovery metadata that MCP clients read to start the sign-in. The first names the MCP server's authorization server, and the second lists that server's endpoints. |
 | [`agi.apify.com/AGENTS.md`](https://agi.apify.com/AGENTS.md) | Instructions for agents that pay for Actor runs on their own. See [agentic payments](/agents/payments). |
 
 `robots.txt` also declares a `Content-Signal` line that allows search, AI input, and AI training.
