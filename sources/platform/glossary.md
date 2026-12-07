@@ -35,7 +35,7 @@ An [API token](/integrations/api) is a secret key tied to your Apify account tha
 
 ## Apify AI
 
-[Apify AI](/account/apify-ai) is a conversational interface inside Apify Console for finding and running Actors in natural language, instead of keyword search. It runs on the same search and execution backend as [Apify Store](https://apify.com/store) search and the [Apify MCP server](/mcp).
+[Apify AI](/account/apify-ai) is a chat agent inside Apify Console. You describe a job in natural language, and Apify AI finds and runs Actors, works with the results, and manages your tasks and schedules. It runs on the same search and execution backend as [Apify Store](https://apify.com/store) search and the [Apify MCP server](/mcp).
 
 ## Apify API
 
