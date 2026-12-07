@@ -69,8 +69,6 @@ Apify AI can't do the following. Use the relevant pages in Apify Console instead
 - [Publishing](/actors/publishing) Actors to Apify Store
 - Configuring [integrations](/integrations) and webhooks
 - Checking your [billing](/account/billing) and usage. Apify AI can't read them, so cost figures in its answers are estimates.
-- Exporting a full dataset. Apify AI reads results in batches of 20 items, so to download every item, open the dataset in Apify Console.
-
 Each conversation starts fresh. Apify AI doesn't carry what you told it in one conversation into another. To continue earlier work, open the conversation from the history menu.
 
 ## Search ranking
