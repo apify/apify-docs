@@ -31,8 +31,8 @@ If you lose a token's value, [rotate the token](#rotation) to get a new value, o
 
 When you work under an organization account, you can use two types of tokens:
 
-- Personal API tokens carry your permissions in the organization, and Apify attributes every operation made with them to you.
-- Organization API tokens have full permissions and aren't tied to a specific member of the organization.
+- _Personal API tokens_ carry your permissions in the organization, and Apify attributes every operation made with them to you.
+- _Organization API tokens_ have full permissions and aren't tied to a specific member of the organization.
 
 To create an organization token, switch into the organization and select **Create a new token** in the **Organization API tokens** section. You need to be the owner or have the **Manage access tokens** permission. To compare the two types, see [Use the organization account](/account/collaboration/organization/how-to-use#api-tokens).
 
