@@ -10,7 +10,7 @@ To access the Apify API in your integrations, you authenticate with a secret API
 
 ## Create an API token {#create-api-token}
 
-To create a personal API token, follow these steps. For a token that belongs to an organization, see [Organization tokens](#organization-tokens).
+To create a personal API token:
 
 1. In Apify Console, go to [**Settings > API & Integrations**](https://console.apify.com/settings/integrations).
 1. In the **Personal API tokens** section, select **Create a new token**.
