@@ -20,6 +20,12 @@ Most of this page applies to both. [Choose the tenancy](#choose-the-tenancy) cov
 
 For the user's view, including endpoints, authentication, scaling, configuration, and billing, see [Server Actors](../../../running/actor_standby.md). To charge users of a multi-tenant Server Actor, see [Monetize multi-tenant Server Actors](/actors/monetize/server-actors).
 
+## Decide whether you need the server interface
+
+Most Actors don't need the server interface. If an Actor runs on a schedule or processes occasional batches, the input interface is enough. Enable the server interface when users send many requests and can't wait for a run to start, for example a real-time lookup, a chatbot backend, or a tool that other software calls like an API.
+
+A Server Actor run stays up until the idle timeout stops it, even when no requests arrive, and that idle time costs platform usage. In a multi-tenant Server Actor, you or Apify cover that cost. In a single-tenant Server Actor, each user covers it. The Actor can keep its input interface as well. See [Determine which interface started the Actor](#determine-which-interface-started-the-actor).
+
 ## Start with a template
 
 The fastest way to build a Server Actor is to create it from a Server Actor template, in [Apify Console](https://console.apify.com/actors/templates) or with `apify create` in the [Apify CLI](https://docs.apify.com/cli/). The templates contain minimal JavaScript, TypeScript, or Python code, and they have the server interface enabled with default settings.
