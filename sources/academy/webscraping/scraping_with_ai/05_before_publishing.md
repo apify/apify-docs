@@ -5,7 +5,7 @@ slug: /scraping-with-ai/before-publishing-to-apify-store
 pagination: true
 ---
 
-**In this lesson, we'll prepare our app for tracking prices on an e-commerce website for other people to use. We'll use Cursor to inspect and improve its first-run experience and documentation, prepare its Apify Store listing, and make a plan for keeping it reliable.**
+**In this lesson, we'll prepare our app for tracking prices on an e-commerce website for other people to use. We'll use Grok Build to inspect and improve its first-run experience and documentation, prepare its Apify Store listing, and make a plan for keeping it reliable.**
 
 ---
 
@@ -38,14 +38,7 @@ Then read https://docs.apify.com/actors/publishing/actor-readme
 and draft a new README focused on users.
 ```
 
-After a short wait, we'll have a new README ready. Cursor has a built-in Markdown preview, so let's make it easier to read:
-
-1. Open the [command palette](https://docs.cursor.com/advanced/keyboard-shortcuts) with <kbd>⌘+⇧+P</kbd> on macOS or <kbd>Ctrl+Shift+P</kbd> on Windows and Linux.
-1. Type "mark pre", select **Markdown: Open Preview**, and press <kbd>Enter ↵</kbd>.
-
-You should see a preview of how the document would look on Apify Store, GitHub, or another service.
-
-![Preview of the new README in Cursor](images/cursor-user-readme-top.webp)
+After a short wait, we'll have a new README ready. To make it easier to read, let's open it in the Markdown preview, the same way as in the [lesson about docs-driven prompting](/academy/scraping-with-ai/docs-driven-prompting). You should see a preview of how the document would look on Apify Store, GitHub, or another service.
 
 Each AI agent run is different, but the result will probably include sections similar to these:
 
@@ -55,15 +48,13 @@ Each AI agent run is different, but the result will probably include sections si
 - Input and output
 - FAQ
 
-Cursor can read the contributing docs, inspect the code, and follow the [guide to writing a good Actor README](/actors/publishing/actor-readme) we gave it. That gives it enough context to draft a useful document. It can also anticipate questions and answers like the following:
+The AI agent can read the contributing docs, inspect the code, and follow the [guide to writing a good Actor README](/actors/publishing/actor-readme) we gave it. That gives it enough context to draft a useful document. It can also anticipate questions and answers like the following:
 
 - What websites does this Actor support?
 - How are prices parsed?
 - How is stock availability handled?
 - Can I schedule regular price checks?
 - Something went wrong - what should I check?
-
-![Output fields and FAQ in the README preview](images/cursor-user-readme-output-faq.webp)
 
 Read the whole README and make sure everything is accurate and sounds like you. It will set users' expectations, and it's you who are responsible for every promise it makes, not the AI agent.
 
@@ -133,9 +124,11 @@ pricing model for this Actor. Explain your reasoning and flag
 anything we should fix before publishing.
 ```
 
-The result will also help us uncover caveats or missing pieces in the repository that we should attend to before publishing:
+The result will also help us uncover caveats or missing pieces in the repository that we should attend to before publishing. For example, the agent might point out that:
 
-![Cursor suggesting pricing for the Actor](images/cursor-pricing-ideas.webp)
+- The Actor charges per product variant, so one product in four colors counts as four results. Competitors often charge per product, so the README should say this clearly.
+- The Actor doesn't cap its memory, so users can allocate more than the scraper needs and pay more for each run.
+- Proxies are optional, but residential proxy traffic can quickly become the largest part of the platform cost.
 
 This is all good fuel for thinking about how to name, describe, and monetize your scraper. But you're still in the driver's seat, and you're responsible for the Actor, so consider every suggestion carefully.
 
