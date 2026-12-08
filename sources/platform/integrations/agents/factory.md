@@ -16,8 +16,6 @@ The [Apify plugin for Factory](https://github.com/apify/apify-factory-plugin) co
 - Five built-in skills for common workflows (see [Bundled skills](#bundled-skills) below).
 - A `/create-actor` slash command for a guided Actor development workflow.
 
-This guide covers installation from the Factory plugin marketplace.
-
 <ThirdPartyDisclaimer />
 
 ## Prerequisites
@@ -28,21 +26,21 @@ This guide covers installation from the Factory plugin marketplace.
 
 ## Install the plugin
 
-Droid registers the official [factory-plugins](https://github.com/Factory-AI/factory-plugins) marketplace during installation. If your setup is missing it, add it once:
+In your terminal, add Apify's GitHub repository as a Droid plugin marketplace:
 
 ```bash
-droid plugin marketplace add https://github.com/Factory-AI/factory-plugins
+droid plugin marketplace add https://github.com/apify/apify-factory-plugin
 ```
 
-Install the Apify plugin with the CLI:
+Install the plugin for your user account:
 
 ```bash
-droid plugin install apify@factory-plugins --scope user
+droid plugin install apify@apify --scope user
 ```
 
 Use `--scope project` instead to enable the plugin only in the current project.
 
-You can also install interactively. Run `/plugins`, open the **Browse** tab, select **Apify**, and choose an install scope.
+After adding the repository, you can also install interactively: run `/plugins` in Droid, open **Browse**, select **Apify**, and choose an install scope.
 
 ## Authenticate to Apify
 
@@ -102,17 +100,19 @@ _SDK integration:_
 
 ### The Apify plugin doesn't appear in Browse
 
-Re-register the marketplace and try again:
+In your terminal, check which marketplaces Droid knows about:
 
 ```bash
-droid plugin marketplace add https://github.com/Factory-AI/factory-plugins
+droid plugin marketplace list
 ```
 
-Then run `/plugins`, open the **Browse** tab, and search for **Apify**. If the plugin still doesn't appear, update the marketplace:
+If `apify` is missing, [add the Apify repository](#install-the-plugin). If `apify` is already listed, update it:
 
 ```bash
-droid plugin marketplace update factory-plugins
+droid plugin marketplace update apify
 ```
+
+Open `/plugins` in Droid and check **Browse** again.
 
 ### Droid picks the wrong skill
 
