@@ -13,7 +13,7 @@ There are two ways to use an Actor. Through the input interface, users give it a
 
 A Server Actor is either multi-tenant or single-tenant:
 
-- A multi-tenant Server Actor runs in your account and serves all its users from shared runs. Users pay for events but never for platform usage. You pay for the platform usage, except for runs that serve users on a free plan, which Apify covers.
+- A multi-tenant Server Actor runs in your account and serves all its users from shared runs. Users pay only for events, never for platform usage. You pay for the platform usage, except that Apify pays for runs that serve users on a free plan.
 - A single-tenant Server Actor starts a separate run in each user's account, and the user pays for the platform usage.
 
 Most of this page applies to both. [Choose the tenancy](#choose-the-tenancy) covers multi-tenant, and [Single-tenant Server Actors](#single-tenant-server-actors) covers what differs for single-tenant. To move an existing Actor to multi-tenant, see [Migrate an Actor to multi-tenant](./migrate-to-multi-tenant.md).
