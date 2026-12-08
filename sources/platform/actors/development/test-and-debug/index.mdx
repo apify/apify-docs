@@ -43,8 +43,9 @@ on:
 
 jobs:
     buildDevelAndTest:
-        uses: apify/apify-test-tools/.github/workflows/public_pr-build-test.yaml@workflows-v0
+        uses: apify/apify-test-tools/.github/workflows/public_pr-build-test.yaml@workflows-v1
         secrets:
+            # One entry per token apify-test-tools.config.json names: each buildTokenEnvVar and testTokenEnvVar
             CONFIG_SECRETS: |
                 {
                     "APIFY_TOKEN_MYTEAM": "${{ secrets.APIFY_TOKEN_MYTEAM }}",
@@ -52,7 +53,7 @@ jobs:
                 }
 ```
 
-For the full setup, including the workflows for releases and scheduled tests, see the [README](https://github.com/apify/apify-test-tools/blob/master/README.md).
+For the full setup, including the workflows for releases and scheduled tests, see the [README](https://github.com/apify/apify-test-tools/blob/master/README.md). If your repository uses a version of apify-test-tools before 1.0, follow the [migration guide](https://github.com/apify/apify-test-tools/blob/master/docs/migrating-to-v1.md) to update it.
 
 ## Debug Actor runs
 
