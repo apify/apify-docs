@@ -13,9 +13,9 @@ import Example from '!!raw-loader!roa-loader!./dealing_with_dynamic_pages.js';
 
 ## A quick experiment {#quick-experiment}
 
-From our adored and beloved [Fakestore](https://demo-webstore.apify.org/), we have been tasked to scrape each product's title, price, and image from the [new arrivals](https://demo-webstore.apify.org/search/new-arrivals) page.
+The [Warehouse store](https://warehouse-theme-metal.myshopify.com/) is a demo store run by Shopify. Each product page there ends with a **You may also like** section, which recommends other products from the store. We have been tasked to scrape the title, price, and image of each recommended product from the page of the [JBL Flip 4 speaker](https://warehouse-theme-metal.myshopify.com/products/jbl-flip-4-waterproof-portable-bluetooth-speaker).
 
-![New arrival products in Fakestore](./images/new-arrivals.jpg)
+![Recommended products in the Warehouse store](./images/you-may-also-like.webp)
 
 First, create a file called **dynamic.js** and copy-paste the following boiler plate code into it:
 
@@ -28,7 +28,7 @@ const crawler = new CheerioCrawler({
     },
 });
 
-await crawler.addRequests([{ url: 'https://demo-webstore.apify.org/search/new-arrivals' }]);
+await crawler.addRequests([{ url: 'https://warehouse-theme-metal.myshopify.com/products/jbl-flip-4-waterproof-portable-bluetooth-speaker' }]);
 
 await crawler.run();
 ```
@@ -46,18 +46,18 @@ Now, let's write some data extraction code to extract each product's data. This 
 ```js
 import { CheerioCrawler } from 'crawlee';
 
-const BASE_URL = 'https://demo-webstore.apify.org';
+const BASE_URL = 'https://warehouse-theme-metal.myshopify.com';
 
 const crawler = new CheerioCrawler({
     requestHandler: async ({ $, request }) => {
-        const products = $('a[href*="/product/"]');
+        const products = $('.product-recommendations .product-item');
 
         const results = [...products].map((product) => {
             const elem = $(product);
 
-            const title = elem.find('h3').text();
-            const price = elem.find('div[class*="price"]').text();
-            const image = elem.find('img[src]').attr('src');
+            const title = elem.find('.product-item__title').text().trim();
+            const price = elem.find('.price').first().contents().last().text().trim();
+            const image = elem.find('.product-item__primary-image').attr('src');
 
             return {
                 title,
@@ -70,73 +70,36 @@ const crawler = new CheerioCrawler({
     },
 });
 
-await crawler.run([{ url: 'https://demo-webstore.apify.org/search/new-arrivals' }]);
+await crawler.run([{ url: 'https://warehouse-theme-metal.myshopify.com/products/jbl-flip-4-waterproof-portable-bluetooth-speaker' }]);
 ```
 
 > Here, we are using the [`Array.prototype.map()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map) function to loop through all of the product elements and save them into an array we call `results` all at the same time.
 
-After running it, you might say, "Great! It works!" **But wait...** What are those results being logged to console?
-
-![Bad results in console](./images/bad-results.png)
-
-Every single image seems to have the same exact "URL," but they are most definitely not the image URLs we are looking for. This is strange, because in the browser, we were getting URLs that looked like this:
+After running it, you might expect a list of ten products. **But wait...** What's that being logged to the console?
 
 ```text
-https://demo-webstore.apify.org/_next/image?url=https%3A%2F%2Fm.media-amazon.com%2Fimages%2FI%2F81ywGFOb0eL._AC_UL1500_.jpg&w=3840&q=85
+[]
 ```
 
-The reason this is happening is because CheerioCrawler makes static HTTP requests, so it only manages to capture the content from the `DOMContentLoaded` event. Any elements or attributes generated dynamically thereafter using JavaScript (and usually XHR/Fetch requests) are not part of the downloaded HTML, and therefore are not accessible through the `$` object.
+The scraper found no products at all. This is strange, because in the browser, we can see the recommended products, and DevTools shows the `.product-item` elements inside the `.product-recommendations` element. Let's look at the HTML the server sends us. The section is there, but the element which should contain the products is empty:
+
+```html
+<header class="section__header">
+  <h2 class="section__title heading h3">You may also like</h2>
+</header><div class="product-recommendations"></div>
+```
+
+The reason this is happening is because CheerioCrawler makes static HTTP requests, so it only gets the HTML the server responds with. After the page loads in a browser, JavaScript sends one more request to the store, gets the recommended products, and inserts them into the page. Any elements generated dynamically like this (usually after XHR/Fetch requests) are not part of the downloaded HTML, and therefore are not accessible through the `$` object.
 
 What's the solution? We need to use something that is able to allow the page to follow through with the entire load process - a headless browser.
 
 ## Scraping dynamic content {#scraping-dynamic-content}
 
-Let's change a few lines of our code to switch the crawler type from CheerioCrawler to PuppeteerCrawler, which will run a headless browser, allowing the `load` and `networkidle` events to fire:
+Let's change a few lines of our code to switch the crawler type from CheerioCrawler to PuppeteerCrawler, which will run a headless browser and execute the page's JavaScript:
 
 > Also, don't forget to run `npm i puppeteer` in order to install the `puppeteer` package!
 
-```js
-import { PuppeteerCrawler } from 'crawlee';
-
-const BASE_URL = 'https://demo-webstore.apify.org';
-
-// Switch CheerioCrawler to PuppeteerCrawler
-const crawler = new PuppeteerCrawler({
-    // Replace "$" with "page"
-    requestHandler: async ({ parseWithCheerio, request }) => {
-        // Create the $ Cheerio object based on the page's content
-        const $ = await parseWithCheerio();
-
-        const products = $('a[href*="/product/"]');
-
-        const results = [...products].map((product) => {
-            const elem = $(product);
-
-            const title = elem.find('h3').text();
-            const price = elem.find('div[class*="price"]').text();
-            const image = elem.find('img[src]').attr('src');
-
-            return {
-                title,
-                price,
-                image: new URL(image, BASE_URL).href,
-            };
-        });
-
-        console.log(results);
-    },
-});
-
-await crawler.run([{ url: 'https://demo-webstore.apify.org/search/new-arrivals' }]);
-```
-
-After running this one, we can see that our results look different from before. We're getting the image links!
-
-![Not perfect results](./images/almost-there.png)
-
-Well... Not quite. It seems that the only images which we got the full links to were the ones that were being displayed within the view of the browser. This means that the images are lazy-loaded. **Lazy-loading** is a common technique used across the web to improve performance. Lazy-loaded items allow the user to load content incrementally, as they perform some action. In most cases, including our current one, this action is scrolling.
-
-We've gotta scroll down the page to load these images. Luckily, because we're using Crawlee, we don't have to write the logic that will achieve that, because a utility function specifically for Puppeteer called [`infiniteScroll`](https://crawlee.dev/api/puppeteer-crawler/namespace/puppeteerUtils#infiniteScroll) already exists right in the library, and can be accessed through `utils.puppeteer`. Let's add it to our code now:
+Running JavaScript isn't enough on its own, though. The browser fetches the recommendations with a separate request, so they can still be missing at the moment our code reads the page. To make sure our scraper doesn't race the page, we'll tell it to wait until at least one recommended product appears, using the [`page.waitForSelector()`](https://pptr.dev/api/puppeteer.page.waitforselector) function:
 
 <RunnableCodeBlock className="language-js" type="puppeteer">
     {Example}
@@ -146,14 +109,20 @@ Let's run this and check our dataset results...
 
 ```json
 {
-  "title": "women's shoes",
-  "price": "$40.00 USD",
-  "image": "https://demo-webstore.apify.org/_next/image?url=https%3A%2F%2Fdummyjson.com%2Fimage%2Fi%2Fproducts%2F46%2F1.jpg&w=3840&q=85"
+  "title": "JBL Charge 3 Portable Bluetooth Speaker",
+  "price": "$99.95",
+  "image": "https://warehouse-theme-metal.myshopify.com/cdn/shop/products/30667e89f98c50c9a57a8f10d34d3cc3.jpg?v=1559655757&width=1225"
 }
 ```
 
-Each product looks like this, and each image is a valid link that can be visited. These are the results we were after.
+Each of the ten products looks like this, and each image is a valid link that can be visited. These are the results we were after. The store decides which products to recommend, so your results might differ slightly.
 
-## Small Recap {#small-recap}
+:::note Lazy-loaded content
 
-Making static HTTP requests only downloads the HTML content from the `DOMContentLoaded` event. We must use a browser to allow dynamic code to load, or find different means altogether of scraping the data (see [API Scraping](../../webscraping/api_scraping/index.md))
+Some websites go a step further and load content only once the user scrolls to it, which is called **lazy-loading**. The images in the Warehouse store use the browser's native `loading="lazy"` attribute, so their URLs are part of the HTML from the start, and we don't need to scroll. If a website you scrape inserts content or image URLs only after scrolling, use the [`infiniteScroll`](https://crawlee.dev/api/puppeteer-crawler/namespace/puppeteerUtils#infiniteScroll) utility function from Crawlee to scroll down the page before extracting data.
+
+:::
+
+## Small recap {#small-recap}
+
+Making static HTTP requests only downloads the HTML the server responds with. We must use a browser to allow dynamic code to load, or find different means altogether of scraping the data. For example, the recommended products in the Warehouse store come from the store's `/recommendations/products` endpoint, which we could request directly (see [API Scraping](../../webscraping/api_scraping/index.md)).
