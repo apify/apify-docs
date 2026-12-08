@@ -13,7 +13,7 @@ import TabItem from '@theme/TabItem';
 
 ---
 
-Now that we know how to execute scripts on a page, we're ready to learn a bit about data extraction. In this lesson, we'll be scraping all the on-sale products from our [Fakestore](https://demo-webstore.apify.org/search/on-sale) website. Playwright & Puppeteer offer two main methods for data extraction:
+Now that we know how to execute scripts on a page, we're ready to learn a bit about data extraction. In this lesson, we'll be scraping all the on-sale products from the [Sales page](https://warehouse-theme-metal.myshopify.com/collections/sales) of the Warehouse store, a demo store run by Shopify. Playwright & Puppeteer offer two main methods for data extraction:
 
 1. Directly in `page.evaluate()` and other evaluate functions such as `page.$$eval()`.
 2. In the Node.js context using a parsing library such as [Cheerio](https://www.npmjs.com/package/cheerio)
@@ -37,7 +37,7 @@ import { chromium } from 'playwright';
 const browser = await chromium.launch({ headless: false });
 const page = await browser.newPage();
 
-await page.goto('https://demo-webstore.apify.org/search/on-sale');
+await page.goto('https://warehouse-theme-metal.myshopify.com/collections/sales');
 
 // code will go here
 
@@ -55,11 +55,11 @@ import puppeteer from 'puppeteer';
 const browser = await puppeteer.launch({ headless: false });
 const page = await browser.newPage();
 
-await page.goto('https://demo-webstore.apify.org/search/on-sale');
+await page.goto('https://warehouse-theme-metal.myshopify.com/collections/sales');
 
 // code will go here
 
-await page.waitForTimeout(10000);
+await new Promise((resolve) => setTimeout(resolve, 10000));
 
 await browser.close();
 ```
@@ -83,11 +83,11 @@ We'll be returning a bunch of product objects from this function, which will be 
 
 ```js
 const products = await page.evaluate(() => {
-    const productCards = Array.from(document.querySelectorAll('a[class*="ProductCard_root"]'));
+    const productCards = Array.from(document.querySelectorAll('.product-item'));
 
     return productCards.map((element) => {
-        const name = element.querySelector('h3[class*="ProductCard_name"]').textContent;
-        const price = element.querySelector('div[class*="ProductCard_price"]').textContent;
+        const name = element.querySelector('.product-item__title').textContent.trim();
+        const price = element.querySelector('.price').lastChild.textContent.trim();
 
         return {
             name,
@@ -99,9 +99,22 @@ const products = await page.evaluate(() => {
 console.log(products);
 ```
 
-When we run this code, we see this logged to our console:
+Each product card has two price elements, the sale price and the original price. `querySelector()` returns the first one, which is the sale price. Its last child node is the text with the amount, so we skip the visually hidden `Sale price` label. When we run this code, we see this logged to our console:
 
-![Products logged to the console](./images/log-products.png)
+```text
+[
+  {
+    name: 'JBL Flip 4 Waterproof Portable Bluetooth Speaker',
+    price: '$74.95'
+  },
+  {
+    name: 'Sony XBR-950G BRAVIA 4K HDR Ultra HD TV',
+    price: 'From $1,398.00'
+  },
+  { name: 'Sony SACS9 10" Active Subwoofer', price: '$158.00' },
+  ...
+]
+```
 
 ## Using jQuery {#using-jquery}
 
@@ -119,13 +132,13 @@ Now, since we're able to use jQuery, let's translate our vanilla JavaScript code
 await page.addScriptTag({ url: 'https://code.jquery.com/jquery-3.6.0.min.js' });
 
 const products = await page.evaluate(() => {
-    const productCards = Array.from($('a[class*="ProductCard_root"]'));
+    const productCards = Array.from($('.product-item'));
 
     return productCards.map((element) => {
         const card = $(element);
 
-        const name = card.find('h3[class*="ProductCard_name"]').text();
-        const price = card.find('div[class*="ProductCard_price"]').text();
+        const name = card.find('.product-item__title').text().trim();
+        const price = card.find('.price').first().contents().last().text().trim();
 
         return {
             name,
@@ -137,7 +150,7 @@ const products = await page.evaluate(() => {
 console.log(products);
 ```
 
-This will output the same exact result as the code in the previous section.
+Unlike `querySelector()`, jQuery's `find()` returns every matching element, so we use `first()` to keep only the sale price. With that, this will output the same exact result as the code in the previous section.
 
 ## Parsing in the Node.js context {#parsing-in-node-context}
 
@@ -179,7 +192,7 @@ import { load } from 'cheerio';
 const browser = await chromium.launch({ headless: false });
 const page = await browser.newPage();
 
-await page.goto('https://demo-webstore.apify.org/search/on-sale');
+await page.goto('https://warehouse-theme-metal.myshopify.com/collections/sales');
 
 const $ = load(await page.content());
 
@@ -198,7 +211,7 @@ import { load } from 'cheerio';
 const browser = await puppeteer.launch({ headless: false });
 const page = await browser.newPage();
 
-await page.goto('https://demo-webstore.apify.org/search/on-sale');
+await page.goto('https://warehouse-theme-metal.myshopify.com/collections/sales');
 
 const $ = load(await page.content());
 
@@ -215,13 +228,13 @@ Now, to loop through all of the products, we'll make use of the `$` object and l
 ```js
 const $ = load(await page.content());
 
-const productCards = Array.from($('a[class*="ProductCard_root"]'));
+const productCards = Array.from($('.product-item'));
 
 const products = productCards.map((element) => {
     const card = $(element);
 
-    const name = card.find('h3[class*="ProductCard_name"]').text();
-    const price = card.find('div[class*="ProductCard_price"]').text();
+    const name = card.find('.product-item__title').text().trim();
+    const price = card.find('.price').first().contents().last().text().trim();
 
     return {
         name,
@@ -246,17 +259,17 @@ import { load } from 'cheerio';
 const browser = await chromium.launch({ headless: false });
 const page = await browser.newPage();
 
-await page.goto('https://demo-webstore.apify.org/search/on-sale');
+await page.goto('https://warehouse-theme-metal.myshopify.com/collections/sales');
 
 const $ = load(await page.content());
 
-const productCards = Array.from($('a[class*="ProductCard_root"]'));
+const productCards = Array.from($('.product-item'));
 
 const products = productCards.map((element) => {
     const card = $(element);
 
-    const name = card.find('h3[class*="ProductCard_name"]').text();
-    const price = card.find('div[class*="ProductCard_price"]').text();
+    const name = card.find('.product-item__title').text().trim();
+    const price = card.find('.price').first().contents().last().text().trim();
 
     return {
         name,
@@ -279,17 +292,17 @@ import { load } from 'cheerio';
 const browser = await puppeteer.launch({ headless: false });
 const page = await browser.newPage();
 
-await page.goto('https://demo-webstore.apify.org/search/on-sale');
+await page.goto('https://warehouse-theme-metal.myshopify.com/collections/sales');
 
 const $ = load(await page.content());
 
-const productCards = Array.from($('a[class*="ProductCard_root"]'));
+const productCards = Array.from($('.product-item'));
 
 const products = productCards.map((element) => {
     const card = $(element);
 
-    const name = card.find('h3[class*="ProductCard_name"]').text();
-    const price = card.find('div[class*="ProductCard_price"]').text();
+    const name = card.find('.product-item__title').text().trim();
+    const price = card.find('.price').first().contents().last().text().trim();
 
     return {
         name,
