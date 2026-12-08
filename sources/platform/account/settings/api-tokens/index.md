@@ -58,7 +58,7 @@ A token you create in Apify Console expires after 90 days by default. An expired
 - If you choose **Custom date**, the token expires at 00:00 UTC at the start of the day you pick.
 - If you choose **No expiration**, the token doesn't expire.
 
-The token list shows the exact time each token expires, for example `Expires on February 15, 2027, 00:00 UTC`. To change the expiration of an existing token, edit the token and pick a new date, or clear the date to remove the expiration. The edit form has a date field only, without the preset options.
+The token list shows the exact time each token expires, for example `Expires on February 15, 2027, 00:00 UTC`. To change the expiration of an existing token, edit the token and pick a new date, or clear the date to remove the expiration.
 
 ### Tokens with no expiration
 
