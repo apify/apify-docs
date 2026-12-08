@@ -149,6 +149,10 @@ A [schedule](/actors/running/schedules) is a cron-based trigger that runs an Act
 
 [Server Actors](/actors/running/server-actors), formerly Actor Standby mode, run an HTTP server that stays ready in the background and responds to requests in real time, without a cold start on each call. Use them for Actors that serve as live endpoints rather than batch jobs.
 
+## Session
+
+A [session](/proxy#sessions) in [Apify Proxy](#apify-proxy) keeps your requests on one IP address. You set it with the `session` parameter in the proxy username. Requests with the same session ID go through the same IP address until the session expires or that address becomes unavailable. [Datacenter](#datacenter-proxy) and [residential](#residential-proxy) proxies support sessions, but [Google SERP](#google-serp-proxy) proxies don't.
+
 ## Webhook
 
 A [webhook](/integrations/webhooks) is an HTTP callback the Apify platform sends when an [Actor run](#actor-run) changes state. Use it to trigger an external system, or another Actor, when a run succeeds or fails, instead of polling for the result.
