@@ -1,11 +1,11 @@
 ---
 title: Developing a scraper with AI agent
-description: Improve your Apify scraper using the Cursor AI agent. Set up local development, clean up price data, and push changes back to the Apify platform.
+description: Improve your Apify scraper using the Grok Build AI agent. Set up local development, clean up price data, and push changes back to the Apify platform.
 slug: /scraping-with-ai/developing-scraper-with-ai-agent
 pagination: true
 ---
 
-**In this lesson, we'll keep improving our app for tracking prices on an e-commerce website. We'll get its code onto our computer and use Cursor to streamline how we update our scraper.**
+**In this lesson, we'll keep improving our app for tracking prices on an e-commerce website. We'll get its code onto our computer and use Grok Build to streamline how we update our scraper.**
 
 ---
 
@@ -147,29 +147,29 @@ Although we cannot quite see what the scraped items look like, we can spot that 
 
 Now we could continue messing around with files and commands, but luckily, we don't have to. We have now everything in place to let an AI agent do all we wish from now on. But do we have one? One last installation, pinky promise!
 
-## Installing Cursor
+## Installing Grok Build
 
-Cursor is an IDE for browsing code, similar to Apify's Web IDE, but it's an app we install on our computer. Also, it's an IDE with a built-in AI agent, which will help us with all the coding.
+The Grok Build desktop app (formerly Cursor) is an IDE for browsing code, similar to Apify's Web IDE, but it's an app we install on our computer. Also, it's an IDE with a built-in AI agent, which will help us with all the coding.
 
-:::info Why Cursor
+:::info Why Grok Build
 
-We use Cursor in this course because it's one of the mainstream AI-first IDEs and it offers a free plan. If you're willing to pay, any IDE with an AI agent would fare the same, be it GitHub Copilot in VS Code, Claude Code, or OpenAI Codex.
+We use Grok Build in this course because it's one of the mainstream AI-first IDEs and it offers a free plan. If you're willing to pay, any IDE with an AI agent would fare the same, be it GitHub Copilot in VS Code, Claude Code, or OpenAI Codex.
+
+{/* TODO verify: Grok Build desktop app still offers a free plan after the rename */}
 
 :::
 
-Using Cursor's AI features requires an account, so let's create one. In the browser, let's open the [Sign Up page](https://authenticator.cursor.sh/sign-up) and we'll create a new account in one of the standard ways. When asked to start a subscription, we'll select **Skip for now** to stay on the free plan.
+Using Grok Build's AI features requires an account, so let's create one. In the browser, let's open the [Sign Up page](https://authenticator.cursor.sh/sign-up) and we'll create a new account in one of the standard ways. When asked to start a subscription, we'll select **Skip for now** to stay on the free plan.
 
-![Skip starting a paid plan](images/cursor-plan.webp)
+{/* TODO verify: Grok Build sign-up URL (still authenticator.cursor.sh?) and the "Skip for now" label */}
 
 Similarly, when asked to connect GitHub, we'll choose **Maybe later**. Once we're all set, let's [download the app](https://cursor.com/download) and get it installed.
 
-![Download Cursor](images/cursor-install.webp)
+{/* TODO verify: "Maybe later" label and the Grok Build desktop app download URL (still cursor.com/download?) */}
 
-When we open the app for the first time, it requires a login. We'll click **Log In**, which will send us back to the browser. By choosing **Yes, Log In** we'll confirm that the app can use our account, then get back to the app.
+When we open the app for the first time, it requires a login. We'll click **Log In**, which will send us back to the browser. By choosing **Yes, Log In** we'll confirm that the app can use our account, then get back to the app. Let's click on **Open project** and select the folder with our Actor.
 
-![Open project in Cursor](images/cursor-open.webp)
-
-Let's click on **Open project** and select the folder with our Actor.
+{/* TODO verify: "Log In", "Yes, Log In", and "Open project" labels in the Grok Build desktop app */}
 
 :::tip Locating the Actor folder
 
@@ -177,15 +177,15 @@ If you struggle to find where the Actor folder is, run `pwd` in the command line
 
 :::
 
-When Cursor opens the Actor's project folder, we'll see something similar to the following:
+When Grok Build opens the Actor's project folder, we'll see something similar to the following:
 
-![Cursor ready](images/cursor-ready.webp)
+![Grok Build desktop app with the Actor's files, the code editor, and the agent panel](images/grok-build-ready.webp)
 
 We can select files, and if we do so, we can browse and modify their content. The same as in the Web IDE. But as an addition, we now have an integrated AI agent which we can prompt and it'll do to the code at hand whatever we need.
 
 Finally, onto some agentic coding!
 
-## Modifying code with Cursor
+## Modifying code with Grok Build
 
 First, let's simplify how we can run the Actor. This will be our prompt:
 
@@ -194,13 +194,13 @@ Change the default input URL of the Actor
 to https://warehouse-theme-metal.myshopify.com/collections/sales
 ```
 
-After we submit the prompt, the agent will start reading the code, planning, and working on completing the task. Before it runs commands, it'll ask us to approve them.
+After we submit the prompt, the agent will start reading the code, planning, and working on completing the task. Before it runs commands, it'll ask us to approve them. The agent panel shows the command with **Run** and **Skip** buttons, and we'll select **Run**.
 
-![Cursor asking for approval to run a command](images/cursor-approve.webp)
+{/* TODO verify: "Run" and "Skip" labels on the command approval prompt in the Grok Build desktop app */}
 
 When done, it'll print a summary of its work and we'll be able to review all changes made.
 
-![Cursor asking for a review of changes](images/cursor-review.webp)
+![Grok Build desktop app asking for a review of the agent's changes](images/grok-build-review.webp)
 
 We'll approve all changes and go to the command line to check whether the Actor now works as expected:
 
@@ -276,7 +276,9 @@ Now let's push the changes back to Apify, so that our scheduled scraping happeni
 
 :::tip Automatically approving changes
 
-If you'll grow tired of approvals, you can enable _auto-keep_. Go to **Cursor** → **Settings…** → **Cursor Settings** → **Agents** → **Applying Changes** and turn off **Inline Diffs**.
+If you'll grow tired of approvals, you can enable _auto-keep_. Go to **Cursor** → **Settings…** → **Cursor Settings** → **Agents** → **Applying Changes** and turn off **Inline Diffs**. The app may still show the Cursor name in its menus.
+
+{/* TODO verify: settings path and "Inline Diffs" label in the Grok Build desktop app */}
 
 :::
 
@@ -304,7 +306,7 @@ We've done it, the prices save as numbers!
 
 :::tip Specifying output schema
 
-If we didn't want to always click on **All fields** to see full items, we need to specify an [output schema](/actors/development/actor-definition/output-schema) so that the platform knows what it can expect and how it should display it in the interface. With Cursor, such change is just a single prompt away:
+If we didn't want to always click on **All fields** to see full items, we need to specify an [output schema](/actors/development/actor-definition/output-schema) so that the platform knows what it can expect and how it should display it in the interface. With Grok Build, such change is just a single prompt away:
 
 ```prompt title="Change output schema prompt"
 Change the output schema of the Actor so that it represents the items being saved the best way in the Apify interface.
