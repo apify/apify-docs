@@ -181,4 +181,4 @@ And thanks to Apify, our scraper can [run automatically on a weekly basis](/acto
 
 To improve our project further, we'd copy the code, ask ChatGPT to refine it, paste it back into the Web IDE, and rebuild.
 
-Sounds tedious? In the next lesson, we'll take a look at how we can get the Actor code onto our computer and use the Cursor IDE with a built-in AI agent instead of the Web IDE, so we can develop our scraper faster and with less back-and-forth.
+Sounds tedious? In the next lesson, we'll take a look at how we can get the Actor code onto our computer and use the Grok Build desktop app (formerly Cursor), an IDE with a built-in AI agent, instead of the Web IDE, so we can develop our scraper faster and with less back-and-forth.

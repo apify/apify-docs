@@ -5,7 +5,7 @@ slug: /scraping-with-ai/docs-driven-prompting
 pagination: true
 ---
 
-**In this lesson, we'll keep improving our app for tracking prices on an e-commerce website. We'll write documentation which isn't only useful for people to read, but also gives Cursor the context it needs.**
+**In this lesson, we'll keep improving our app for tracking prices on an e-commerce website. We'll write documentation which isn't only useful for people to read, but also gives Grok Build the context it needs.**
 
 ---
 
@@ -25,7 +25,7 @@ It's good practice to have a README file in every software project. It's a plain
 
 The file is just text, but people use special characters to format it. A popular convention for that is Markdown, and when a README uses it, the file is usually called `README.md`.
 
-If we look at our files in Cursor, we'll see the Apify template already includes a `README.md`. After opening it, we'll see something like this:
+If we look at our files in Grok Build, we'll see the Apify template already includes a `README.md`. After opening it, we'll see something like this:
 
 ```md
 # JavaScript Crawlee & CheerioCrawler Actor Template
@@ -43,11 +43,9 @@ Many sections follow, covering how the project works, how to develop it, how to 
 
 Notice that headings start with one or more `#` characters. We also get bullet points, links, and code blocks. That's Markdown.
 
-![Markdown syntax highlighting in Cursor](images/cursor-readme.webp)
+Grok Build understands Markdown, so it improves readability by coloring the formatted parts (this is called syntax highlighting). The **Preview** button shows how your Markdown will look once rendered.
 
-Cursor understands Markdown, so it improves readability by coloring the formatted parts (this is called syntax highlighting). The **Preview** button shows how your Markdown will look once rendered.
-
-![Markdown preview in Cursor](images/cursor-readme-preview.webp)
+{/* TODO verify: "Preview" button label for Markdown files in the Grok Build desktop app */}
 
 :::tip README and Markdown basics
 

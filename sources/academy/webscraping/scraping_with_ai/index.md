@@ -22,7 +22,7 @@ The end product will, unlike programs vibe-coded carelessly, reach the level of 
 
 - Use ChatGPT (AI chat) to create a program which extracts data from a web page.
 - Save extracted data in various formats, for example CSV which MS Excel or Google Sheets can open.
-- Use Cursor (AI agent) to improve the program so that it is robust and maintainable.
+- Use Grok Build (AI agent) to improve the program so that it is robust and maintainable.
 - Save time and effort with the Apify platform.
 
 ## Who is this course for
