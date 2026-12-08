@@ -1,6 +1,6 @@
 ---
 title: Before publishing to Apify Store
-description: Use AI to get your scraper ready for other users. Rewrite its README, smooth the first run, prepare its Actor page on Apify Store, and plan for maintenance.
+description: Use AI to get your scraper ready for other users. Rewrite its README, improve the first run, prepare its Actor page on Apify Store, and plan for maintenance.
 slug: /scraping-with-ai/before-publishing-to-apify-store
 pagination: true
 ---
