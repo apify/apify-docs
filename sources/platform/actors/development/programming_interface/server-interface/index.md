@@ -24,7 +24,7 @@ For the user's view, including endpoints, authentication, scaling, configuration
 
 Most Actors don't need the server interface. If an Actor runs on a schedule or processes occasional batches, the input interface is enough. Enable the server interface when users send many requests and can't wait for a run to start, for example a real-time lookup, a chatbot backend, or a tool that other software calls like an API.
 
-A Server Actor run stays up until the idle timeout stops it, even when no requests arrive, and that idle time costs platform usage. In a multi-tenant Server Actor, who pays for it depends on which users the run serves. See [Who pays for what](/actors/monetize/server-actors#who-pays-for-what). In a single-tenant Server Actor, each user covers it. The Actor can keep its input interface as well. See [Determine which interface started the Actor](#determine-which-interface-started-the-actor).
+A Server Actor run stays up until the idle timeout stops it, even when no requests arrive, and that idle time costs platform usage. In a single-tenant Server Actor, each user pays for their own runs. In a multi-tenant Server Actor, users never pay for platform usage. You pay for it, except for runs that serve users on a free plan, which Apify covers. See [Who pays for what](/actors/monetize/server-actors#who-pays-for-what). The Actor can keep its input interface as well. See [Determine which interface started the Actor](#determine-which-interface-started-the-actor).
 
 ## Start with a template
 
