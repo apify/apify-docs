@@ -24,8 +24,7 @@ export const GetApiTokenHint = () => (
 export const CreateTokenStep = () => (
     <>
         In the <strong>Personal API tokens</strong> section, select <strong>Create a new token</strong>. Enter a name,
-        keep the 90-day <strong>Expiration</strong> or change it, optionally limit the token's permissions, and select{' '}
-        <strong>Create</strong>.
+        optionally limit the token's permissions, and select <strong>Create</strong>.
     </>
 );
 
