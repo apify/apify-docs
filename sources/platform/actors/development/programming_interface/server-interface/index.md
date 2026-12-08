@@ -13,18 +13,12 @@ There are two ways to use an Actor. Through the input interface, users give it a
 
 A Server Actor is either multi-tenant or single-tenant:
 
-- A multi-tenant Server Actor runs in your account and serves all its users from shared runs. Users pay for events, and you or Apify cover the platform usage, depending on the user.
+- A multi-tenant Server Actor runs in your account and serves all its users from shared runs. Users pay for events but never for platform usage. You pay for the platform usage, except for runs that serve users on a free plan, which Apify covers.
 - A single-tenant Server Actor starts a separate run in each user's account, and the user pays for the platform usage.
 
 Most of this page applies to both. [Choose the tenancy](#choose-the-tenancy) covers multi-tenant, and [Single-tenant Server Actors](#single-tenant-server-actors) covers what differs for single-tenant. To move an existing Actor to multi-tenant, see [Migrate an Actor to multi-tenant](./migrate-to-multi-tenant.md).
 
 For the user's view, including endpoints, authentication, scaling, configuration, and billing, see [Server Actors](../../../running/actor_standby.md). To charge users of a multi-tenant Server Actor, see [Monetize multi-tenant Server Actors](/actors/monetize/server-actors).
-
-## Decide whether you need the server interface
-
-Most Actors don't need the server interface. If an Actor runs on a schedule or processes occasional batches, the input interface is enough. Enable the server interface when users send many requests and can't wait for a run to start, for example a real-time lookup, a chatbot backend, or a tool that other software calls like an API.
-
-A Server Actor run stays up until the idle timeout stops it, even when no requests arrive, and that idle time costs platform usage. In a single-tenant Server Actor, each user pays for their own runs. In a multi-tenant Server Actor, users never pay for platform usage. You pay for it, except for runs that serve users on a free plan, which Apify covers. See [Who pays for what](/actors/monetize/server-actors#who-pays-for-what). The Actor can keep its input interface as well. See [Determine which interface started the Actor](#determine-which-interface-started-the-actor).
 
 ## Start with a template
 
