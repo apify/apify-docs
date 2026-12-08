@@ -10,6 +10,7 @@ slug: /storage
 import Card from "@site/src/components/Card";
 import CardGrid from "@site/src/components/CardGrid";
 import StoragePricingCalculator from "@site/src/components/StoragePricingCalculator";
+import { GetApiTokenHint } from '@site/src/components/ApiToken';
 
 The Apify platform provides three types of storage, accessible from [Apify Console](https://console.apify.com/storage) and externally through the [REST API](/api/v2), [API clients](/api), and [SDKs](/sdk).
 
@@ -71,7 +72,7 @@ When accessing storages via API, provide a `store ID` in one of these formats:
 
 For read (GET) requests, the alphanumerical ID alone is enough, since it's hard to guess and acts as an authentication key.
 
-For other request types, and when using `username~store-name`, provide your secret API token in the request's [`Authorization`](/api/v2#authentication) header or as a query parameter. Find your token on the [API & Integrations](https://console.apify.com/settings/integrations) page of your Apify account.
+For other request types, and when using `username~store-name`, provide your secret API token in the request's [`Authorization`](/api/v2#authentication) header or as a query parameter. <GetApiTokenHint />
 
 :::caution Token security
 
@@ -121,15 +122,13 @@ The SDKs and clients each have their own naming conventions. See:
 
 ## Data retention
 
-How long Apify keeps your data depends on your plan. Unnamed storages and runs beyond the 10 most recent are deleted automatically; [named storages](#named-and-unnamed-storages) are retained indefinitely.
+How long Apify keeps your data depends on your plan. Unnamed storages and Actor runs are deleted automatically when your plan's retention period ends. [Named storages](#named-and-unnamed-storages) are retained indefinitely.
 
 :::info How retention periods are enforced
 
 * Free plan: Your 10 most recent runs are retained for 4 months.
 * Paid plans: All data (including your 10 most recent runs) follows your plan's retention period, which you can configure in your billing settings.
 * Named storages: Always exempt from deletion regardless of retention periods.
-
-Unnamed storages beyond the 10 most recent runs are deleted when the retention period expires.
 
 :::
 
@@ -196,4 +195,10 @@ Named storages are only removed upon your request. You can delete storages in th
   [dataset](/api/client/python#datasetclient),
   [key-value store](/api/client/python/reference/class/KeyValueStoreClient),
   or [request queue](/api/client/python/reference/class/RequestQueueClient) clients.
-* [API](/api/v2/key-value-store-delete) - using the `Delete [store]` endpoint, where `[store]` is the storage type you want to delete.
+* API - using the [Delete dataset](/api/v2/dataset-delete), [Delete key-value store](/api/v2/key-value-store-delete), or [Delete request queue](/api/v2/request-queue-delete) endpoint.
+
+## Next steps
+
+* [Input and output](/actors/running/input-and-output) - how a run reads its input and where it writes results.
+* [Data and storage integrations](/integrations/data-and-storage) - send datasets to warehouses, CRMs, and shared drives.
+* [Dataset schema](/storage/dataset-schema) - define and validate the shape of what an Actor stores.

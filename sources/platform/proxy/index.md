@@ -18,7 +18,7 @@ Your proxy settings and password are on the [Proxy](https://console.apify.com/pr
 
 ## Proxy types
 
-Each proxy type has distinct advantages, disadvantages, and pricing. Use them to access websites from different geographies and with different levels of anonymity.
+Each proxy type has distinct advantages, disadvantages, and pricing. Use them to access websites from different geographies and with different levels of anonymity. To check whether your plan includes enough datacenter IP addresses, [estimate how many you need](./estimate-ip-addresses.md).
 
 <CardGrid>
     <Card
@@ -100,7 +100,7 @@ if __name__ == '__main__':
 For more examples connecting to Apify Proxy from the SDKs and other libraries:
 
 * [Datacenter proxy](./datacenter_proxy.md#examples)
-* [Residential proxy](./residential_proxy.md#connecting-to-residential-proxy)
+* [Residential proxy](./residential_proxy.md#connect-to-residential-proxy)
 * [Google SERP proxy](./google_serp_proxy.md#examples)
 * [Unblocker](./unblocker.md#connect-to-unblocker)
 * [Apify SDK JavaScript](/sdk/js/docs/guides/proxy-management)
@@ -159,7 +159,7 @@ This connects you directly through Apify infrastructure, bypassing the public In
 | Hostname | `APIFY_PROXY_HOSTNAME` environment variable |
 | Port | `APIFY_PROXY_PORT` environment variable |
 | Username | Specifies the proxy parameters such as groups, [session](#sessions) and location. See [username parameters](#username-parameters) below for details. <br/>**Note**: this is not your Apify username. |
-| Password | `APIFY_PROXY_PASSWORD` environment variable |
+| Password | `APIFY_PROXY_PASSWORD` environment variable. Valid only for the current run. |
 
 Example connection string creation:
 
@@ -237,10 +237,10 @@ Use [sessions](#sessions) to control how you rotate IP addresses. See the guide 
 
 Sessions allow you to use the same IP address for multiple connections. When you need to keep a session (for example, to stay logged in to a website), keep the same proxy, and so the same IP address. Switching the IP address, by contrast, helps you avoid being blocked.
 
-To set a new session, pass the `session` parameter in your [username](#username-parameters) field when connecting to a proxy. This will serve as the session's ID and an IP address will be assigned to it. To [use that IP address in other requests](/proxy/datacenter-proxy#connecting-to-datacenter-proxies), pass that same session ID in the username field.
+To set a new session, pass the `session` parameter in your [username](#username-parameters) field when connecting to a proxy. This will serve as the session's ID and an IP address will be assigned to it. To [use that IP address in other requests](/proxy/datacenter-proxy#connect-to-datacenter-proxies), pass that same session ID in the username field.
 
 We recommend the [SessionPool](https://crawlee.dev/api/core/class/SessionPool) abstraction for managing sessions. The created session will then store information such as cookies and can be used to generate [browser fingerprints](/academy/anti-scraping/mitigation/generating-fingerprints). You can also assign custom user data such as authorization tokens and specific headers.
-Sessions are available for [datacenter](./datacenter_proxy.md) and [residential](./residential_proxy.md#session-persistence) proxies. For datacenter proxies, a session persists for **26 hours** ([more info](./datacenter_proxy.md)). For residential proxies, it persists for around **30 minutes** ([more info](./residential_proxy.md#session-persistence)). Google SERP proxies do not support sessions.
+Sessions are available for [datacenter](./datacenter_proxy.md) and [residential](./residential_proxy.md#session-persistence) proxies. For datacenter proxies, a session persists for **26 hours**. For residential proxies, it persists for around **30 minutes**. Google SERP proxies do not support sessions.
 
 ## Proxy groups
 
@@ -252,6 +252,10 @@ If you need to allow communication to `proxy.apify.com`, add the following IP ad
 
 * `18.208.102.16`
 * `35.171.134.41`
+* `54.86.46.232`
+* `34.199.3.62`
+* `100.56.36.137`
+* `184.196.50.194`
 
 ## Troubleshooting
 
@@ -288,3 +292,9 @@ The typical issues behind these codes are:
 
   Note that Apify Proxy is based on the [proxy-chain](https://github.com/apify/proxy-chain) open-source `npm` package developed and maintained by Apify.
   You can find the details of the above errors and their implementation there.
+
+## Next steps
+
+* [Usage and resources](/actors/running/usage-and-resources) - how proxy traffic counts toward what a run costs.
+* [Anti-scraping protections](/academy/anti-scraping) - why websites block and how proxies help you avoid it.
+* [Limits](/account/limits) - the limits that apply to your account.

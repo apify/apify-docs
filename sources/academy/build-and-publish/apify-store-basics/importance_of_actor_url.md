@@ -3,7 +3,7 @@ title: Importance of Actor URL
 description: Learn how to set your Actor’s URL (technical name) and name effectively when creating it on Apify. Follow best practices to optimize your Actor’s web presence and ensure it stands out on Apify Store.
 sidebar_position: 6
 category: build-and-publish
-slug: /actor-marketing-playbook/actor-basics/importance-of-actor-url
+slug: /build-and-publish/apify-store/importance-of-actor-url
 ---
 
 **Actor URL (or technical name, as we call it), is the page URL of the Actor shown on the web. When you're creating an Actor, you can set the URL yourself along with the Actor name. Here are best practices on how to do it well.**
@@ -24,7 +24,7 @@ This part of the manual is only applicable to new Actors. _Once set, existing Ac
 
 ## How to choose a URL
 
-The right naming can propel or hinder the success of the Actor on Google Search. Just as naming your Actor is important, so is choosing its URL. The only difference is, once set, the URL is intended to be permanent (more on this [later](/academy/actor-marketing-playbook/actor-basics/importance-of-actor-url)). What's the formula for the best Actor URL?
+The right naming can propel or hinder the success of the Actor on Google Search. Just as naming your Actor is important, so is choosing its URL. The only difference is, once set, the URL is intended to be permanent (more on this [later](/academy/build-and-publish/apify-store/importance-of-actor-url)). What's the formula for the best Actor URL?
 
 ### Brainstorming
 
@@ -38,14 +38,14 @@ The easiest way is to make sure the Actor name and the technical name match. As 
 
 The name should reflect not only what Actor does (or what website it targets), but also what words people use when they search for it. This is why it's also important to do SEO research to see which keywords work best for the topic. Ideally, the URL should include a keyword that has low complexity (low competition) but high traffic (high demand).
 
-Learn more about SEO research and the best tools for it here: [SEO](/academy/actor-marketing-playbook/promote-your-actor/seo)
+Learn more about SEO research and the best tools for it here: [SEO](/actors/promote/seo)
 
 ### Inspiration in Apify Store
 
 Explore Store URLs of similar Actors. But avoid naming your Actor too similarly to what already exists, because of these two reasons:
 
-1. There’s evidence that new URLs that are similar to existing ones can have drastically different levels of success. The first URL might thrive while a similar one published later struggles to gain traction. For example, _onedev/pentagon-scraper_ was published first and has almost 100x traction than _justanotherdev/pentagon-scraper_. It will be very hard for the latter to beat the former. The reason for this is that Google operates on a "first come, first served” basis, and once it's set, it is very hard to make Google change its ways and make it pay attention to new pages with a similar name.
-2. As Apify Store is growing, it's important to differentiate yourself from the competition. A different URL is just one more way to do that. If a person is doing research on Store, they will be less likely to get confused between two tools with the same name.
+- There’s evidence that new URLs that are similar to existing ones can have drastically different levels of success. The first URL might thrive while a similar one published later struggles to gain traction. For example, _onedev/pentagon-scraper_ was published first and has almost 100x traction than _justanotherdev/pentagon-scraper_. It will be very hard for the latter to beat the former. The reason for this is that Google operates on a "first come, first served” basis, and once it's set, it is very hard to make Google change its ways and make it pay attention to new pages with a similar name.
+- A distinct URL helps users tell your Actor apart from similar tools when they research Apify Store.
 
 ### Length of URL
 
@@ -74,7 +74,7 @@ Once set, the page URL should not be changed. Because of those two important rea
 
 If you absolutely have to change the URL, you will have to communicate that fact to your users.
 
-💡 Learn more about the easiest ways to communicate with your users: [Emails to Actor users](/academy/actor-marketing-playbook/interact-with-users/emails-to-actor-users)
+💡 Learn more about the easiest ways to communicate with your users: [Emails to Actor users](/academy/build-and-publish/interact-with-users/emails-to-actor-users)
 
 ## How and where to set the Actor URL
 

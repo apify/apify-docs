@@ -24,6 +24,7 @@ common200: &common200
 sharedById: &sharedById
   tags:
     - Storage/Request queues
+    - Actor Runtime API/Request queues
   parameters:
     - $ref: "../../parameters/requestQueueParameters.yaml#/queueId"
 
@@ -52,8 +53,6 @@ sharedTaskLastRun: &sharedTaskLastRun
 sharedGet: &sharedGet
   responses:
     <<: [*common200, *commonErrors]
-    "402":
-      $ref: ../../responses/PaymentRequired.yaml
   deprecated: false
 
 getById:
@@ -74,6 +73,9 @@ getById:
 
 getDefault:
   <<: [*sharedGet, *sharedDefault]
+  tags:
+    - Default request queue
+    - Actor Runtime API/Request queues
   summary: Get the default request queue of an Actor run
   description: |
     Returns the default request queue associated with an Actor run.
@@ -84,6 +86,9 @@ getDefault:
 
 getLastRun:
   <<: [*sharedGet, *sharedLastRun]
+  tags:
+    - Last Actor run's default request queue
+    - Actor Runtime API/Request queues
   summary: Get the default request queue of an Actor's last run
   description: |
     Returns the default request queue associated with the last Actor run.
@@ -94,6 +99,9 @@ getLastRun:
 
 getTaskLastRun:
   <<: [*sharedGet, *sharedTaskLastRun]
+  tags:
+    - Last Actor task run's default request queue
+    - Actor Runtime API/Request queues
   summary: Get the default request queue of an Actor task's last run
   description: |
     Returns the default request queue associated with the last Actor task run.
@@ -131,7 +139,7 @@ putById:
     passed in the PUT payload.
 
     The response is the updated request queue object, as returned by the
-    [Get request queue](#/reference/request-queues/queue-collection/get-request-queue) API endpoint.
+    [Get request queue](/api/v2/request-queue-get) API endpoint.
   operationId: requestQueue_put
   x-legacy-doc-urls:
     - https://docs.apify.com/api/v2#/reference/request-queues/queue/update-request-queue

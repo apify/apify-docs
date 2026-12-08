@@ -4,6 +4,7 @@ description: Get quiz answers and explanations for the lesson about using storag
 sidebar_position: 3
 sidebar_label: III - Using storage & creating tasks
 slug: /expert-scraping-with-apify/solutions/using-storage-creating-tasks
+pagination: true
 ---
 
 ## Quiz answers 📝 {#quiz-answers}
@@ -14,13 +15,13 @@ slug: /expert-scraping-with-apify/solutions/using-storage-creating-tasks
 
 **Q: What are the differences between default (unnamed) and named storage? Which one would you use for everyday usage?**
 
-**A:** Unnamed storage is persisted for only 7 days, while named storage is persisted indefinitely. For everyday usage, it is best to use default unnamed storages unless the data should explicitly be persisted for more than 7 days.
+**A:** Unnamed storage is deleted when your plan's data retention period ends. Named storage is retained indefinitely. For everyday usage, it's best to use default unnamed storages unless the data should be retained for longer.
 
 > With named storages, it's easier to verify that you're using the correct store, as they can be referred to by name rather than by an ID.
 
 **Q: What is data retention, and how does it work for all types of storages (default and named)?**
 
-**A:** Default/unnamed storages expire after 7 days unless otherwise specified. Named storages are retained indefinitely.
+**A:** Data retention is how long your plan keeps unnamed storages before it deletes them. Named storages are exempt and stay until you delete them.
 
 ## Wrap up {#wrap-up}
 

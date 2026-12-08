@@ -12,7 +12,7 @@ Typically, datasets hold results from web scraping, crawling, and data processin
 
 :::info Retention period
 
-Named datasets are retained indefinitely. Unnamed datasets expire after 7 days unless otherwise specified. [Learn more](/storage#data-retention)
+Named datasets are retained indefinitely. Unnamed datasets are deleted when your plan's retention period ends. [Learn more](/storage#data-retention)
 
 :::
 
@@ -61,17 +61,17 @@ If you add a field to both dropdowns, the Console shows an error, and the export
 
 These options set the `fields` and `omit` parameters described in [Apify API](#apify-api).
 
-To rename the dataset (which affects its [retention period](/storage#data-retention)) or adjust its [access rights](/account/collaboration), use the **Actions** menu. To view and test the dataset's [API endpoints](/api/v2/storage-datasets), select **API**.
+To rename the dataset (which affects its [retention period](/storage#data-retention)) or adjust its [access rights](/account/collaboration), use the **Actions** menu. To view the dataset's [API endpoints](/api/v2/storage-datasets), select **API**.
 
 ### Apify API
 
 The [Apify API](/api/v2/storage-datasets) gives you programmatic access to your datasets using [HTTP requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods).
 
-If you are accessing your datasets using the `username~store-name` [store ID format](../index.md), you will need to use your secret API token. You can find the token (and your user ID) on the [API & Integrations](https://console.apify.com/settings/integrations) tab of **Settings** page of your Apify account.
+If you are accessing your datasets using the `username~store-name` [store ID format](../index.md), you will need to use your secret API token. You can find your user ID and [create an API token](/integrations/api#create-api-token) on the [API & Integrations](https://console.apify.com/settings/integrations) tab of the **Settings** page of your Apify account.
 
 :::tip Pass tokens in the Authorization header
 
-When providing your API authentication token, we recommend using the request's `Authorization` header, rather than the URL. [More info](../../integrations/programming/api.md#authentication).
+When providing your API authentication token, we recommend using the request's `Authorization` header, rather than the URL. [More info](/api/v2#authentication).
 
 :::
 
@@ -328,7 +328,7 @@ The following example demonstrates a dataset record with hidden fields, includin
 }
 ```
 
-Data excluding hidden fields, termed as "clean" data, can be downloaded from the [Apify Console](https://console.apify.com/storage?tab=datasets) using the **Clean items** option. Alternatively, you can download it via API by applying `clean=true` or `clean=1` as [URL parameters](/api/v2/dataset-items-get).
+Data excluding hidden fields, termed as "clean" data, can be downloaded from the [Apify Console](https://console.apify.com/storage?tab=datasets) using the **Clean items** option. Alternatively, you can download it via API by applying `clean=true` or `clean=1` as URL parameters of the [Get dataset items](/api/v2/dataset-items-get) endpoint.
 
 ## XML format extension
 
@@ -424,7 +424,7 @@ To read from or write to a dataset that belongs to a different Actor or task run
 
 ### Rate limiting
 
-The rate limit for pushing data to a dataset through the [API](/api/v2/dataset-items-post) is capped at _400 requests per second_ for each dataset, a measure to prevent overloading Apify servers.
+The rate limit for pushing data to a dataset through the [Store items in dataset](/api/v2/dataset-items-post) endpoint is capped at _400 requests per second_ for each dataset, a measure to prevent overloading Apify servers.
 
 For all other dataset [API endpoints](/api/v2/storage-datasets), the rate limit is 60 requests per second for each dataset.
 

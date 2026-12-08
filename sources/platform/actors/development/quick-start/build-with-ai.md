@@ -5,8 +5,6 @@ sidebar_label: Build with AI
 description: Build new Actors or improve existing ones using AI coding tools by providing the right context, prompts, Agent Skills, and the Apify MCP server.
 slug: /actors/development/quick-start/build-with-ai
 toc_max_heading_level: 4
-pagination_next: null
-pagination_prev: null
 ---
 
 import { AGENTS_PROMPT } from "@site/src/utils/agents-prompt";
@@ -20,7 +18,7 @@ This guide provides best practices for building new Actors or improving existing
 :::tip Different goal?
 
 - _Building and deploying AI agents as Actors on Apify?_ See [Develop AI agents on Apify](/actors/development/quick-start/develop-ai-agents) for the full stack - templates, sandboxes, LLM access, and monetization.
-- _Connecting an external AI agent to Apify?_ See the [agent quickstart](/get-started/agent-onboarding) for MCP, Agent Skills, client libraries, and the REST API.
+- _Connecting an external AI agent to Apify?_ See [For AI agents](/agents) for the ways to connect and the [agent quickstart](/agents/quickstart) to run a first Actor.
 
 :::
 
@@ -32,7 +30,7 @@ The methods on this page are complementary. Start with the [AI coding assistant 
 <TabItem value="prompt" label="Start with a prompt">
 
 1. Create a directory: `mkdir my-new-actor`.
-1. Open the directory in _Cursor_, _Claude Code_, _VS Code with GitHub Copilot_, etc. Using Claude Code on the web? See the setup note below first.
+1. Open the directory in _Grok Build_ (formerly Cursor), _Claude Code_, _VS Code with GitHub Copilot_, etc. Using Claude Code on the web? See the setup note below first.
 1. Copy the [AI coding assistant prompt](#ai-coding-assistant-instructions) and paste it into your AI coding assistant.
 1. Run it, and develop your first Actor with the help of AI.
 
@@ -41,7 +39,7 @@ The methods on this page are complementary. Start with the [AI coding assistant 
 
 1. [Install the Apify CLI](/cli/docs/installation) if you haven't already.
 1. Run `apify create` to initialize an Actor from a [template](https://apify.com/templates) (includes AGENTS.md).
-1. Open the project in _Cursor_, _Claude Code_, _VS Code with GitHub Copilot_, etc. Using Claude Code on the web? See the setup note below first.
+1. Open the project in _Grok Build_ (formerly Cursor), _Claude Code_, _VS Code with GitHub Copilot_, etc. Using Claude Code on the web? See the setup note below first.
 1. Start developing - your AI coding assistant automatically picks up context from AGENTS.md.
 
 </TabItem>
@@ -51,7 +49,7 @@ The methods on this page are complementary. Start with the [AI coding assistant 
 
 ## AI coding assistant instructions
 
-Use the following prompt in your AI coding assistant such as [Cursor](https://cursor.com/), [Claude Code](https://claude.com/product/claude-code), or [GitHub Copilot](https://github.com/features/copilot):
+Use the following prompt in your AI coding assistant such as [Grok Build](https://docs.grok.com/build/overview) (formerly Cursor), [Claude Code](https://claude.com/product/claude-code), or [GitHub Copilot](https://github.com/features/copilot):
 
 <PromptBlock prompt={AGENTS_PROMPT} collapsed />
 
@@ -71,7 +69,7 @@ The command above will guide you through Apify Actor initialization, where you s
 
 ## Use Agent Skills
 
-[Agent Skills](https://github.com/apify/agent-skills) are official Apify skills for Actor development, web scraping, data extraction, automation, etc. They work with Claude Code, Cursor, Codex, Gemini CLI, and other AI coding assistants.
+[Agent Skills](https://github.com/apify/agent-skills) are official Apify skills for Actor development, web scraping, data extraction, automation, etc. They work with Claude Code, Grok Build (formerly Cursor), Codex, Gemini CLI, and other AI coding assistants.
 
 Install Agent Skills in your project directory:
 
@@ -92,9 +90,9 @@ We have prepared the [Apify MCP server configuration](https://mcp.apify.com/), w
 :::
 
 <Tabs>
-<TabItem value="cursor" label="Cursor">
+<TabItem value="cursor" label="Grok Build desktop app">
 
-To add Apify MCP server to Cursor manually:
+To add Apify MCP server to the Grok Build desktop app (formerly Cursor) manually:
 
 1. Create or open the `.cursor/mcp.json` file.
 1. Add the following to the configuration file:
@@ -152,7 +150,7 @@ Every page in the Apify documentation has a **Copy for LLM** button. Use it to a
 
 The entire Apify documentation is available in Markdown format for use with LLMs and AI coding tools. Two consolidated files are available:
 
-- `https://docs.apify.com/llms.txt`: A Markdown file with an index of all documentation pages in Markdown format, based on the [llmstxt.org](https://llmstxt.org/) standard.
+- `https://docs.apify.com/llms.txt`: A Markdown index of the documentation, based on the [llmstxt.org](https://llmstxt.org/) standard. Larger sections, such as the API reference and Academy, have their own index linked from this file.
 - `https://docs.apify.com/llms-full.txt`: All Apify documentation consolidated in a single Markdown file.
 
 :::tip Access Markdown source

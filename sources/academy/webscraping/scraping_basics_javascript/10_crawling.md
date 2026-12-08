@@ -3,15 +3,13 @@ title: Crawling websites with Node.js
 sidebar_label: Crawling websites
 description: Lesson about building a Node.js application for watching prices. Using the Fetch API to follow links to individual product pages.
 slug: /scraping-basics-javascript/crawling
+pagination: true
 ---
 
 import CodeBlock from '@theme/CodeBlock';
-import LegacyJsCourseAdmonition from '@site/src/components/LegacyJsCourseAdmonition';
 import Exercises from '../scraping_basics/_exercises.mdx';
 import WtaTennisPlayersExercise from '!!raw-loader!roa-loader!./exercises/wta_tennis_players.mjs';
 import GuardianF1AuthorsExercise from '!!raw-loader!roa-loader!./exercises/guardian_f1_authors.mjs';
-
-<LegacyJsCourseAdmonition />
 
 **In this lesson, we'll follow links to individual product pages. We'll use the Fetch API to download them and Cheerio to process them.**
 

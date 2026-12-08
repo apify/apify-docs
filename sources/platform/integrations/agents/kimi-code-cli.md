@@ -8,6 +8,8 @@ slug: /integrations/kimi-code-cli
 import ThirdPartyDisclaimer from '@site/sources/_partials/_third-party-integration.mdx';
 import ApifyPluginSkills from '@site/sources/_partials/_apify-plugin-skills.mdx';
 import ApifyPluginSkillPrompts from '@site/sources/_partials/_apify-plugin-skill-prompts.mdx';
+import FindGoogleMapsActorPrompt from '@site/sources/_partials/_find-google-maps-actor-prompt.mdx';
+import { CreateApiTokenLink } from '@site/src/components/ApiToken';
 
 [Kimi Code CLI](https://www.kimi.com/code/docs/en/kimi-code-cli/guides/getting-started.html) is Moonshot AI's agentic coding tool that runs in your terminal. It reads and edits your codebase, runs commands, and completes multi-step development tasks.
 
@@ -82,7 +84,7 @@ The connection stays authenticated for future sessions. You can revoke access at
 
 Describe what you want in natural language. The `using-apify` skill is already in context and routes the request to the right tool or skill, so you don't need to name tools yourself.
 
-> Use Apify to find a good Actor for scraping Google Maps places. Show me the best option, its input requirements, pricing model, and what kind of dataset output it returns. Do not run the Actor yet.
+<FindGoogleMapsActorPrompt />
 
 The router searches Apify Store, fetches the top Actor's details through the Apify MCP server, and summarizes its inputs, pricing, and output - all without running the Actor.
 
@@ -96,7 +98,7 @@ Example prompts that route to specific skills:
 
 Each skill is also registered as a slash command, so you can start a workflow directly. The canonical form is `/skill:<name>`, and the shorthand works when the name isn't taken by a built-in command:
 
-```text
+```prompt title="Run the ultimate scraper skill"
 /apify-ultimate-scraper scrape reviews from a Google Maps listing
 ```
 
@@ -147,7 +149,7 @@ Run `/mcp-config login apify` explicitly rather than waiting for an automatic pr
 
 If you're running Kimi Code in a headless environment (SSH, remote container) or in non-interactive prompt mode (`kimi -p`), the OAuth handshake can't complete. Authenticate on a machine with a browser first, then point the headless machine at the same `KIMI_CODE_HOME` so it picks up `credentials/mcp/`. Alternatively, override the `apify` entry in `~/.kimi-code/mcp.json` or `.kimi-code/mcp.json` with a static token - a project-level entry with the same name overrides the plugin's declaration.
 
-For the CLI and SDK skills, copy your token from [Apify Console > Settings > Integrations](https://console.apify.com/settings/integrations?utm_source=kimi-code&utm_medium=integrations) and export it before starting Kimi Code:
+For the CLI and SDK skills, use token authentication. <CreateApiTokenLink /> Export it before starting Kimi Code:
 
 ```bash
 export APIFY_TOKEN=<YOUR_API_TOKEN>
@@ -172,7 +174,7 @@ Install the Apify CLI with `npm install -g apify-cli` before using the `apify-ac
 
 - [MCP server integration](/mcp) - Use the Apify MCP server with other clients
 - [Claude Code CLI integration](/integrations/claude-code-cli) - The equivalent plugin for Claude Code
-- [Cursor integration](/integrations/cursor) - The Apify plugin for the Cursor editor
+- [Grok Build desktop app integration](/integrations/grok-build-desktop) - The Apify plugin for the Grok Build desktop app (formerly Cursor)
 
 ## Resources
 

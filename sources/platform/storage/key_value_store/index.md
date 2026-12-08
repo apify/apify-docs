@@ -14,7 +14,7 @@ Key-value stores are mutable - you can both add entries and delete them.
 
 :::info Retention period
 
-Named key-value stores are retained indefinitely. Unnamed key-value stores expire after 7 days unless otherwise specified. [Learn more](/storage#data-retention)
+Named key-value stores are retained indefinitely. Unnamed key-value stores are deleted when your plan's retention period ends. [Learn more](/storage#data-retention)
 
 :::
 
@@ -36,7 +36,7 @@ In [Apify Console](https://console.apify.com), you can view your key-value store
 ![Key-value stores in Apify Console](../images/storage-types-kvs.svg)
 
 To view a key-value store's content, click on its **Store ID**. Under the **Actions** menu, you can rename your store (which affects its [retention period](/storage#named-and-unnamed-storages)) and grant [access rights](/account/collaboration) using the **Share** button.
-To view and test a store's [API endpoints](/api/v2/storage-key-value-stores), select **API**.
+To view a store's [API endpoints](/api/v2/storage-key-value-stores), select **API**.
 
 At the bottom of the page, you can work with records in your key-value store:
 
@@ -50,11 +50,11 @@ At the bottom of the page, you can work with records in your key-value store:
 
 The [Apify API](/api/v2/storage-key-value-stores) gives you programmatic access to your key-value stores using [HTTP requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods).
 
-If you are accessing your key-value stores using the `username~store-name` [store ID format](../index.md), you will need to use your secret API token. You can find the token (and your user ID) on the [API & Integrations](https://console.apify.com/settings/integrations) tab of **Settings** page of your Apify account.
+If you are accessing your key-value stores using the `username~store-name` [store ID format](../index.md), you will need to use your secret API token. You can find your user ID and [create an API token](/integrations/api#create-api-token) on the [API & Integrations](https://console.apify.com/settings/integrations) tab of the **Settings** page of your Apify account.
 
 :::tip Authentication
 
-When providing your API authentication token, we recommend using the request's `Authorization` header, rather than the URL. For more information, refer to the [API integration](../../integrations/programming/api.md#authentication) documentation.
+When providing your API authentication token, we recommend using the request's `Authorization` header, rather than the URL. For more information, refer to the [API integration](/api/v2#authentication) documentation.
 
 :::
 
@@ -289,7 +289,7 @@ Key-value storage uses the [AWS S3](https://aws.amazon.com/s3/) service. Accordi
 
 Operations on a single record ([get](/api/v2/key-value-store-record-get), [put](/api/v2/key-value-store-record-put), [delete](/api/v2/key-value-store-record-delete)) and [getting the list of keys](/api/v2/key-value-store-keys-get) are limited to _200 requests per second_ per store.
 
-[Downloading all records](/api/v2/key-value-store-records-get) as a ZIP archive is limited to _100 requests per second_ per store.
+The [Download key-value store records](/api/v2/key-value-store-records-get) endpoint, which returns a ZIP archive, is limited to _100 requests per second_ per store.
 
 All other key-value store [API endpoints](/api/v2/storage-key-value-stores) use the default limit of _60 requests per second_ per store.
 

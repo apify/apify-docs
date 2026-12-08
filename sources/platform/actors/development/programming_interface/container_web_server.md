@@ -15,7 +15,7 @@ Each Actor run is assigned a unique URL (e.g. `kmdo7wpzlshygi.runs.apify.net`) t
 
 :::tip Using Actors as an API
 
-The container web server provides a way how to connect to one specific Actor run. To enable using your Actor as an API, with a pre-defined hostname, load balancing and autoscaling, check out [Actor Standby](./actor_standby.md).
+The container web server provides a way how to connect to one specific Actor run. To enable using your Actor as an API, with a pre-defined hostname, load balancing and autoscaling, check out [Server Actors](./server-interface/index.md).
 
 :::
 
@@ -24,7 +24,7 @@ The container web server provides a way how to connect to one specific Actor run
 You can find the container URL in three locations:
 
 - In the web application, on the Actor run details page as the **Container URL** field.
-- In the API as the `containerUrl` property of the [Run object](/api/v2/actor-run-get).
+- In the API as the `containerUrl` property of the Run object returned by the [Get Actor run](/api/v2/actor-run-get) endpoint.
 - In the Actor run's container as the `ACTOR_WEB_SERVER_URL` environment variable.
 
 ## Set up the web server

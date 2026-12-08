@@ -123,7 +123,7 @@ Connect any MCP client to Apify through the Apify MCP server, use Actors in agen
 
 ## Agents
 
-Set up Apify in an AI agent such as Claude Code, Codex, or Cursor, with the Apify plugin or the MCP server and Agent Skills. To compare these options first, start at [For AI agents](/agents).
+Set up Apify in an AI agent such as Claude Code, Codex, or Grok Build (formerly Cursor), with the Apify plugin or the MCP server and Agent Skills. To compare these options first, start at [For AI agents](/agents).
 
 <AgentClientCards />
 
@@ -157,7 +157,7 @@ Send Apify Actor output to data warehouses, structured stores, CRMs, and shared 
     />
     <Card
         title="HubSpot"
-        desc="Enrich your HubSpot CRM with business contacts scraped from company websites."
+        desc="Enrich HubSpot company records with emails, phones, and social profiles from company websites."
         to="/integrations/hubspot"
         imageUrl="/img/platform/integrations/hubspot.svg"
         smallImage
@@ -205,6 +205,12 @@ Trigger Apify Actors from workflow automation platforms (n8n, Make, and Zapier),
 
 ## Create a new integration
 
-If you're building a service or platform and want your users to be able to connect it with Apify, [create a new integration](/integrations/integrate). The page walks through both routes - building an integration-ready Actor that other Apify users can plug into their workflows, or connecting your service to Apify externally via the API.
+If you're building a service or platform and want your users to be able to connect it with Apify, [create a new integration](/integrations/integrate). The page walks through both routes - building an integration-ready Actor that other Apify users can plug into their workflows, or connecting your service to Apify externally via the API. If your team uses an AI coding agent, that page also covers the `apify-integration-development` skill, which guides the agent through the build.
 
 If your tool isn't listed above, you can also browse [Apify Store](https://apify.com/store) for community-built integration Actors like [MongoDB Import](https://apify.com/drobnikj/mongodb-import) or [MySQL Insert](https://apify.com/petr_cermak/mysql-insert).
+
+## Next steps
+
+- [Integrate Actors](/get-started/integrate) - the path through the API, webhooks, and workflow tools, in order.
+- [Schedules](/actors/running/schedules) - run an Actor automatically so your integrations get fresh data.
+- [Storage](/storage) - what a run produces and the formats you can export it in.

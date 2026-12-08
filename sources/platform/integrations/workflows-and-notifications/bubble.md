@@ -42,8 +42,7 @@ After installing the plugin, you'll need to provide your API token when setting 
 
 ### Get your Apify API token
 
-In Apify Console, go to **Settings → API & Integrations** and copy your API token.
-![Apify API token](../images/bubble/apify_api_token.png)
+[Create an API token](/integrations/api#create-api-token) in Apify Console and copy it. It's shown only once, so keep it at hand for the next step.
 
 ### Store the token securely in Bubble
 
@@ -179,7 +178,7 @@ There are two common approaches:
 - Inside the repeating group cell, bind dataset fields (for example, `Current cell's item name`, `id`, `createdAt`).
 - ![Step 4 - Repeating group data cell](../images/bubble/user_dataset_repeating_group_cell.png)
 
-## Long‑running scrapes and Bubble time limits (async pattern)
+## Long-running scrapes and Bubble time limits (async pattern)
 
 Bubble workflows have execution time limits. Long scrapes (for example, **Scrape Single URL**) may time out if you wait for them. Use this asynchronous pattern.
 
@@ -284,7 +283,7 @@ If your Actor or Task doesn't appear in list responses, run it at least once in 
 
 ### Timeout errors
 
-Bubble workflows have execution time limits. For long‑running Actors, set the **timeout** to 0 and process results asynchronously via a webhook and a backend workflow or scheduled event. See the [Long‑running scrapes and Bubble time limits (async pattern)](#long-running-scrapes-and-bubble-time-limits-async-pattern) section for a step‑by‑step guide.
+Bubble workflows have execution time limits. For long-running Actors, set the **timeout** to 0 and process results asynchronously via a webhook and a backend workflow or scheduled event. See the [Long-running scrapes and Bubble time limits (async pattern)](#long-running-scrapes-and-bubble-time-limits-async-pattern) section for a step-by-step guide.
 
 ### Data format issues
 
