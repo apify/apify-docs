@@ -1,11 +1,11 @@
 ---
 title: Before publishing to Apify Store
-description: Use AI to prepare your scraper for other users by improving its first-run experience, its page on Apify Store, documentation, and maintenance plan.
+description: Use AI to get your scraper ready for other users. Rewrite its README, smooth the first run, prepare its Actor page on Apify Store, and plan for maintenance.
 slug: /scraping-with-ai/before-publishing-to-apify-store
 pagination: true
 ---
 
-**In this lesson, we'll prepare our app for tracking prices on an e-commerce website for other people to use. We'll use Cursor to inspect and improve its first-run experience and documentation, prepare its Actor page on Apify Store, and make a plan for keeping it reliable.**
+**In this lesson, we'll prepare our app for tracking prices on an e-commerce website for other people to use. We'll use Cursor to inspect and improve its first-run experience and documentation, prepare the Actor's page on Apify Store, and make a plan for keeping it reliable.**
 
 ---
 
@@ -16,11 +16,11 @@ Our scraper works, and its behavior is backed by documentation and tests. Howeve
 - _Empty storefront:_ The Actor has no convincing name, description, presentation, or clear pricing.
 - _No maintenance strategy:_ There will be failed runs, user questions, or changes to the target website. We need to be prepared.
 
-Before publishing our Actor to Apify Store, we'll rework the README and make sure first-time users know what to do. We'll also prepare the Actor's page on Apify Store and decide how to keep the scraper working after launch.
+Before publishing our Actor to Apify Store, we'll rework the README and make sure first-time users know what to do. We'll also prepare the Actor's page on Apify Store and decide how to keep the scraper working after launch. Publishing makes the Actor public, but to appear in Apify Store search and recommendations, it must also meet the [listing requirements](/actors/publishing/listing).
 
 :::info Publishing and monetization guides
 
-This lesson works as an intro, but it only scratches the surface. It's enough for a start, but if you really want your Actor to be successful on Apify Store, check out the [Publish your Actor](/actors/publishing/publish), [Set up Actor monetization](/actors/monetize/set-up-monetization), and [Apify Store basics](/academy/build-and-publish/apify-store/how-store-works) guides. Publishing makes your Actor public, but to appear in Apify Store search, it must also meet the [listing requirements](/actors/publishing/listing).
+This lesson works as an intro, but it only scratches the surface. It's enough for a start, but if you really want your Actor to be successful on Apify Store, check out the [Publish your Actor](/actors/publishing/publish), [Set up Actor monetization](/actors/monetize/set-up-monetization), and [Apify Store basics](/academy/build-and-publish/apify-store/how-store-works) guides.
 
 :::
 
@@ -121,7 +121,7 @@ Put the strongest ideas first and briefly explain why they work.
 
 The AI agent can inspect what the Actor does and might even check for name collisions with existing Actors on Apify Store. Don't expect all 20 suggestions to be brilliant, but they should get your own ideas flowing: Shopify Collection Scraper, Shopify Variant Scraper, Shopify Product Price Scraper...
 
-We can use the same approach for other parts of the Actor page, such as the [technical name](/academy/build-and-publish/apify-store/importance-of-actor-url) and [description](/academy/build-and-publish/apify-store/actor-description).
+We can use the same approach for other details, such as the [technical name](/academy/build-and-publish/apify-store/importance-of-actor-url) and [description](/academy/build-and-publish/apify-store/actor-description).
 
 If you plan to charge for the Actor, ask the AI agent to help you think through pricing as well:
 
