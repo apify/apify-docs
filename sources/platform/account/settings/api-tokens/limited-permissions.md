@@ -7,7 +7,7 @@ category: platform
 slug: /account/api-tokens/limited-permissions
 ---
 
-By default, an [API token](/account/api-tokens) can access all data in your account. To restrict a token to the data that a particular use case needs, limit its permissions. A token with limited permissions is called a _scoped_ token. A scoped token can access only the resources that you explicitly allow.
+By default, an [API token](/account/api-tokens) can access all data in your account. To restrict a token to the data that a particular use case needs, limit its permissions. A token with limited permissions is called a _scoped_ token. A scoped token can access only the resources that its permissions allow.
 
 Scoped tokens can't create or modify Actors. To create or modify Actors through the Apify API, use an unscoped token.
 
@@ -45,11 +45,11 @@ For example, a token can create and populate datasets without access to the othe
 
 ## Permission dependencies
 
-Some permissions require other permissions alongside them. These are called _permission dependencies_.
+Some permissions require other permissions alongside them. Apify calls these requirements _permission dependencies_.
 
 ### Automatic dependencies
 
-Apify Console enforces some dependencies automatically. For example, when you grant the **Write** permission for a dataset, Apify Console also selects the **Read** permission. This way, a token that can write to a dataset can also read from it.
+Apify Console enforces some dependencies automatically. For example, when you grant the **Write** permission for a dataset, Apify Console also selects the **Read** permission. As a result, a token that can write to a dataset can also read from it.
 
 ### Manual dependencies
 
