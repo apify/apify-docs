@@ -156,7 +156,7 @@ Do a general Google search for tools or services that solve your problem. Your c
 
 Note direct competitors: How do they price it? What audience do they target? Are users satisfied or complaining? This validates that people pay for the service and reveals gaps you can fill.
 
-Understanding the competition helps you define your unique value: features, data, or a niche that existing tools don't cover. 
+Understanding the competition helps you define your unique value: features, data, or a niche that existing tools don't cover.
 
 No existing solutions? Ask why. You might have found an untapped need, or it's a red flag (too difficult to implement, or the target website aggressively blocks scraping). Use your judgment.
 
