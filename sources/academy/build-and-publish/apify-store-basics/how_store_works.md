@@ -85,7 +85,7 @@ In [Apify Console](https://console.apify.com), search results are personalized f
 ## Resources
 
 - Best practices on setting up [testing for your Actor](https://docs.apify.com/actors/publishing/test)
-- What are Apify-maintained and [Community-maintained Actors](/actors/store/actor-developers)? On ownership, maintenance, features, and support
+- What are Apify-maintained and [community-maintained Actors](/actors/store/actor-developers)? On ownership, maintenance, features, and support
 - Step-by-step guide on how to [publish your Actor](https://docs.apify.com/actors/publishing)
 - Watch our webinar on how to [build, publish and monetize Actors](https://www.youtube.com/watch?v=4nxStxC1BJM)
 - Detailed [guide on pricing models](https://docs.apify.com/actors/store) for Actors in Store

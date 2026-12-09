@@ -11,7 +11,7 @@ slug: /api/run-actor-and-retrieve-data-via-api
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-The most popular way of [integrating](/integrations) the Apify platform with an external project/application is by programmatically running an [Actor](/actors) or [task](/actors/running/tasks), waiting for it to complete its run, then collecting its data and using it within the project. Follow this tutorial to have an idea on how to approach this, it isn't as complicated as it sounds!
+The most popular way of [integrating](/integrations/api) the Apify platform with an external project/application is by programmatically running an [Actor](/actors) or [task](/actors/running/tasks), waiting for it to complete its run, then collecting its data and using it within the project. Follow this tutorial to have an idea on how to approach this, it isn't as complicated as it sounds!
 
 > Remember to check out our [API documentation](/api/v2) with examples in different languages and a live API console. We also recommend testing the API with a desktop client like [Postman](https://www.postman.com/) or [Insomnia](https://insomnia.rest).
 

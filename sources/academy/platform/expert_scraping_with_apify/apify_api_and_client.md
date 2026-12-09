@@ -20,7 +20,7 @@ You can use one of the two main ways to programmatically interact with the Apify
 - Scroll through the [Apify API docs](/api/v2) (there's a whole lot there, so you're not expected to memorize everything).
 - Read about the Apify client in [Apify's docs](/api/client/js). It can also be seen on [GitHub](https://github.com/apify/apify-client-js) and [npm](https://www.npmjs.com/package/apify-client).
 - Learn about the [`Actor.newClient()`](/sdk/js/reference/class/Actor#newClient) function in the Apify SDK.
-- Skim through [Integrate Actors via API](/integrations/actors/integrating-actors-via-api) to see how Actors pass data to each other.
+- Read [Run an Actor and retrieve data via API](/academy/api/run-actor-and-retrieve-data-via-api) to see the same calls this lesson's task uses.
 
 ## Knowledge check 📝 {#quiz}
 
