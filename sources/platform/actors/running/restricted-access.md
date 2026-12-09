@@ -6,7 +6,7 @@ sidebar_position: 5.1
 slug: /actors/running/restricted-access
 ---
 
-This guide shows how to run Actors you don't control with a [scoped token](/integrations/api#limited-permissions), so that each run can only access the resources it needs. When you run an Actor, Apify passes it an API token that acts on your behalf, so the Actor can call the [Apify API](/api/v2). What this token can access depends on the token you used to start the run and on the Actor's [permission level](/actors/running/permissions). If you start a full-permission Actor with your main API token, the Actor can access your whole account, including your other runs and their data.
+This guide shows how to run Actors you don't control with a [scoped token](/account/api-tokens/limited-permissions), so that each run can only access the resources it needs. When you run an Actor, Apify passes it an API token that acts on your behalf, so the Actor can call the [Apify API](/api/v2). What this token can access depends on the token you used to start the run and on the Actor's [permission level](/actors/running/permissions). If you start a full-permission Actor with your main API token, the Actor can access your whole account, including your other runs and their data.
 
 ## Use cases
 
@@ -67,7 +67,7 @@ Create a scoped token that can run Actors and passes its restrictions on to ever
 1. **Allow this token to run full-permission Actors** is on by default. To run only Actors with limited permissions, turn it off.
 1. Select **Create**.
 
-The new token appears in the token list with a **Limited permissions** badge. If it leaks, it can still start runs billed to your account, so [rotate it](/integrations/api#rotation) right away.
+The new token appears in the token list with a **Limited permissions** badge. If it leaks, it can still start runs billed to your account, so [rotate it](/account/api-tokens#rotation) right away.
 
 ### Read results with a separate token
 
@@ -105,7 +105,7 @@ const { items } = await readClient.dataset(run.defaultDatasetId).listItems();
 
 ## Limitations and troubleshooting
 
-Some Actors need more access than a restricted run gets, for example to create a new storage. These runs fail with `insufficient permissions` in the log, and you can't detect this before you run the Actor. To fix it, add the missing permission to the token's scope. To avoid granting extra access to every Actor, use a separate token for each Actor that needs more permissions. See [Troubleshoot insufficient permissions errors](/integrations/api#my-run-failed-and-i-can-see-insufficient-permissions-in-the-logs).
+Some Actors need more access than a restricted run gets, for example to create a new storage. These runs fail with `insufficient permissions` in the log, and you can't detect this before you run the Actor. To fix it, add the missing permission to the token's scope. To avoid granting extra access to every Actor, use a separate token for each Actor that needs more permissions. See [Troubleshoot insufficient permissions errors](/account/api-tokens/limited-permissions#a-run-fails-with-insufficient-permissions-in-the-log).
 
 Some Actors run other Actors and read their results. With the default settings, these Actors fail because they can't read the other runs' storages. To fix this, turn on **Allow this token to access default run storages** on the scoped token. See [Read results with a separate token](#read-results-with-a-separate-token) for the trade-off.
 

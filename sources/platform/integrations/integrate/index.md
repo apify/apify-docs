@@ -64,7 +64,7 @@ Apify supports two main authentication methods for secure API access.
 _OAuth 2.0_ - Use OAuth 2.0 to allow users to authorize your integration without sharing their credentials.
 <!-- TODO expand section possibly? -->
 
-_API token_ - Apify user generates personal API token from Apify account settings page. For more information, see [API Token documentation](https://docs.apify.com/integrations/api#api-token).
+_API token_ - Apify user generates personal API token from Apify account settings page. For more information, see [API Token documentation](https://docs.apify.com/account/api-tokens).
 
 ### API implementation
 
@@ -181,7 +181,7 @@ These identifiers enable better analytics and support for your integration.
 The `apify-integration-development` skill (see [Apify Agent Skills](/agents/skills)) guides your AI coding agent through designing and building an official Apify integration. To install it, follow the [installation instructions on GitHub](https://github.com/apify/agent-skills/tree/main#installation). It covers four integration shapes - read the reference file that matches your product:
 
 - Workflow automation platforms - Zapier, n8n, Make, Pipedream, Activepieces.
-- AI agent plugins - coding-agent bundles for Cursor, Claude Code, Codex, and GitHub Copilot, or harness plugins for OpenClaw and Hermes.
+- AI agent plugins - coding-agent bundles for Grok Build (formerly Cursor), Claude Code, Codex, and GitHub Copilot, or harness plugins for OpenClaw and Hermes.
 - AI framework packages - LangChain, LlamaIndex, Haystack, Vercel AI SDK.
 - Application integrations - a backend service or product feature calling Actors via `apify-client` or REST.
 
