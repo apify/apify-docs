@@ -27,15 +27,15 @@ Before you connect the two platforms, you need:
 
 ## Connect Apify to Replit
 
-The connection belongs to your Replit account, not to a single app, so you add it once and reuse it across your apps.
+The connection is set at the workspace level, so you add it once and every app in the workspace can use it.
 
 1. In Replit, go to [**Settings > Integrations**](https://replit.com/settings/integrations) and open **All integrations**.
 1. Search for `Apify` and open its card.
-1. Paste your Apify API token into the **API key** field and confirm.
+1. Paste your Apify API token and confirm.
 
 You can also add the connection from inside an app: open **Connectors** in the Project Editor sidebar, select **Add new integration**, and search for `Apify`.
 
-In a team workspace, you can share the connection with the other members. Everyone who uses a shared connection runs Actors with the same token.
+In a team workspace, every member runs Actors with the token of whoever connected Apify, so all usage bills to that Apify account.
 
 ## Build a feature that runs an Actor
 
@@ -94,7 +94,7 @@ Most problems come down to the token, the connection, or Apify's rate limits.
 ### Connection not available
 
 - _Reconnect when prompted_ - When a connection stops working, Replit shows a reconnection alert in the Project Editor. Select the alert and enter a valid token.
-- _Check the connection's scope_ - Replit Agent can only use a connection you own or one shared with you. Check **Your integrations** in [**Settings > Integrations**](https://replit.com/settings/integrations).
+- _Check the workspace_ - Replit Agent can only use a connection in the current workspace. Check **Your integrations** in [**Settings > Integrations**](https://replit.com/settings/integrations).
 
 ### Actor run failures
 
