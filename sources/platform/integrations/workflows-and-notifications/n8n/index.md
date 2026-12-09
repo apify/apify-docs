@@ -139,12 +139,13 @@ A [Server Actor](/actors/running/server-actors) answers HTTP requests in real ti
 1. Select **Send a Server Actor request**.
 1. Configure it:
     - **Actor**: choose a Server Actor from Apify Store. To use a Server Actor that isn't in Apify Store, such as your own private one, enter its URL or ID.
-    - **Endpoint**: choose an endpoint from the Actor's [web server schema](/actors/development/actor-definition/web-server-schema). If the Actor doesn't list its endpoints, or you need a path that isn't listed, choose **Custom Path**. The Actor's README describes its endpoints.
+    - **Endpoint Name or ID**: choose an endpoint from the Actor's [web server schema](/actors/development/actor-definition/web-server-schema). If the Actor doesn't list its endpoints, or you need a path that isn't listed, choose **Custom Path**. The Actor's README describes its endpoints.
     - **Parameters**: fill in the selected endpoint's fields. The node builds them from the web server schema.
     - **Method**, **Path**, **Query Parameters**, and **Body**: enter these when you choose **Custom Path**. The query parameters and body are JSON.
+    ![Endpoint Name or ID list of the Web Fetch Server Actor in n8n, with GET /, POST /, and Custom Path](../../images/n8n-server-actor-endpoints.webp)
 1. Add the nodes that process the response. The node returns the response's `status`, `contentType`, and `body`.
 1. Save and execute the workflow.
-    <!-- TODO screenshot: n8n-send-server-actor-request.webp. Node details view after a run: Actor = Web Fetch, its GET / endpoint selected, Parameters filled in, and the output panel showing status, contentType, and body. Use an https:// URL in Parameters: Web Fetch failed on http:// URLs when the Workato page was reviewed (apify-docs#3166). Light theme, #F86606 borders on Endpoint and Parameters, personal data blurred. Alt text: "Send a Server Actor request node with the Web Fetch Actor, its GET / endpoint, and the response in the output panel". -->
+    ![Send a Server Actor request node in n8n with the Web Fetch Actor, its GET / endpoint, and the response in the output panel](../../images/n8n-send-server-actor-request.webp)
 
 Apify waits up to 5 minutes for the Actor to respond. The node parses JSON responses and returns other text responses as a string. It doesn't follow redirects, and it fails when the Actor responds with an error status or a binary response.
 
