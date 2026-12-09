@@ -1,6 +1,6 @@
 ---
 title: Replit integration
-description: Connect Apify to Replit to run Actors from apps built with Replit Agent, then read the scraped results from datasets and key-value stores.
+description: Connect Apify to Replit so apps built with Replit Agent can run Actors, ready-made tools that scrape websites and automate tasks, and show the results.
 sidebar_label: Replit
 slug: /integrations/replit
 ---
