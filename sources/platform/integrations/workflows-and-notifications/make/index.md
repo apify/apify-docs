@@ -134,8 +134,8 @@ You can initiate the Actor run via Apify Console, a scheduler, or from another M
 
 - **Run a Task:** Runs a selected Actor task.
 - **Run an Actor:** Runs a selected Actor.
-- **Web Fetch:** Fetches a web page, PDF, or file with the [Web Fetch](https://apify.com/apify/web-fetch) Actor and returns it as Markdown, plain text, HTML, links, or raw content. To include content the page loads with JavaScript, set **Wait after load (milliseconds)**.
-- **Scrape Single URL (deprecated):** Use **Web Fetch** instead. Existing scenarios that use it keep working.
+- **Web Fetch:** Fetches a web page, PDF, or file with the [Web Fetch](https://apify.com/apify/web-fetch) Actor and returns it as Markdown, plain text, HTML, links, or raw content. To include content the page loads with JavaScript, turn on **Show advanced settings** and set **Wait after load (milliseconds)**.
+- **Scrape Single URL (deprecated):** Use **Web Fetch** instead. Existing scenarios that use it keep working until a future release removes the module.
 - **Make an API Call:** Makes an arbitrary authorized API call.
 
 ### Searches

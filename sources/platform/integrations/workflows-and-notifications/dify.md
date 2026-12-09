@@ -105,7 +105,9 @@ Add the **Web Fetch** tool to fetch a single web page, PDF, or file with the [We
 
 Add an **Output** node and map its output variable to the result. A page that responds with an error status, such as 404, still comes back as a result, so check `result.fetch.httpStatusCode`.
 
-The **Scrape Single URL** tool is deprecated. Existing workflows that use it keep working, but use **Web Fetch** for new ones.
+Web Fetch skips content the page loads with JavaScript. For those pages, or to crawl more than one page, use **Run Actor** with [Website Content Crawler](https://apify.com/apify/website-content-crawler).
+
+The **Scrape Single URL** tool is deprecated. Existing workflows that use it keep working until a future release removes the tool, but use **Web Fetch** for new ones.
 
 #### Get Dataset Items
 
