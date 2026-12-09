@@ -154,12 +154,6 @@ Configure the action:
 
 The action returns the response as **HTTP status**, **Content type**, and **Response body**. It parses a JSON body into fields that later steps can map, and returns other text as a string. It doesn't follow redirects, and it fails on an error status or a binary response. The Actor must answer within about 25 seconds, because Zapier stops a step after 30 seconds.
 
-:::caution The Actor may charge for a timed-out request
-
-If the Actor doesn't answer in time, the step fails with "The Actor didn't answer in time", but the Actor may still [charge for the request](/actors/running/server-actors#billing).
-
-:::
-
 ### Web Fetch
 
 Fetches a web page, PDF, or other file using the [Web Fetch](https://apify.com/apify/web-fetch) Actor. It returns the content as Markdown, HTML, plain text, a list of links, or the raw content. If you don't select any format, Web Fetch picks one based on the content type.
