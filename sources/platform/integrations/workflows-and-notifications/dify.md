@@ -52,10 +52,9 @@ With authentication set up, you can now add Apify tools to your applications.
 
 ## Use Apify tools in a Workflow
 
-Create a new **Workflow** application in Dify Studio and choose **Create from Blank**. Select the **+** icon on the **User Input** or **Trigger** node and choose an Apify tool to add it to your board.
+Create a new **Workflow** application in Dify Studio and choose **Create from Blank**. Select the **+** icon on the **User Input** or **Trigger** node, open the **Tools** tab, and choose an Apify tool to add it to your board.
 
 ![Adding an Apify Tool in Dify](../images/dify-workflow-create.png)
-![Adding an Apify Tool in Dify](../images/dify-workflow-start.png)
 
 ### Use Apify as an action
 
