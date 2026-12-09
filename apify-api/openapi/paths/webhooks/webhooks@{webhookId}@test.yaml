@@ -1,6 +1,7 @@
 post:
   tags:
     - Webhooks/Webhooks
+    - Actor Runtime API/Webhooks
   summary: Test webhook
   description: Tests a webhook. Creates a webhook dispatch with a dummy payload.
   operationId: webhook_test_post
@@ -13,7 +14,7 @@ post:
       content:
         application/json:
           schema:
-            $ref: ../../components/schemas/webhooks/TestWebhookResponse.yaml
+            $ref: ../../components/schemas/webhook-dispatches/WebhookDispatchResponse.yaml
     "400":
       $ref: ../../components/responses/BadRequest.yaml
     "401":

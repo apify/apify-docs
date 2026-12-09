@@ -29,11 +29,9 @@ Before anything can be integrated, we've gotta create a new Actor. Let's head ov
 
 ### Changing source code location {#change-source-code}
 
-In the **Source** tab on the new Actor's page, we'll click the dropdown menu under **Source code** and select **Git repository**. By default, this is set to **Web IDE**.
+In the **Source** tab on the new Actor's page, we'll change **Source type** from the default **Web IDE** to **Git repository**. Then we'll paste the link to our GitHub repository into the **Git URL** field and select **Save**.
 
-![Select source code location](../expert_scraping_with_apify/images/select-source-location.png)
-
-Now we'll paste the link to our GitHub repository into the **Git URL** text field and click **Save**.
+![Source tab of an Actor with Source type set to Git repository and a repository URL in the Git URL field](./images/set-source-type-to-git-repository.svg)
 
 ### Adding the webhook to the repository {#adding-repository-webhook}
 
@@ -41,7 +39,7 @@ The final step is to click on **API** in the top right corner of our Actor's pag
 
 ![API button](../expert_scraping_with_apify/images/api-button.jpg)
 
-And scroll through all of the links until we find the **Build Actor** API endpoint. Now we'll copy this endpoint's URL, head back over to our GitHub repository and navigate to **Settings > Webhooks > Add webhook**. The final thing to do is to paste the URL and save the webhook.
+And scroll through all of the links until we find the **Build Actor** API endpoint. Now we'll copy this endpoint's URL and replace the `<YOUR_API_TOKEN>` placeholder in it with an [API token](/account/api-tokens#create-api-token). Then we'll head back over to our GitHub repository and navigate to **Settings > Webhooks > Add webhook**. The final thing to do is to paste the URL and save the webhook.
 
 ![Adding a webhook to your GitHub repository](../../../platform/actors/development/deployment/images/ci-github-integration.png)
 
@@ -75,4 +73,4 @@ The next step is to test your Actor and experiment with the vast amount of featu
 
 ## Wrap up {#next}
 
-That's it! In this short section, you've learned how to take your code written in any programming language and turn it into a usable Actor that can run on the Apify platform! The next step is to start looking into the [paid Actors](/platform/actors/publishing) program, which allows you to monetize your work.
+That's it! In this short section, you've learned how to take your code written in any programming language and turn it into a usable Actor that can run on the Apify platform! The next step is to start looking into the [paid Actors](/actors/publishing) program, which allows you to monetize your work.

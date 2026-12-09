@@ -3,13 +3,11 @@ title: Saving data with Node.js
 sidebar_label: Saving data
 description: Lesson about building a Node.js application for watching prices. Using the json2csv library to save data scraped from product listing pages in both JSON and CSV.
 slug: /scraping-basics-javascript/saving-data
+pagination: true
 ---
 
 import CodeBlock from '@theme/CodeBlock';
-import LegacyJsCourseAdmonition from '@site/src/components/LegacyJsCourseAdmonition';
 import ProcessProductsJsonExercise from '!!raw-loader!roa-loader!./exercises/process_products_json.mjs';
-
-<LegacyJsCourseAdmonition />
 
 **In this lesson, we'll save the data we scraped in the popular formats, such as CSV or JSON. We'll use the json2csv library to export the files.**
 

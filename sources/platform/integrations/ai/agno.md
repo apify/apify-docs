@@ -2,11 +2,11 @@
 title: Agno Integration
 sidebar_label: Agno
 description: Learn how to integrate Apify with Agno to power your AI agents with real-time web scraping and automation tools available in Apify Store.
-sidebar_position: 19
 slug: /integrations/agno
 ---
 
 import ThirdPartyDisclaimer from '@site/sources/_partials/_third-party-integration.mdx';
+import { CreateApiTokenLink } from '@site/src/components/ApiToken';
 
 [Agno](https://docs.agno.com/) is an open-source framework for building intelligent AI agents. It provides a flexible architecture to create agents with custom tools, enabling seamless integration with external services like Apify for tasks such as web scraping, data extraction, and automation. Check out the [Agno documentation](https://docs.agno.com/introduction) for more details on building AI agents.
 
@@ -18,7 +18,7 @@ This guide shows how to integrate Apify Actors with Agno to empower your AI agen
 
 ### Prerequisites
 
-- _Apify API token_: Obtain your API token from the [Apify Console](https://console.apify.com/settings/integrations).
+- _Apify API token_: <CreateApiTokenLink />
 - _OpenAI API key_: Get your API key from the [OpenAI platform](https://platform.openai.com/account/api-keys).
 
 :::tip Alternative LLM providers
@@ -131,6 +131,6 @@ Agno supports any Apify Actor via the ApifyTools class. You can specify a single
 
 - [How to build an AI agent](https://blog.apify.com/how-to-build-an-ai-agent/)
 - [Agno framework documentation](https://docs.agno.com)
-- [Apify Actor documentation](/platform/actors)
+- [Apify Actor documentation](/actors)
 - [Apify Store - browse available Actors](https://apify.com/store)
 - [Agno Apify toolkit documentation](https://docs.agno.com/tools/toolkits/others/apify#apify)

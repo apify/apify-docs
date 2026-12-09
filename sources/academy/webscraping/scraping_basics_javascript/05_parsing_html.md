@@ -3,15 +3,13 @@ title: Parsing HTML with Node.js
 sidebar_label: Parsing HTML
 description: Lesson about building a Node.js application for watching prices. Using the Cheerio library to parse HTML code of a product listing page.
 slug: /scraping-basics-javascript/parsing-html
+pagination: true
 ---
 
 import CodeBlock from '@theme/CodeBlock';
-import LegacyJsCourseAdmonition from '@site/src/components/LegacyJsCourseAdmonition';
 import Exercises from '../scraping_basics/_exercises.mdx';
 import F1AcademyTeamsExercise from '!!raw-loader!roa-loader!./exercises/f1academy_teams.mjs';
 import F1AcademyDriversExercise from '!!raw-loader!roa-loader!./exercises/f1academy_drivers.mjs';
-
-<LegacyJsCourseAdmonition />
 
 **In this lesson we'll look for products in the downloaded HTML. We'll use Cheerio to turn the HTML into objects which we can work with in our Node.js program.**
 
@@ -129,7 +127,7 @@ Sales
 
 :::note Dynamic websites
 
-The Warehouse returns full HTML in its initial response, but many other sites add some content after the page loads or after user interaction. In such cases, what we'd see in DevTools could differ from `await response.text()` in Node.js. Learn how to handle these scenarios in our [API Scraping](../api_scraping/index.md) and [Puppeteer & Playwright](../puppeteer_playwright/index.md) courses.
+The Warehouse returns full HTML in its initial response, but many other sites add some content after the page loads or after user interaction. In such cases, what we'd see in DevTools could differ from `await response.text()` in Node.js. Learn how to handle these scenarios in our [API Scraping](/academy/api-scraping) and [Puppeteer & Playwright](/academy/puppeteer-playwright) courses.
 
 :::
 

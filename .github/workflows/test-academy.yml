@@ -4,6 +4,10 @@ on:
     schedule:
         - cron: "0 3 1 * *"  # at 3am UTC on 1st day of month
     workflow_dispatch:  # allows running this workflow manually from the Actions tab
+    pull_request:
+        paths:
+            - "sources/academy/**/exercises/**"
+            - ".github/workflows/test-academy.yml"
 
 jobs:
     test-exercises:
@@ -11,17 +15,18 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             -   name: Checkout Source code
-                uses: actions/checkout@v6
+                uses: actions/checkout@v7.0.1
 
             -   name: Setup Node.js
-                uses: actions/setup-node@v6
+                uses: actions/setup-node@v7.2.0
                 with:
-                    node-version: 24
+                    node-version: 26
+                    check-latest: true
 
             -   name: Setup Python
-                uses: astral-sh/setup-uv@v8.1.0
+                uses: astral-sh/setup-uv@v9.0.0
 
-            -   uses: apify/actions/pnpm-install@v1.1.2
+            -   uses: apify/actions/pnpm-install@v1.12.0
 
             -   name: Test
                 run: pnpm test:academy

@@ -1,0 +1,127 @@
+title: StoreActor
+required:
+  - id
+  - title
+  - name
+  - username
+  - stats
+type: object
+properties:
+  id:
+    type: string
+    examples: [zdc3Pyhyz3m8vjDeM]
+  title:
+    type: string
+    examples: [My Public Actor]
+  name:
+    type: string
+    examples: [my-public-actor]
+  username:
+    type: string
+    examples: [jane35]
+  userFullName:
+    type: [string, "null"]
+    examples: [Jane H. Doe]
+  description:
+    type: [string, "null"]
+    examples: [My public actor!]
+  categories:
+    type: [array, "null"]
+    items:
+      type: string
+    example:
+      - AI_AND_ML
+      - GENERATE_LEADS
+  notice:
+    $ref: ../actors/ActorNotice.yaml
+  pictureUrl:
+    type: [string, "null"]
+    examples: ["https://..."]
+  userPictureUrl:
+    type: [string, "null"]
+    format: uri
+    examples: ["https://..."]
+  url:
+    type: [string, "null"]
+    format: uri
+    examples: ["https://..."]
+  stats:
+    type: object
+    title: StoreActorStats
+    description: Actor usage statistics and Apify Store metrics returned by the Store endpoint.
+    required:
+      - totalUsers
+      - actorReviewRating
+      - actorReviewCount
+    properties:
+      totalUsers:
+        type: integer
+        examples: [6]
+        description: The total number of Actor users, including its owner.
+      totalRuns:
+        type: integer
+        examples: [16]
+        description: The total number of runs of the Actor.
+      totalUsers7Days:
+        type: integer
+        examples: [2]
+        description: The number of active users of the Actor in the last 7 days.
+      totalUsers30Days:
+        type: integer
+        examples: [6]
+        description: The number of active users of the Actor in the last 30 days.
+      totalUsers90Days:
+        type: integer
+        examples: [6]
+        description: The number of active users of the Actor in the last 90 days.
+      actorReviewRating:
+        type: number
+        examples: [4.7]
+        description: The average rating of the Actor in Apify Store.
+      actorReviewCount:
+        type: integer
+        examples: [69]
+        description: The number of reviews the Actor has received in Apify Store.
+  currentPricingInfo:
+    $ref: ./CurrentPricingInfo.yaml
+  isVerified:
+    type: boolean
+    description: Whether the Actor's developer has a verified identity.
+    examples: [false]
+  badge:
+    type: [string, "null"]
+    examples: [null]
+  readmeSummary:
+    type: string
+    description: A brief, LLM-generated readme summary
+  inputSchema:
+    type: object
+    description: Compact input schema of the Actor's default build, with only property types and required properties. Returned only when `includeInputSchema=true` and the default build succeeded and defines input properties.
+    required:
+      - type
+      - properties
+    properties:
+      type:
+        type: string
+        examples: [object]
+      properties:
+        type: object
+        additionalProperties:
+          type: object
+          properties:
+            type:
+              oneOf:
+                - type: string
+                - type: array
+                  items:
+                    type: string
+        examples:
+          - startUrls:
+              type: array
+            maxItems:
+              type: integer
+      required:
+        type: array
+        items:
+          type: string
+        examples: [[startUrls]]

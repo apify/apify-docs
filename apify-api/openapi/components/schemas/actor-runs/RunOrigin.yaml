@@ -11,3 +11,5 @@ enum:
   - CLI
   - CI
   - STANDBY
+  - MCP
+  - APIFY_AI

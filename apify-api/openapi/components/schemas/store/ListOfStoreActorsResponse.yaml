@@ -1,0 +1,60 @@
+title: ListOfStoreActorsResponse
+required:
+  - data
+type: object
+properties:
+  data:
+    $ref: ./ListOfStoreActors.yaml
+example:
+  data:
+    total: 100
+    offset: 0
+    limit: 1000
+    desc: false
+    count: 1
+    items:
+      - id: zdc3Pyhyz3m8vjDeM
+        title: My Public Actor
+        name: my-public-actor
+        username: jane35
+        userFullName: Jane Doe
+        categories:
+          - AI_AND_ML
+          - GENERATE_LEADS
+        description: My public Actor!
+        pictureUrl: https://...
+        userPictureUrl: https://...
+        url: https://...
+        stats:
+          totalRuns: 16
+          totalUsers: 6
+          totalUsers7Days: 2
+          totalUsers30Days: 6
+          totalUsers90Days: 6
+          actorReviewRating: 4.7
+          actorReviewCount: 69
+        currentPricingInfo:
+          pricingModel: FREE
+        isVerified: true
+      - id: zdc3Pyhyz3m8vjDeM
+        title: My Public Actor
+        name: my-public-actor
+        username: jane35
+        userFullName: Jane H. Doe
+        categories:
+          - ECOMMERCE
+        description: My public Actor!
+        pictureUrl: https://...
+        userPictureUrl: https://...
+        url: https://...
+        stats:
+          totalRuns: 16
+          totalUsers: 6
+          totalUsers7Days: 2
+          totalUsers30Days: 6
+          totalUsers90Days: 6
+          actorReviewRating: 4.7
+          actorReviewCount: 69
+        currentPricingInfo:
+          pricingModel: FREE
+        isVerified: false

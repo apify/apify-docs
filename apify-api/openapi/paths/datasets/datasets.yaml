@@ -1,6 +1,7 @@
 get:
   tags:
     - Storage/Datasets
+    - Actor Runtime API/Datasets
   summary: Get list of datasets
   description: |
     Lists all of a user's datasets.
@@ -33,7 +34,8 @@ get:
   responses:
     "200":
       description: ""
-      headers: {}
+      headers:
+        $ref: ../../components/headers/ApifyPaginationHeaders.yaml
       content:
         application/json:
           schema:
@@ -62,6 +64,7 @@ get:
 post:
   tags:
     - Storage/Datasets
+    - Actor Runtime API/Datasets
   summary: Create dataset
   description: |
     Creates a dataset and returns its object.

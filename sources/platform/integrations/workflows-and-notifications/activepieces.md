@@ -2,11 +2,11 @@
 title: Activepieces integration
 description: Connect Apify Actors with Activepieces to build automated flows that trigger on run events, retrieve data from storage, and start Actors from any trigger.
 sidebar_label: Activepieces
-sidebar_position: 7
 slug: /integrations/activepieces
 ---
 
 import ThirdPartyDisclaimer from '@site/sources/_partials/_third-party-integration.mdx';
+import { GetApiTokenHint } from '@site/src/components/ApiToken';
 
 [Activepieces](https://www.activepieces.com) is an open-source automation platform that lets you build workflows to connect apps and automate tasks without writing code. With the Apify piece, you can connect your Apify Actors and tasks to other services, build data pipelines, and react to scraping results in real time.
 
@@ -32,7 +32,7 @@ Before using the Apify piece in Activepieces, you need:
 
 - An [Apify account](https://console.apify.com/)
 - An [Activepieces account](https://www.activepieces.com/) or self-hosted instance
-- An Apify [API key](/platform/integrations/api#api-token) with access to the Actors, tasks, and storages you want to use
+- An Apify [API key](/account/api-tokens) with access to the Actors, tasks, and storages you want to use
 
 ## Connect Apify with Activepieces
 
@@ -41,8 +41,7 @@ To connect your Apify account to Activepieces:
 1. In Activepieces, open the **Connections** section.
 1. Click **+ New Connection**.
 1. Search for and select the Apify piece.
-1. Enter your **API Key** from Apify:
-   - You can find it in Apify Console under **Settings → API & Integrations**.
+1. Enter your Apify API token in the **API Key** field. <GetApiTokenHint />
 1. Save the connection.
 
 ![Apify API key setup](../images/activepieces/api-token.png)
@@ -137,7 +136,7 @@ Both triggers create and manage Apify webhooks automatically when you enable or 
   - **Build**, **Memory**, **Timeout**
   - **Wait for finish** behavior similar to **Run Actor**.
 
-- **Get Dataset Items** retrieves items from an Apify [dataset](/platform/storage/dataset):
+- **Get Dataset Items** retrieves items from an Apify [dataset](/storage/dataset):
   - Choose a dataset from your account.
   - Configure `offset` and `limit` to page through items.
   - Returns dataset items, their count, and the dataset ID.
@@ -147,7 +146,7 @@ Both triggers create and manage Apify webhooks automatically when you enable or 
   - Lets you choose a **crawler type** (e.g., Cheerio, JSDOM, Playwright variants).
   - Returns the Actor run details and the scraped items (HTML and markdown).
 
-- **Get Key-Value Store Record** retrieves a value from an Apify [key-value store](/platform/storage/key-value-store):
+- **Get Key-Value Store Record** retrieves a value from an Apify [key-value store](/storage/key-value-store):
   - Select a key-value store.
   - Select a record key from that store.
   - Returns the value as JSON, text, or a file reference, depending on its type.

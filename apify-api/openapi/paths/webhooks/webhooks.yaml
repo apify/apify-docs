@@ -1,6 +1,7 @@
 get:
   tags:
     - Webhooks/Webhooks
+    - Actor Runtime API/Webhooks
   summary: Get list of webhooks
   description: |
     Gets the list of webhooks that the user created.
@@ -18,7 +19,8 @@ get:
   responses:
     "200":
       description: ""
-      headers: {}
+      headers:
+        $ref: ../../components/headers/ApifyPaginationHeaders.yaml
       content:
         application/json:
           schema:
@@ -47,6 +49,7 @@ get:
 post:
   tags:
     - Webhooks/Webhooks
+    - Actor Runtime API/Webhooks
   summary: Create webhook
   description: |
     Creates a new webhook with settings provided by the webhook object passed as
@@ -105,7 +108,7 @@ post:
     content:
       application/json:
         schema:
-          $ref: ../../components/schemas/webhooks/WebhookCreate.yaml
+          $ref: ../../components/schemas/webhooks/CreateWebhookRequest.yaml
     required: true
   responses:
     "201":
@@ -127,6 +130,8 @@ post:
       $ref: ../../components/responses/Unauthorized.yaml
     "403":
       $ref: ../../components/responses/Forbidden.yaml
+    "404":
+      $ref: ../../components/responses/NotFound.yaml
     "405":
       $ref: ../../components/responses/MethodNotAllowed.yaml
     "413":

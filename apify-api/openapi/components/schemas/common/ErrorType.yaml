@@ -15,16 +15,9 @@ enum:
   - actor-not-found
   - actor-not-github-actor
   - actor-not-public
-  - actor-permission-level-not-supported-for-agentic-payments
   - actor-review-already-exists
   - actor-run-failed
-  - actor-standby-not-supported-for-agentic-payments
   - actor-task-name-not-unique
-  - agentic-payment-info-retrieval-error
-  - agentic-payment-information-missing
-  - agentic-payment-insufficient-amount
-  - agentic-payment-provider-internal-error
-  - agentic-payment-provider-unauthorized
   - airtable-webhook-deprecated
   - already-subscribed-to-paid-actor
   - apify-plan-required-to-use-paid-actor
@@ -65,9 +58,11 @@ enum:
   - cannot-metamorph-to-pay-per-result-actor
   - cannot-modify-actor-pricing-too-frequently
   - cannot-modify-actor-pricing-with-immediate-effect
+  - cannot-monetize-without-payout-billing-info
   - cannot-override-paid-actor-trial
   - cannot-permanently-delete-subscription
   - cannot-publish-actor
+  - cannot-publish-actor-task
   - cannot-reduce-last-full-token
   - cannot-reimburse-more-than-original-charge
   - cannot-reimburse-non-rental-charge
@@ -126,7 +121,9 @@ enum:
   - expired-conference-token
   - failed-to-charge-user
   - final-invoice-negative
+  - full-permission-actor-blocked-for-admin
   - full-permission-actor-not-approved
+  - full-permissions-require-verified-owner
   - github-branch-empty
   - github-issue-already-exists
   - github-public-key-not-found
@@ -143,6 +140,7 @@ enum:
   - input-json-not-object
   - input-json-too-long
   - input-update-collision
+  - input-validation-timed-out
   - insufficient-permissions
   - insufficient-permissions-to-change-field
   - insufficient-security-measures
@@ -214,6 +212,7 @@ enum:
   - max-metamorphs-exceeded
   - max-total-charge-usd-below-minimum
   - max-total-charge-usd-must-be-greater-than-zero
+  - mcp-connector-actor-not-allowed
   - method-not-allowed
   - migration-disabled
   - missing-actor-rights
@@ -228,6 +227,7 @@ enum:
   - missing-settings
   - missing-username
   - monthly-usage-limit-too-low
+  - more-public-actors-require-verified-owner
   - more-than-one-update-not-allowed
   - multiple-records-found
   - must-be-admin
@@ -280,6 +280,7 @@ enum:
   - query-timeout
   - quoted-price-outdated
   - rate-limit-exceeded
+  - readme-required
   - recaptcha-invalid
   - recaptcha-required
   - record-not-found
@@ -308,10 +309,13 @@ enum:
   - schema-validation
   - schema-validation-error
   - schema-validation-failed
+  - schemas-required
+  - service-worker-registration-not-allowed
   - sign-up-method-not-allowed
   - slack-integration-not-custom
   - socket-closed
   - socket-destroyed
+  - standby-deployment-invalid
   - store-schema-invalid
   - store-terms-not-accepted
   - stripe-enabled
@@ -333,6 +337,8 @@ enum:
   - too-many-mcp-connectors
   - too-many-o-auth-apps
   - too-many-organizations
+  - too-many-public-actor-tasks-per-account
+  - too-many-public-actor-tasks-per-actor
   - too-many-requests
   - too-many-schedules
   - too-many-ui-access-keys
@@ -344,7 +350,6 @@ enum:
   - unknown-build-tag
   - unknown-payment-provider
   - unsubscribe-token-invalid
-  - unsupported-actor-pricing-model-for-agentic-payments
   - unsupported-content-encoding
   - unsupported-file-type-for-issue
   - unsupported-file-type-image-expected
@@ -384,12 +389,4 @@ enum:
   - version-already-exists
   - versions-size-exceeded
   - weak-password
-  - x402-agentic-payment-already-finalized
-  - x402-agentic-payment-insufficient-amount
-  - x402-agentic-payment-malformed-token
-  - x402-agentic-payment-settlement-failed
-  - x402-agentic-payment-settlement-in-progress
-  - x402-agentic-payment-settlement-stuck
-  - x402-agentic-payment-unauthorized
-  - x402-payment-required
   - zero-invoice

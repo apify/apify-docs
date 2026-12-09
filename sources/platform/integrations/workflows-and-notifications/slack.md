@@ -2,7 +2,6 @@
 title: Slack integration
 description: Learn how to integrate your Apify Actors with Slack, from installation through setting up notifications and running Actors directly from Slack.
 sidebar_label: Slack
-sidebar_position: 5
 slug: /integrations/slack
 ---
 
@@ -23,7 +22,7 @@ You can find all integrations on an Actor's or task's **Integrations** tab. For 
 
 Find the integration for Slack, then click the **Configure** button. Log in with your Slack account when prompted, then select your workspace in the **Settings > API & Integrations** window.
 
-![Apify Integrations tab listing available integration options with Configure buttons next to each](../images/integrations-tab.png)
+![Apify Integrations tab listing available integration options with Configure buttons next to each](../images/integrations-tab.svg)
 
 Head back to your task to finish the setup. Select the events you want to receive notifications for (run created, run succeeded, run failed, and so on), your workspace, and the channel for the notifications. You can use an ad-hoc channel to test. In the **Message** field, preview the default notification or craft a custom one. See [Custom message format](#custom-message-format) for the template syntax and the full list of available variables.
 
@@ -49,13 +48,13 @@ You're all set! If you have questions or need help, reach out on the [Apify Disc
 
 The **Message** field on the Slack integration setup screen accepts a [Handlebars](https://handlebarsjs.com/) template. When the integration fires, Apify renders the template with data from the triggering event and posts the result to the configured channel.
 
-The Slack integration uses Handlebars, so all built-in helpers (`{{#if}}`, `{{#each}}`, `{{#unless}}`, and so on) work in your template. [Webhook actions](/platform/integrations/webhooks/actions) use a separate JSON payload template engine; don't mix the two.
+The Slack integration uses Handlebars, so all built-in helpers (`{{#if}}`, `{{#each}}`, `{{#unless}}`, and so on) work in your template. [Webhook actions](/integrations/webhooks/actions) use a separate JSON payload template engine; don't mix the two.
 
 A few rules apply to every template:
 
 - The template must be between 2 and 4000 characters long.
 - The text supports [Slack's mrkdwn syntax](https://api.slack.com/reference/surfaces/formatting), which uses single-asterisk bold (`*bold*`) and `<url|label>` for links rather than the standard Markdown `[label](url)`.
-- Apify automatically appends a "Sent by Apify" attribution line that links to apify.com, so you don't need to add one yourself.
+- Apify automatically appends a "Sent by Apify" attribution line that links to the integration's settings page in Apify Console, so you don't need to add one yourself.
 - `TEST` events ignore the template and post a fixed test message. Use them to verify channel delivery.
 - An empty template falls back to Apify's built-in run-status preset.
 
@@ -66,7 +65,7 @@ The following variables are available in every template. Reference nested fields
 | Variable      | Type     | Description                                                                                                                |
 |---------------|----------|----------------------------------------------------------------------------------------------------------------------------|
 | `userId`      | string   | ID of the Apify user who owns the integration.                                                                             |
-| `eventType`   | string   | Type of the trigger event. See [Webhook events](/platform/integrations/webhooks/events) for the full list.                 |
+| `eventType`   | string   | Type of the trigger event. See [Webhook events](/integrations/webhooks/events) for the full list.                          |
 | `createdAt`   | string   | ISO 8601 timestamp of when the event was dispatched.                                                                       |
 | `eventData`   | object   | Identifiers of the entities involved in the event.                                                                         |
 | `resource`    | object   | Full snapshot of the triggering resource (an Actor run or an Actor build).                                                 |
@@ -84,7 +83,7 @@ The `eventData` object identifies the entities involved in the trigger event.
 
 ### Resource (Actor run)
 
-For `ACTOR.RUN.*` events, `resource` is the run document - the same object returned by the [Get run](/api/v2/actor-run-get) API endpoint. Frequently used fields include:
+For `ACTOR.RUN.*` events, `resource` is the run document - the same object returned by the [Get Actor run](/api/v2/actor-run-get) API endpoint. Frequently used fields include:
 
 | Path                                | Type            | Description                                                                       |
 |-------------------------------------|-----------------|-----------------------------------------------------------------------------------|
@@ -110,7 +109,7 @@ For `ACTOR.RUN.*` events, `resource` is the run document - the same object retur
 
 ### Resource (Actor build)
 
-For `ACTOR.BUILD.*` events, `resource` is the build document - the same object returned by the [Get build](/api/v2/actor-build-get) API endpoint. Frequently used fields include:
+For `ACTOR.BUILD.*` events, `resource` is the build document - the same object returned by the [Get Actor build](/api/v2/actor-build-get) API endpoint. Frequently used fields include:
 
 | Path                       | Type           | Description                                                                                  |
 |----------------------------|----------------|----------------------------------------------------------------------------------------------|
@@ -127,8 +126,8 @@ For `ACTOR.BUILD.*` events, `resource` is the build document - the same object r
 
 The `resource.status` field uses these values:
 
-- Actor run: `READY`, `RUNNING`, `SUCCEEDED`, `FAILED`, `ABORTED`, `TIMED-OUT`, `ABORTING`.
-- Actor build: `READY`, `RUNNING`, `SUCCEEDED`, `FAILED`, `ABORTED`, `TIMED-OUT`.
+- Actor run: `READY`, `RUNNING`, `SUCCEEDED`, `FAILED`, `TIMING-OUT`, `TIMED-OUT`, `ABORTING`, `ABORTED`.
+- Actor build: `READY`, `RUNNING`, `SUCCEEDED`, `FAILED`, `TIMING-OUT`, `TIMED-OUT`, `ABORTING`, `ABORTED`.
 
 :::tip Full resource object
 

@@ -2,7 +2,6 @@
 title: Bubble integration
 description: Connect Apify Actors to your Bubble application using the Apify plugin to run web scraping jobs and display extracted data in your no-code app.
 sidebar_label: Bubble
-sidebar_position: 7
 slug: /integrations/bubble
 ---
 
@@ -43,8 +42,7 @@ After installing the plugin, you'll need to provide your API token when setting 
 
 ### Get your Apify API token
 
-In Apify Console, go to **Settings → API & Integrations** and copy your API token.
-![Apify API token](../images/bubble/apify_api_token.png)
+[Create an API token](/account/api-tokens#create-api-token) in Apify Console and copy it. It's shown only once, so keep it at hand for the next step.
 
 ### Store the token securely in Bubble
 
@@ -180,7 +178,7 @@ There are two common approaches:
 - Inside the repeating group cell, bind dataset fields (for example, `Current cell's item name`, `id`, `createdAt`).
 - ![Step 4 - Repeating group data cell](../images/bubble/user_dataset_repeating_group_cell.png)
 
-## Long‑running scrapes and Bubble time limits (async pattern)
+## Long-running scrapes and Bubble time limits (async pattern)
 
 Bubble workflows have execution time limits. Long scrapes (for example, **Scrape Single URL**) may time out if you wait for them. Use this asynchronous pattern.
 
@@ -249,12 +247,12 @@ The Apify plugin provides two main types of operations:
 - [Get Record As File](https://docs.apify.com/api/v2/key-value-store-record-get)
 - [Get Record As Image File](https://docs.apify.com/api/v2/key-value-store-record-get)
 - [List Store Actors](https://docs.apify.com/api/v2/store-get)
-- [List User Actors](https://docs.apify.com/api/v2/acts-get)
+- [List User Actors](https://docs.apify.com/api/v2/actors-get)
 - [List User Tasks](https://docs.apify.com/api/v2/actor-tasks-get)
-- [Scrape Single URL As File As Data](https://docs.apify.com/api/v2/act-run-sync-get-dataset-items-post)
-- [Scrape Single URL As Json As Data](https://docs.apify.com/api/v2/act-run-sync-get-dataset-items-post)
-- [List Actor Runs](https://docs.apify.com/api/v2/act-runs-get)
-- [List Specific Actor Runs](https://docs.apify.com/api/v2/act-runs-get)
+- [Scrape Single URL As File As Data](https://docs.apify.com/api/v2/actor-run-sync-get-dataset-items-post)
+- [Scrape Single URL As Json As Data](https://docs.apify.com/api/v2/actor-run-sync-get-dataset-items-post)
+- [List Actor Runs](https://docs.apify.com/api/v2/actors-runs-get)
+- [List Specific Actor Runs](https://docs.apify.com/api/v2/actors-runs-get)
 - [List Webhooks](https://docs.apify.com/api/v2/webhooks-get)
 
 **Actions** (workflow steps):
@@ -262,9 +260,9 @@ The Apify plugin provides two main types of operations:
 - [Fetch Data From Dataset Text As Action](https://docs.apify.com/api/v2/dataset-items-get)
 - [Fetch Data From Dataset File As Action](https://docs.apify.com/api/v2/dataset-items-get)
 - [Get Record As Text](https://docs.apify.com/api/v2/key-value-store-record-get)
-- [Scrape Single URL As File As Action](https://docs.apify.com/api/v2/act-run-sync-get-dataset-items-post)
-- [Scrape Single URL As Json As Action](https://docs.apify.com/api/v2/act-run-sync-get-dataset-items-post)
-- [Run Actor](https://docs.apify.com/api/v2/act-runs-post)
+- [Scrape Single URL As File As Action](https://docs.apify.com/api/v2/actor-run-sync-get-dataset-items-post)
+- [Scrape Single URL As Json As Action](https://docs.apify.com/api/v2/actor-run-sync-get-dataset-items-post)
+- [Run Actor](https://docs.apify.com/api/v2/actors-runs-post)
 - [Run Actor Task](https://docs.apify.com/api/v2/actor-task-runs-post)
 - [Create Webhook](https://docs.apify.com/api/v2/webhooks-post)
 - [Delete Webhook](https://docs.apify.com/api/v2/webhook-delete)
@@ -277,7 +275,7 @@ To stay up to date with new features, make sure you're using the latest version 
 
 ### Authentication errors
 
-Ensure your API token is correctly set in the action (preferably as `Current User's apify_api_token`) and that it has the necessary permissions.
+Ensure your API token is correctly set in the action (preferably as `Current User's apify_api_token`) and that it has the necessary [permissions](/account/api-tokens/limited-permissions).
 
 ### Missing Actors or Tasks
 
@@ -285,7 +283,7 @@ If your Actor or Task doesn't appear in list responses, run it at least once in 
 
 ### Timeout errors
 
-Bubble workflows have execution time limits. For long‑running Actors, set the **timeout** to 0 and process results asynchronously via a webhook and a backend workflow or scheduled event. See the [Long‑running scrapes and Bubble time limits (async pattern)](#long-running-scrapes-and-bubble-time-limits-async-pattern) section for a step‑by‑step guide.
+Bubble workflows have execution time limits. For long-running Actors, set the **timeout** to 0 and process results asynchronously via a webhook and a backend workflow or scheduled event. See the [Long-running scrapes and Bubble time limits (async pattern)](#long-running-scrapes-and-bubble-time-limits-async-pattern) section for a step-by-step guide.
 
 ### Data format issues
 

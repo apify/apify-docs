@@ -2,11 +2,11 @@
 title: Upsonic integration
 sidebar_label: Upsonic
 description: Learn how to integrate Apify Actors with Upsonic to give your AI agents real-time web scraping, data extraction, and automation capabilities from the Apify Store.
-sidebar_position: 20
 slug: /integrations/upsonic
 ---
 
 import ThirdPartyDisclaimer from '@site/sources/_partials/_third-party-integration.mdx';
+import { CreateApiTokenLink } from '@site/src/components/ApiToken';
 
 ## What is Upsonic
 
@@ -29,7 +29,7 @@ This guide shows how to integrate Apify Actors with Upsonic using the built-in `
 
 ### Prerequisites
 
-- Apify API token: Obtain your API token from the [Apify Console](https://console.apify.com/account/integrations).
+- Apify API token: <CreateApiTokenLink />
 - Anthropic API key (or another LLM provider): Get one from the [Anthropic Console](https://console.anthropic.com).
 - Python environment: Python 3.9 or later.
 - Required packages: Install the following dependencies:
@@ -63,7 +63,7 @@ agent = Agent(
     ],
 )
 
-task = Task("What information can you find on https://docs.apify.com/platform/actors?")
+task = Task("What information can you find on https://docs.apify.com/actors?")
 agent.print_do(task)
 ```
 
@@ -162,5 +162,5 @@ Browse the [Apify Store](https://apify.com/store) to find Actors for social medi
 - [Upsonic documentation](https://docs.upsonic.ai)
 - [Upsonic ApifyTools reference](https://docs.upsonic.ai/concepts/tools/scraping-tools/apify)
 - [Upsonic restaurant scout example](https://github.com/Upsonic/Examples/tree/master/examples/web_search_and_scraping/apify_google_maps_restaurant_scout)
-- [Apify Actor documentation](/platform/actors)
+- [Apify Actor documentation](/actors)
 - [Browse Actors on Apify Store](https://apify.com/store)

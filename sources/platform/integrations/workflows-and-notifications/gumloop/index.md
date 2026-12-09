@@ -2,11 +2,11 @@
 title: Gumloop integration
 description: Connect Apify Actors to Gumloop to retrieve data for AI-powered workflows using native MCP nodes for Instagram, Google Maps, TikTok, and YouTube.
 sidebar_label: Gumloop
-sidebar_position: 3
 slug: /integrations/gumloop
 ---
 
 import ThirdPartyDisclaimer from '@site/sources/_partials/_third-party-integration.mdx';
+import CreateApiToken from '@site/sources/_partials/_create-api-token.mdx';
 
 With the Gumloop Apify integration you can retrieve key data for your AI-powered workflows in a flash.
 
@@ -25,10 +25,10 @@ These native nodes eliminate the complexity of managing Apify tasks while provid
 
 The following data sources are available natively in Gumloop:
 
-- [Instagram](/platform/integrations/gumloop/instagram)
-- [Google Maps](/platform/integrations/gumloop/maps)
-- [TikTok](/platform/integrations/gumloop/tiktok)
-- [YouTube](/platform/integrations/gumloop/youtube)
+- [Instagram](/integrations/gumloop/instagram)
+- [Google Maps](/integrations/gumloop/maps)
+- [TikTok](/integrations/gumloop/tiktok)
+- [YouTube](/integrations/gumloop/youtube)
 
 ### Gumloop credits
 
@@ -52,11 +52,9 @@ Build workflows that automatically collect data from websites and deliver insigh
 
 To use the Apify integration in Gumloop, you need an Apify account, a Gumloop account, and at least one Apify task that has been run previously.
 
-1. _Get your Apify API Key_
+1. _Get your Apify API token_
 
-    To get started, navigate to [**Settings > API & Integrations**](https://console.apify.com/settings/integrations) in Apify Console and copy your API token.
-
-    ![Apify Settings > API & Integrations with API token](images/generate_apify_token.png)
+    <CreateApiToken />
 
 1. _Add Apify credentials to Gumloop_
 
@@ -72,7 +70,7 @@ To use the Apify integration in Gumloop, you need an Apify account, a Gumloop ac
 
 1. _Create and save tasks in Apify_
 
-   The Apify Task Runner node fetches tasks from your saved tasks in Apify Console. To create a task, navigate to [**Actors**](https://console.apify.com/actors), click on the Actor you want to use, and then click **Create a task** next to the Run button. Configure your task settings and save.
+   The Apify Task Runner node fetches tasks from your saved tasks in Apify Console. To create a task, navigate to [**Actors**](https://console.apify.com/actors), click on the Actor you want to use, and then click **Save as a new task** next to the Run button. Configure your task settings and save.
 
     ![Create a task on an Actor](images/create_apify_task.png)
 
@@ -88,7 +86,7 @@ To use the Apify integration in Gumloop, you need an Apify account, a Gumloop ac
 
     This step is required because Gumloop needs to understand the output structure of your task to properly configure data fields.
 
-    ![Saved tasks with Start](images/start_apify_task.png)
+    ![Saved tasks with Start](images/start_apify_task.webp)
 
 1. _Configure your Gumloop workflow_
 
@@ -98,17 +96,11 @@ To use the Apify integration in Gumloop, you need an Apify account, a Gumloop ac
 
 ## Example workflow
 
-Here's a simple example of how to use Apify with Gumloop:
+This example workflow chains four Gumloop nodes to scrape product prices, analyze them with AI, and email a report:
 
-Web Scraping \+ AI Analysis \+ Email Report
-
-```mermaid
-
-graph LR
-    A[Apify Task Runner] --> B[Ask AI] --> C[Combine text] --> D[Gmail sender]
-
-```
-
-The Apify task runner scrapes product prices from an e-commerce site. Ask AI analyzes price trends and identifies opportunities. Combine text formats the analysis into a readable report. Gmail Sender emails the report to stakeholders.
+1. Apify Task Runner scrapes product prices from an e-commerce site.
+1. Ask AI analyzes price trends and identifies opportunities.
+1. Combine text formats the analysis into a readable report.
+1. Gmail Sender emails the report to stakeholders.
 
 This workflow runs automatically and delivers actionable insights directly to your inbox.
