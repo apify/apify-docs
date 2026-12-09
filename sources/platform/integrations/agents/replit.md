@@ -10,7 +10,7 @@ import { CreateApiTokenLink } from '@site/src/components/ApiToken';
 
 [Replit](https://replit.com) is a browser-based platform where Replit Agent builds and deploys apps from a prompt. The Apify connector, built and maintained by Replit, stores your Apify API token and lets those apps call the Apify API, so an app can run [Actors](https://apify.com/store) and display the results.
 
-Once you connect Apify, the apps that use the connection can:
+Once you connect Apify, your apps can:
 
 - Run Actors to scrape websites and automate browser workflows.
 - Track an Actor run until it finishes.
@@ -23,7 +23,7 @@ Once you connect Apify, the apps that use the connection can:
 
 Before you connect the two platforms, you need:
 
-- _An Apify account_ - If you don't have one, [sign up here](https://console.apify.com/sign-up).
+- _An Apify account_ - If you don't have one, [sign up for Apify](https://console.apify.com/sign-up).
 - _Apify API token_ - <CreateApiTokenLink /> To restrict the token, see [expiration](/account/api-tokens#expiration) and [limited permissions](/account/api-tokens/limited-permissions).
 - _A Replit account_ - The Apify connector is available on all Replit plans, including Free.
 
@@ -32,7 +32,7 @@ Before you connect the two platforms, you need:
 The connection belongs to your Replit account, not to a single app, so you add it once and reuse it across your apps.
 
 1. In Replit, go to [**Settings > Integrations**](https://replit.com/settings/integrations) and open **All integrations**.
-1. Search for `Apify` and select **Connect**.
+1. Search for `Apify` and open its card.
 1. Paste your Apify API token into the **API key** field and confirm.
 
 You can also add the connection from inside an app: open **Connectors** in the Project Editor sidebar, select **Add new integration**, and search for `Apify`.
@@ -72,14 +72,14 @@ For a long run, ask Replit Agent to start the run, poll the run status at a slow
 
 Two constraints are worth knowing before you design around the connector:
 
-- Tokens aren't rotated automatically. When you [rotate a token](/account/api-tokens#rotation) in Apify Console, update the Replit connection with the new one. Requests fail until you do.
+- Tokens aren't rotated automatically. When you [rotate a token](/account/api-tokens#rotation) in Apify Console, reconnect Apify in Replit with the new one. Requests fail until you do.
 - Per-end-user Apify login isn't supported. Each connection represents a single Apify account, shared across every app that uses it, so all usage lands on that one account.
 
 ## Manage the connection
 
 Review the connection in [**Settings > Integrations**](https://replit.com/settings/integrations) under **Your integrations**. The list shows the connection's scope, the apps that use it, and its status.
 
-To update the token or disconnect Apify, open **Connectors** in the Project Editor sidebar and select **Manage** next to Apify. Disconnecting removes the credentials from every app that uses the connection, so any app feature that calls Apify stops working until you connect again.
+To disconnect Apify, open **Connectors** in the Project Editor sidebar and select **Manage** next to Apify. Disconnecting removes the credentials from every app that uses the connection, so any app feature that calls Apify stops working until you connect again.
 
 Disconnecting in Replit doesn't revoke the token in Apify. To cut off access entirely, delete the token in [**Settings > API & Integrations**](https://console.apify.com/settings/integrations) as well.
 
@@ -89,7 +89,7 @@ Most problems come down to the token, the connection, or Apify's rate limits.
 
 ### Authentication errors
 
-- _Check the token is still valid_ - If the token [expired](/account/api-tokens#expiration), or you deleted or rotated it in Apify Console, the connection keeps sending the old one. Create a new token and update the connection in Replit.
+- _Check the token is still valid_ - If the token [expired](/account/api-tokens#expiration), or you deleted or rotated it in Apify Console, the connection keeps sending the old one. Create a new token and reconnect Apify in Replit with it.
 - _Check the token's permissions_ - A token with [limited permissions](/account/api-tokens/limited-permissions) can't reach an Actor or storage outside its scope. Use a token that covers what the app runs and reads.
 
 ### Rate-limited requests
@@ -100,7 +100,7 @@ Most problems come down to the token, the connection, or Apify's rate limits.
 ### Connection not available
 
 - _Reconnect when prompted_ - When a connection stops working, Replit shows a reconnection alert in the Project Editor. Select the alert and enter a valid token.
-- _Check the connection's scope_ - Agent can only use a connection you own or one shared with you. Check **Your integrations** in [**Settings > Integrations**](https://replit.com/settings/integrations).
+- _Check the connection's scope_ - Replit Agent can only use a connection you own or one shared with you. Check **Your integrations** in [**Settings > Integrations**](https://replit.com/settings/integrations).
 
 ### Actor run failures
 
