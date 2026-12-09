@@ -27,8 +27,8 @@ Before you begin, make sure you have:
 
 ## Connect Apify with Pipedream
 
-1. Log into your Pipedream account and [create a new workflow](https://pipedream.com/docs/workflows/quickstart).
-1. [Add an Apify step](https://pipedream.com/docs/workflows/building-workflows/actions) (trigger or action) to your workflow. Select one of two Apify apps:
+1. Log into your Pipedream account and [create a new workflow](https://pipedream.com/docs/workflows).
+1. Add an Apify step (trigger or action) to your workflow. Select one of two Apify apps:
 
     ![Selecting the Apify app in Pipedream](../images/pipedream/pipedream-select-app.webp)
 
