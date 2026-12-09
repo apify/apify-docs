@@ -6,6 +6,7 @@ slug: /integrations/kestra
 ---
 
 import ThirdPartyDisclaimer from '@site/sources/_partials/_third-party-integration.mdx';
+import { GetApiTokenHint } from '@site/src/components/ApiToken';
 
 [Kestra](https://kestra.io/) is an open-source, event-driven orchestration platform. The [Apify plugin for Kestra](https://github.com/kestra-io/plugin-apify) connects Apify Actors and storage to your workflows. Run scrapers, extract structured data - all defined declaratively in YAML and orchestrated directly from the UI.
 
@@ -29,7 +30,7 @@ To add your Apify API token as a secret named `APIFY_API_KEY`:
 - _Kestra Enterprise Edition or Kestra Cloud_ - Go to **Namespaces**, open your namespace, and create the secret on the **Secrets** tab.
 - _Kestra open-source_ - Set the environment variable `SECRET_APIFY_API_KEY` to your base64-encoded token. Kestra reads it at startup, so restart Kestra after you set it.
 
-Reference the secret in a task with `"{{ secret('APIFY_API_KEY') }}"`.
+Reference the secret in a task with `"{{ secret('APIFY_API_KEY') }}"`. <GetApiTokenHint />
 
 ## Use Apify tasks as an action
 

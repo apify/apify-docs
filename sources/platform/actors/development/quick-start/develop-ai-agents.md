@@ -18,7 +18,7 @@ This page covers:
 
 :::note Build with AI
 
-Looking to use AI coding assistants (Claude Code, Cursor, GitHub Copilot) to help you develop Actors? See [Build Actors with AI](/actors/development/quick-start/build-with-ai).
+Looking to use AI coding assistants (Claude Code, Grok Build (formerly Cursor), GitHub Copilot) to help you develop Actors? See [Build Actors with AI](/actors/development/quick-start/build-with-ai).
 
 :::
 
@@ -26,7 +26,7 @@ Looking to use AI coding assistants (Claude Code, Cursor, GitHub Copilot) to hel
 
 - An [Apify account](https://console.apify.com/sign-up).
 - The [Apify CLI](/cli/docs/installation) installed.
-- Your `APIFY_TOKEN` environment variable set. See [API token](/integrations/api#api-token) for details.
+- Your `APIFY_TOKEN` environment variable set. See [API token](/account/api-tokens) for details.
 
 ## Start from a template
 
