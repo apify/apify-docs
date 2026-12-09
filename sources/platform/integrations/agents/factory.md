@@ -22,7 +22,7 @@ The [Apify plugin for Factory](https://github.com/apify/apify-factory-plugin) co
 
 - [An Apify account](https://console.apify.com/sign-up) - sign up for free if you don't have one.
 - [Factory](https://factory.ai) - the `droid` CLI installed and authenticated locally.
-- [Apify CLI](https://docs.apify.com/cli/docs/installation) - needed by the Actor development, actorization, and ultimate scraper skills.
+- [Apify CLI](/cli/docs/installation) - needed by the Actor development, actorization, and ultimate scraper skills.
 
 ## Install the plugin
 
@@ -52,9 +52,9 @@ The plugin bundles the Apify MCP server. Read-only tools like searching Apify St
 
 1. Select **Authenticate**. Droid opens a browser tab for the Apify OAuth flow.
 
-1. Review the permissions and click **Allow access**.
+1. Review the permissions and select **Allow access**.
 
-1. Back in the terminal, the **apify** MCP server is connected and tools are live.
+1. Back in the terminal, confirm the **apify** MCP server shows as connected.
 
 :::tip One-time global authentication
 
@@ -66,7 +66,9 @@ The OAuth token is stored in your system keyring, so you authenticate once and i
 
 Start your request with `@apify` so the routing droid handles it. It picks the right tool or skill from a natural-language request, so you don't need to name tools yourself.
 
-> @apify Use Apify to find a good Actor for scraping Google Maps places. Show me the best option, its input requirements, pricing model, and what kind of dataset output it returns. Do not run the Actor yet.
+```prompt title="Find a Google Maps Actor"
+@apify Use Apify to find a good Actor for scraping Google Maps places. Show me the best option, its input requirements, pricing model, and what kind of dataset output it returns. Do not run the Actor yet.
+```
 
 The `apify` droid searches Apify Store, fetches the top Actor's details through the Apify MCP server, and summarizes its inputs, pricing, and output - all without running the Actor.
 
@@ -84,17 +86,17 @@ For a guided Actor development workflow, run `/create-actor` in a Droid session.
 
 Example prompts that route to specific skills:
 
-_Ultimate scraper:_
+```prompt title="Run the ultimate scraper skill"
+Find 10 highly rated coffee shops in Seattle with name, address, rating, phone, and website.
+```
 
-> Find 10 highly rated coffee shops in Seattle with name, address, rating, phone, and website.
+```prompt title="Build an Actor"
+Create an Apify Actor that accepts a `startUrl` and `maxPages` input, crawls the site, and stores each page title and URL.
+```
 
-_Actor development:_
-
-> Create an Apify Actor that accepts a `startUrl` and `maxPages` input, crawls the site, and stores each page title and URL.
-
-_SDK integration:_
-
-> Add Apify to this project. The Node.js API route should run an Actor and return dataset items as JSON.
+```prompt title="Add Apify to an app"
+Add Apify to this project. The Node.js API route should run an Actor and return dataset items as JSON.
+```
 
 ## Troubleshooting
 
@@ -145,7 +147,7 @@ If you're running Droid in a headless environment (SSH, remote container), the M
 
 - Long-running Actors may exceed the time a single tool call waits for completion. Reduce the scope or split the work across multiple prompts.
 - Each Actor run consumes Apify platform usage from your plan in addition to any Factory usage. See [Billing](/account/billing) for details.
-- Tool calls are confirmation gated by your Droid autonomy level. Adjust it in your Factory settings if you want fewer confirmations.
+- Tool calls are confirmation gated by your Droid [autonomy level](https://docs.factory.com/autonomy-and-safety/auto-run). Adjust it in your Factory settings if you want fewer confirmations.
 - Skills that edit files in your project (Actor development, actorization, SDK integration) make local changes - review them before deploying or committing.
 
 ## Related integrations
@@ -156,5 +158,5 @@ If you're running Droid in a headless environment (SSH, remote container), the M
 ## Resources
 
 - [Apify plugin for Factory](https://github.com/apify/apify-factory-plugin) - Source repository and full README with advanced setup notes (all auth paths, available MCP tools)
-- [Factory plugin documentation](https://docs.factory.ai/harness/plugins) - Official Factory plugin system docs
+- [Factory plugin documentation](https://docs.factory.com/harness/plugins) - Official Factory plugin system docs
 - [Apify Store](https://apify.com/store) - Browse Actors you can run from Factory
