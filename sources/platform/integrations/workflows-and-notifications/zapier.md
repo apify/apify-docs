@@ -68,13 +68,9 @@ This guide shows how to use Apify as an action to start an Actor run.
 
 After you select Apify as an action, select the action you want to use. This example uses the **Run Actor** action.
 
-![Apify actions in Zapier, including Run Actor and Run Task](../images/zapier-action-1.png)
-
 Select the connection you want to use. If you don't have any connections, create a new one by selecting **Sign in** and following the steps in [Create a connection to your Apify account](#step-2-create-a-connection-to-your-apify-account).
 
-Next, select the Actor you want to use. You can use the search box to find the Actor. This example uses the [Web Scraper](https://apify.com/apify/web-scraper) Actor.
-
-![Run Actor action settings in Zapier with Web Scraper selected](../images/zapier-action-2.png)
+Next, select the Actor you want to use. In **Search Actors from**, choose **Apify Store Actors** or **Recently used Actors**, then pick the Actor in the **Actor** field. You can also enter an Actor ID or slug, such as `apify~web-scraper`. This example uses the [Web Scraper](https://apify.com/apify/web-scraper) Actor.
 
 Fill in the input for the Actor and select **Continue** to advance to the next step.
 
