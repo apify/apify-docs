@@ -245,7 +245,7 @@ for m in client.beta.threads.messages.list(thread_id=run.thread_id):
 
 ## Save data into OpenAI Vector Store and use it in the assistant
 
-To provide real-time or proprietary data, OpenAI Assistants can access the [OpenAI Vector Store](https://platform.openai.com/docs/assistants/tools/file-search) to retrieve information for their answers.
+To provide real-time or proprietary data, OpenAI Assistants can access the [OpenAI Vector Store](https://developers.openai.com/api/docs/guides/tools-file-search) to retrieve information for their answers.
 With the [Apify OpenAI Vector Store Integration](https://apify.com/jiri.spilka/openai-vector-store-integration), data saving and updating the OpenAI Vector Store can be fully automated.
 The following image illustrates the Apify-OpenAI Vector Store integration:
 
