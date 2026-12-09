@@ -247,7 +247,7 @@ Read the full [DeepSeek Harness guide](/integrations/deepseek-harness).
 
     ```bash
     droid plugin marketplace add https://github.com/apify/apify-factory-plugin
-    droid plugin install apify@apify --scope user
+    droid plugin install apify@apify-factory-plugin --scope user
     ```
 
 1. In a Droid session, run `/mcp`, select the **apify** server, select **Authenticate**, and complete the Apify sign-in in your browser.

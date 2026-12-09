@@ -35,12 +35,12 @@ droid plugin marketplace add https://github.com/apify/apify-factory-plugin
 Install the plugin for your user account:
 
 ```bash
-droid plugin install apify@apify --scope user
+droid plugin install apify@apify-factory-plugin --scope user
 ```
 
 Use `--scope project` instead to enable the plugin only in the current project.
 
-After adding the repository, you can also install interactively: run `/plugins` in Droid, open **Browse**, select **Apify**, and choose an install scope.
+After adding the repository, you can also install interactively: run `/plugins` in Droid, open **Available**, select **Apify**, and choose an install scope.
 
 ## Authenticate to Apify
 
@@ -100,7 +100,7 @@ Add Apify to this project. The Node.js API route should run an Actor and return 
 
 ## Troubleshooting
 
-### The Apify plugin doesn't appear in Browse
+### The Apify plugin doesn't appear in the Available tab
 
 In your terminal, check which marketplaces Droid knows about:
 
@@ -108,13 +108,13 @@ In your terminal, check which marketplaces Droid knows about:
 droid plugin marketplace list
 ```
 
-If `apify` is missing, [add the Apify repository](#install-the-plugin). If `apify` is already listed, update it:
+If `apify-factory-plugin` is missing, [add the Apify repository](#install-the-plugin). If `apify-factory-plugin` is already listed, update it:
 
 ```bash
-droid plugin marketplace update apify
+droid plugin marketplace update apify-factory-plugin
 ```
 
-Open `/plugins` in Droid and check **Browse** again.
+Open `/plugins` in Droid and check **Available** again.
 
 ### Droid picks the wrong skill
 
