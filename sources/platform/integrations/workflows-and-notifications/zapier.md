@@ -9,7 +9,7 @@ import ThirdPartyDisclaimer from '@site/sources/_partials/_third-party-integrati
 
 With [Apify integration for Zapier](https://zapier.com/apps/apify/integrations), you can connect your Apify Actors to Slack, Trello, Google Sheets, Dropbox, Salesforce, and more.
 
-Zaps are automated workflows in Zapier. Your Zaps can run Actors and tasks, fetch a web page, search Apify Store, read datasets, read and write key-value store records, and look up or abort Actor runs. A Zap can also start whenever an Actor or a task run finishes.
+Zaps are automated workflows in Zapier. Your Zaps can run Actors and tasks, send requests to [Server Actors](/actors/running/server-actors), and fetch a web page. They can search Apify Store, read datasets, read and write key-value store records, and look up or abort Actor runs. A Zap can also start whenever an Actor or a task run finishes.
 
 You can build Zaps in the Zap editor, or describe a workflow to an AI tool like Claude, ChatGPT, or Grok Build (formerly Cursor) and let it build the Zap for you. For the full list of operations, see [Triggers](#triggers), [Actions](#actions), and [Searches](#searches).
 
@@ -66,7 +66,7 @@ You can use any action to follow your Apify trigger. For example, you can use Gm
 
 This guide shows how to use Apify as an action to start an Actor run.
 
-After you select Apify as an action, select the action you want to use. This example uses the **Run Actor** action.
+After you select Apify as an action, select the action you want to use. This example uses the **Run Actor** action. To get a real-time response from a Server Actor instead, use the [Send Server Actor Request](#send-server-actor-request) action.
 
 Select the connection you want to use. If you don't have any connections, create a new one by selecting **Sign in** and following the steps in [Create a connection to your Apify account](#step-2-create-a-connection-to-your-apify-account).
 
@@ -124,7 +124,7 @@ Triggers when a run of the selected task finishes.
 
 ## Actions
 
-Actions run Actors and tasks, fetch web pages, and write data to Apify.
+Actions run Actors and tasks, send requests to Server Actors, fetch web pages, and write data to Apify.
 
 ### Run Actor
 
@@ -139,6 +139,26 @@ Runs a saved Actor task. To run an Actor with custom input, use **Run Actor** in
 Runs an Actor, waits for it to finish, and returns the items from its default dataset. You can limit the number of items and choose which fields to return.
 
 This action works best for Actors that finish in under 5 minutes. For longer runs, use **Run Actor** with **Run synchronously** set to **No**, then **Fetch Dataset Items**.
+
+### Send Server Actor request
+
+Sends one request to a [Server Actor](/actors/running/server-actors) and returns its response, without waiting for a run to start. A Server Actor answers HTTP requests in real time, like a web API. To start a run, or to use an Actor that isn't a Server Actor, use **Run Actor** instead. For a Server Actor that's only an MCP server, connect an MCP client to its [MCP URL](/actors/running/server-actors#use-server-actors-as-mcp-servers).
+
+Configure the action:
+
+- **Actor**: Choose a Server Actor from Apify Store. To use a Server Actor that isn't in the list, such as your own private one, enter its Actor ID, slug, or URL.
+- **Endpoint**: Choose one of the endpoints from the Actor's [web server schema](/actors/development/actor-definition/web-server-schema). The action then shows the endpoint's parameters as fields. If the Actor doesn't list its endpoints, or you need another path, choose **Custom path**. The Actor's README describes its endpoints.
+- **Method**, **Path**, **Query parameters**, and **Body (JSON)**: Enter these when you choose **Custom path**.
+
+![Send Server Actor Request action in Zapier with the Web Fetch Actor, its Fetch a URL (GET) endpoint, and the endpoint's fields](../images/zapier-send-server-actor-request.webp)
+
+The action returns the response as **HTTP status**, **Content type**, and **Response body**. It parses a JSON body into fields that later steps can map, and returns other text as a string. It doesn't follow redirects, and it fails on an error status or a binary response. The Actor must answer within about 25 seconds, because Zapier stops a step after 30 seconds.
+
+:::caution The Actor may charge for a timed-out request
+
+If the Actor doesn't answer in time, the step fails with "The Actor didn't answer in time", but the Actor may still [charge for the request](/actors/running/server-actors#billing).
+
+:::
 
 ### Web Fetch
 
