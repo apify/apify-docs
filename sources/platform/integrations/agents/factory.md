@@ -64,10 +64,10 @@ The OAuth token is stored in your system keyring, so you authenticate once and i
 
 ## Run your first prompt
 
-Start your request with `@apify` so the routing droid handles it. It picks the right tool or skill from a natural-language request, so you don't need to name tools yourself.
+Start your request with `/apify` so the routing droid handles it. It picks the right tool or skill from a natural-language request, so you don't need to name tools yourself.
 
 ```prompt title="Find a Google Maps Actor"
-@apify Use Apify to find a good Actor for scraping Google Maps places. Show me the best option, its input requirements, pricing model, and what kind of dataset output it returns. Do not run the Actor yet.
+/apify Use Apify to find a good Actor for scraping Google Maps places. Show me the best option, its input requirements, pricing model, and what kind of dataset output it returns. Do not run the Actor yet.
 ```
 
 The `apify` droid searches Apify Store, fetches the top Actor's details through the Apify MCP server, and summarizes its inputs, pricing, and output - all without running the Actor.
@@ -118,7 +118,7 @@ Open `/plugins` in Droid and check **Available** again.
 
 ### Droid picks the wrong skill
 
-Start your request with `@apify` so the routing droid handles it. The droid owns the guardrails that pick the right skill and avoid common traps, such as confusing the `apify` and `apify-client` packages.
+Start your request with `/apify` so the routing droid handles it. The droid owns the guardrails that pick the right skill and avoid common traps, such as confusing the `apify` and `apify-client` packages.
 
 ### The Apify MCP server shows as unauthenticated
 
