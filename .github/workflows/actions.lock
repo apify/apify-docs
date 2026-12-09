@@ -9,58 +9,58 @@ workflows:
     '.github/workflows/algolia-reindex.yaml': []
     '.github/workflows/bump-openapi-version.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'apify/actions@v1.7.0'
+        - 'apify/actions@v1.12.0'
     '.github/workflows/check-pr-title.yaml':
-        - 'apify/actions@v1.7.0'
+        - 'apify/actions@v1.12.0'
     '.github/workflows/deploy-nginx.yml': []
     '.github/workflows/docs-ui-tests.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
-        - 'actions/upload-artifact@v4.6.2'
-        - 'apify/actions@v1.7.0'
+        - 'actions/setup-node@v7.2.0'
+        - 'actions/upload-artifact@v7.0.2'
+        - 'apify/actions@v1.12.0'
     '.github/workflows/docs.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/configure-pages@v6.0.0'
         - 'actions/deploy-pages@v5.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
         - 'actions/upload-pages-artifact@v5.0.0'
-        - 'apify/actions@v1.7.0'
+        - 'apify/actions@v1.12.0'
     '.github/workflows/lychee.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
-        - 'apify/actions@v1.7.0'
+        - 'actions/setup-node@v7.2.0'
+        - 'apify/actions@v1.12.0'
         - 'lycheeverse/lychee-action@v2.9.0'
     '.github/workflows/openapi-ci.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/download-artifact@v8.0.2'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
         - 'actions/upload-artifact@v7.0.2'
-        - 'apify/actions@v1.7.0'
+        - 'apify/actions@v1.12.0'
     '.github/workflows/openapi-spec-review.yaml': []
     '.github/workflows/pr-previews-trigger.yaml': []
     '.github/workflows/pr-previews.yaml':
         - 'actions/upload-artifact@v7.0.2'
     '.github/workflows/publish-to-npm.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
-        - 'apify/actions@v1.7.0'
+        - 'actions/setup-node@v7.2.0'
+        - 'apify/actions@v1.12.0'
         - 'tj-actions/changed-files@v47.0.6'
     '.github/workflows/request-tw-review.yaml': []
     '.github/workflows/spell-check.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'crate-ci/typos@v1.52.2'
+        - 'crate-ci/typos@v1.53.0'
     '.github/workflows/staleness-check.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
     '.github/workflows/test-academy.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
-        - 'apify/actions@v1.7.0'
+        - 'actions/setup-node@v7.2.0'
+        - 'apify/actions@v1.12.0'
         - 'astral-sh/setup-uv@v9.0.0'
     '.github/workflows/test.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
-        - 'apify/actions@v1.7.0'
+        - 'actions/setup-node@v7.2.0'
+        - 'apify/actions@v1.12.0'
         - 'tj-actions/changed-files@v47.0.6'
     '.github/workflows/vale.yaml':
         - 'actions/checkout@v7.0.1'
@@ -102,19 +102,14 @@ dependencies:
         commit: 'sha1-ed597411d8f924073f98dfc5c65a23a2325f34cd'
         owner_id: 44036562
         repo_id: 205262760
-    'actions/setup-node@v7.1.0':
-        ref: 'v7.1.0'
-        commit: 'sha1-949feb2413d6458794dcd2491c4babbbce0c15c1'
+    'actions/setup-node@v7.2.0':
+        ref: 'v7.2.0'
+        commit: 'sha1-8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
         owner_id: 44036562
         repo_id: 189476904
     'actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f':
         ref: 'v7.0.0'
         commit: 'sha1-bbbca2ddaa5d8feaa63e36b76fdaad77386f024f'
-        owner_id: 44036562
-        repo_id: 192625955
-    'actions/upload-artifact@v4.6.2':
-        ref: 'v4.6.2'
-        commit: 'sha1-ea165f8d65b6e75b540449e92b4886f43607fa02'
         owner_id: 44036562
         repo_id: 192625955
     'actions/upload-artifact@v7.0.2':
@@ -134,9 +129,9 @@ dependencies:
         commit: 'sha1-48f256284bd46cdaab1048c3721360e808335d50'
         owner_id: 4038316
         repo_id: 220418983
-    'apify/actions@v1.7.0':
-        ref: 'v1.7.0'
-        commit: 'sha1-48ab27d3d0de7744c20dd783b83245dfae2cddfd'
+    'apify/actions@v1.12.0':
+        ref: 'v1.12.0'
+        commit: 'sha1-0420d0e97d34652f088bcdba1b904d66b449ab97'
         owner_id: 24586296
         repo_id: 1238646352
         uses:
@@ -157,9 +152,9 @@ dependencies:
         commit: 'sha1-512fc24f32f44ab01972217aaaf3dc86ec234d53'
         owner_id: 36412122
         repo_id: 181782286
-    'crate-ci/typos@v1.52.2':
-        ref: 'v1.52.2'
-        commit: 'sha1-276087d9a4f06398b3e04825487805e2d7375888'
+    'crate-ci/typos@v1.53.0':
+        ref: 'v1.53.0'
+        commit: 'sha1-530a344fe896d73d3051f14d9985d10463c95fba'
         owner_id: 36412122
         repo_id: 181782286
     'lycheeverse/lychee-action@v2.9.0':

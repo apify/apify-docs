@@ -174,13 +174,6 @@ The [Actor ideas](https://apify.com/ideas) page is where you can find inspiratio
 
 1. _Monitor and optimize_: Track your Actor's performance and user feedback. Make improvements to keep your Actor current.
 
-<!-- #### Multiple developers for one idea
-
-Apify Store can host multiple Actors with similar functions. However, the "first come, first served" rule applies - the first developer to claim an idea receives the **Completed** tag and a link from the Actor ideas page.
-
-Competition motivates developers to improve the code. You can still build the Actor, but differentiate with a unique set of features. -->
-
-
 ### Submit your own ideas
 
 You can submit your own Actor ideas through [this form](https://apify.com/ideas?modal=ACTOR_IDEA). Please provide clear details about what the tool should do and how it should work.
