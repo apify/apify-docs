@@ -8,14 +8,12 @@ slug: /integrations/replit
 import ThirdPartyDisclaimer from '@site/sources/_partials/_third-party-integration.mdx';
 import { CreateApiTokenLink } from '@site/src/components/ApiToken';
 
-[Replit](https://replit.com) is a browser-based platform where Replit Agent builds and deploys apps from a prompt. The Apify connector, built and maintained by Replit, stores your Apify API token and lets those apps call the Apify API, so an app can run [Actors](https://apify.com/store) and display the results.
+[Replit](https://replit.com) is a browser-based platform where Replit Agent builds and deploys apps from a prompt. The Apify connector, built and maintained by Replit, stores your Apify API token and lets those apps call the Apify API, so an app can run [Actors](https://apify.com/store), ready-made tools that scrape websites and automate tasks, and display the results.
 
 Once you connect Apify, your apps can:
 
-- Run Actors to scrape websites and automate browser workflows.
-- Track an Actor run until it finishes.
-- Read results from [datasets](/storage/dataset) and [key-value stores](/storage/key-value-store).
-- List recent Actor runs and their datasets.
+- Run Actors to scrape websites and automate browser tasks.
+- Show the results in the app, and check past runs.
 
 <ThirdPartyDisclaimer />
 
@@ -37,11 +35,11 @@ The connection belongs to your Replit account, not to a single app, so you add i
 
 You can also add the connection from inside an app: open **Connectors** in the Project Editor sidebar, select **Add new integration**, and search for `Apify`.
 
-In a team workspace, you can share the connection with the other members. Everyone who uses a shared connection runs Actors with the same token, so all usage lands on one Apify account.
+In a team workspace, you can share the connection with the other members. Everyone who uses a shared connection runs Actors with the same token.
 
 ## Build a feature that runs an Actor
 
-Describe the feature to Replit Agent and name the Actor you want to run. Agent uses the connection to generate the API calls, the state handling, and the UI that renders the dataset.
+Describe the feature to Replit Agent and name the Actor you want to run. Replit Agent writes the code that runs the Actor and shows its results in your app.
 
 Actors that pair well with a Replit app include:
 
@@ -64,16 +62,12 @@ Runs started through the connector bill against your Apify plan, and the cost of
 
 ## Handle long-running Actor runs
 
-Actor runs take anywhere from seconds to minutes, and the Apify API rate-limits both run creation and dataset reads. That shapes how you prompt.
-
-For a long run, ask Replit Agent to start the run, poll the run status at a slow interval until it finishes, and only then read the dataset. For a short job, [Run Actor synchronously and get dataset items](/api/v2/actor-run-sync-get-dataset-items-post) starts the run and returns the dataset in one call. The run has to finish within 300 seconds, or the endpoint returns `408 Request Timeout`.
+Actor runs can take minutes. For a long run, ask Replit Agent to start the run and check its status at a slow interval until it finishes, then show the results. For a quick job, ask it to use the [endpoint that runs the Actor and returns results in one call](/api/v2/actor-run-sync-get-dataset-items-post), which works for runs under 5 minutes.
 
 ## Limitations
 
-Two constraints are worth knowing before you design around the connector:
-
 - Tokens aren't rotated automatically. When you [rotate a token](/account/api-tokens#rotation) in Apify Console, reconnect Apify in Replit with the new one. Requests fail until you do.
-- Per-end-user Apify login isn't supported. Each connection represents a single Apify account, shared across every app that uses it, so all usage lands on that one account.
+- Your app's users can't sign in with their own Apify accounts. Every run uses your token, and your Apify account pays for it.
 
 ## Manage the connection
 
@@ -90,7 +84,7 @@ Most problems come down to the token, the connection, or Apify's rate limits.
 ### Authentication errors
 
 - _Check the token is still valid_ - If the token [expired](/account/api-tokens#expiration), or you deleted or rotated it in Apify Console, the connection keeps sending the old one. Create a new token and reconnect Apify in Replit with it.
-- _Check the token's permissions_ - A token with [limited permissions](/account/api-tokens/limited-permissions) can't reach an Actor or storage outside its scope. Use a token that covers what the app runs and reads.
+- _Check the token's permissions_ - A token with [limited permissions](/account/api-tokens/limited-permissions) can't run Actors or read results it doesn't have access to. Use a token that covers what the app runs and reads.
 
 ### Rate-limited requests
 
@@ -105,7 +99,7 @@ Most problems come down to the token, the connection, or Apify's rate limits.
 ### Actor run failures
 
 - _Check the run logs_ - Open the run in [Apify Console](https://console.apify.com/) to see why it failed.
-- _Check the Actor's input_ - An Actor rejects a run when required input is missing or malformed. Compare what the app sends against the Actor's input schema in Apify Store.
+- _Check the Actor's input_ - An Actor rejects a run when required input is missing or malformed. Compare what the app sends against the Actor's **Input** tab in Apify Console.
 
 ## Resources
 
