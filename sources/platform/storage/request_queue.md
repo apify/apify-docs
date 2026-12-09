@@ -15,7 +15,7 @@ A request queue supports breadth-first and depth-first crawling and custom data 
 
 :::info Retention period
 
-Named request queues are retained indefinitely. Unnamed request queues expire after 7 days unless otherwise specified. [Learn more](/storage#data-retention)
+Named request queues are retained indefinitely. Unnamed request queues are deleted when your plan's retention period ends. [Learn more](/storage#data-retention)
 
 :::
 
@@ -44,7 +44,7 @@ To view a queue's [API endpoints](/api/v2/storage-request-queues), select **API*
 
 The [Apify API](/api/v2/storage-request-queues) gives you programmatic access to your request queues using [HTTP requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods).
 
-If you are accessing your request queues using the `username~store-name` [store ID format](./index.md), you will need to use your secret API token. You can find your user ID and [create an API token](/integrations/api#create-api-token) on the [API & Integrations](https://console.apify.com/settings/integrations) page of your Apify account.
+If you are accessing your request queues using the `username~store-name` [store ID format](./index.md), you will need to use your secret API token. You can find your user ID and [create an API token](/account/api-tokens#create-api-token) on the [API & Integrations](https://console.apify.com/settings/integrations) page of your Apify account.
 
 :::tip Pass tokens in the Authorization header
 

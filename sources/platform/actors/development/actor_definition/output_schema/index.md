@@ -10,7 +10,7 @@ The Actor output schema builds upon the schemas for the [dataset](/storage/datas
 
 ## Why output schema matters
 
-To [publish your Actor to Apify Store](/actors/publishing/publish), an output schema is required. It's also essential for:
+To [publish your Actor](/actors/publishing/publish), an output schema is required. It's also essential for:
 
 - AI agent integration. When agents use Actors through the MCP server or API, they need to know what results to expect. Without output schema, agents cannot effectively chain Actors or process results.
 - User experience. Clear output definitions help users understand what data they will receive before running an Actor.

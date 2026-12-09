@@ -100,7 +100,7 @@ if __name__ == '__main__':
 For more examples connecting to Apify Proxy from the SDKs and other libraries:
 
 * [Datacenter proxy](./datacenter_proxy.md#examples)
-* [Residential proxy](./residential_proxy.md#connecting-to-residential-proxy)
+* [Residential proxy](./residential_proxy.md#connect-to-residential-proxy)
 * [Google SERP proxy](./google_serp_proxy.md#examples)
 * [Unblocker](./unblocker.md#connect-to-unblocker)
 * [Apify SDK JavaScript](/sdk/js/docs/guides/proxy-management)
@@ -237,7 +237,7 @@ Use [sessions](#sessions) to control how you rotate IP addresses. See the guide 
 
 Sessions allow you to use the same IP address for multiple connections. When you need to keep a session (for example, to stay logged in to a website), keep the same proxy, and so the same IP address. Switching the IP address, by contrast, helps you avoid being blocked.
 
-To set a new session, pass the `session` parameter in your [username](#username-parameters) field when connecting to a proxy. This will serve as the session's ID and an IP address will be assigned to it. To [use that IP address in other requests](/proxy/datacenter-proxy#connecting-to-datacenter-proxies), pass that same session ID in the username field.
+To set a new session, pass the `session` parameter in your [username](#username-parameters) field when connecting to a proxy. This will serve as the session's ID and an IP address will be assigned to it. To [use that IP address in other requests](/proxy/datacenter-proxy#connect-to-datacenter-proxies), pass that same session ID in the username field.
 
 We recommend the [SessionPool](https://crawlee.dev/api/core/class/SessionPool) abstraction for managing sessions. The created session will then store information such as cookies and can be used to generate [browser fingerprints](/academy/anti-scraping/mitigation/generating-fingerprints). You can also assign custom user data such as authorization tokens and specific headers.
 Sessions are available for [datacenter](./datacenter_proxy.md) and [residential](./residential_proxy.md#session-persistence) proxies. For datacenter proxies, a session persists for **26 hours**. For residential proxies, it persists for around **30 minutes**. Google SERP proxies do not support sessions.

@@ -16,7 +16,7 @@ jobs:
             -   name: Use Node.js 24
                 uses: actions/setup-node@v7.1.0
                 with:
-                    node-version: 24
+                    node-version: 26
                     check-latest: true
 
             -   uses: apify/actions/pnpm-install@v1.7.0
@@ -79,7 +79,7 @@ jobs:
                         extra_args=("$@")
                         actual=$(curl -s -D - -o "$body_sink" "${retry_opts[@]}" "${extra_args[@]}" "$url" | grep -i "^$header" | tr -d '\r' | tail -1 || true)
                         echo "→ $url → $actual"
-                        echo "$actual" | grep -q "$expected" || (echo "❌ Expected '$expected' in '$header' for $url" && exit 1)
+                        grep -q "$expected" <<< "$actual" || (echo "❌ Expected '$expected' in '$header' for $url" && exit 1)
                     }
 
                     function assert_status() {
@@ -117,7 +117,7 @@ jobs:
                         extra_args=("$@")
                         actual=$(curl -s -L -o "$body_sink" -w "%{content_type}" "${retry_opts[@]}" "${extra_args[@]}" "$url")
                         echo "→ $url → final Content-Type: $actual"
-                        echo "$actual" | grep -q "$expected" || (echo "❌ Expected '$expected' in final Content-Type for $url, got '$actual'" && exit 1)
+                        grep -q "$expected" <<< "$actual" || (echo "❌ Expected '$expected' in final Content-Type for $url, got '$actual'" && exit 1)
                     }
 
                     # Asserts that the HTML at $url contains a
@@ -149,6 +149,24 @@ jobs:
                     # Literal backslash (simulates CDN pre-decoding %5C before forwarding)
                     assert_no_redirect "http://localhost:8080" --request-target '/\evil.com/'
                     assert_no_redirect "http://localhost:8080" --request-target '///\evil.com/'
+                    # Server-level rewrites run before location matching, so the
+                    # /platform catch-all must not copy a backslash into Location
+                    assert_no_redirect "http://localhost:8080/platform/%5C%5Cevil.com/path"
+                    assert_no_redirect "http://localhost:8080/platform/%5Cevil.com"
+                    assert_no_redirect "http://localhost:8080" --request-target '/platform/\\evil.com/path'
+                    # The /platform catch-all must still redirect normal URLs
+                    assert_status "http://localhost:8080/platform/actors" "301"
+
+                    echo "🧪 Checking the redirect guard..."
+                    # GitHub Pages answers a directory URL without a trailing slash
+                    # with a redirect to apify.github.io. The guard turns it into a 404.
+                    assert_status "http://localhost:8080/sdk/js/assets" "404"
+                    # Same-site redirects pass through the guard with their status and query string
+                    assert_header "http://localhost:8080/platform/actors?a=1" "Location" "/actors?a=1"
+                    assert_status "http://localhost:8080/sdk/js/sdk/js/docs/overview" "301"
+                    # Off-site redirects work only for hosts allow-listed in nginx.conf
+                    assert_header "http://localhost:8080/platform/integrations/chatgpt-plugin" "Location" "https://blog.apify.com/add-custom-actions-to-your-gpts/"
+                    assert_header "http://localhost:8080/academy/switching-to-typescript?a=1" "Location" "https://apify.com/templates/categories/typescript?a=1"
                     # Normal trailing-slash redirect must still work
                     assert_status "http://localhost:8080/proxy/datacenter-proxy/" "302"
 
@@ -248,6 +266,11 @@ jobs:
                     assert_header "http://localhost:8080/platform/actors/running/standby.md" "Location" "^Location: http://[^/]*/actors/running/server-actors[.]md$"
                     assert_header "http://localhost:8080/actors/development/programming-interface/standby" "Location" "^Location: http://[^/]*/actors/development/programming-interface/server-actors$"
 
+                    echo "🧪 Checking removed legacy JS course redirects..."
+                    assert_header "http://localhost:8080/academy/scraping-basics-javascript/legacy" "Location" "^Location: http://[^/]*/academy/scraping-basics-javascript$"
+                    assert_header "http://localhost:8080/academy/scraping-basics-javascript/legacy/data-extraction/save-to-csv.md" "Location" "^Location: http://[^/]*/academy/scraping-basics-javascript/saving-data[.]md$"
+                    assert_header "http://localhost:8080/academy/web-scraping-for-beginners/challenge" "Location" "^Location: http://[^/]*/academy/expert-scraping-with-apify$"
+
                     echo "✅ All Nginx header checks passed."
 
             -   name: Verify per-page .md navigation headers
@@ -277,7 +300,7 @@ jobs:
             -   name: Use Node.js 24
                 uses: actions/setup-node@v7.1.0
                 with:
-                    node-version: 24
+                    node-version: 26
                     check-latest: true
 
             -   uses: apify/actions/pnpm-install@v1.7.0
@@ -302,7 +325,7 @@ jobs:
             -   name: Use Node.js 24
                 uses: actions/setup-node@v7.1.0
                 with:
-                    node-version: 24
+                    node-version: 26
                     check-latest: true
 
             -   uses: apify/actions/pnpm-install@v1.7.0
