@@ -27,7 +27,7 @@ Before you connect the two platforms, you need:
 
 ## Connect Apify to Replit
 
-The connection is set at the workspace level, so you add it once and every app in the workspace can use it.
+You add the connection once at the workspace level, and every app in the workspace can use it.
 
 1. In Replit, go to [**Settings > Integrations**](https://replit.com/settings/integrations) and open **All integrations**.
 1. Search for `Apify` and open its card.
