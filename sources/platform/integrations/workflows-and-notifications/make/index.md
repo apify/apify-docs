@@ -8,7 +8,7 @@ slug: /integrations/make
 import ThirdPartyDisclaimer from '@site/sources/_partials/_third-party-integration.mdx';
 import { GetApiTokenHint } from '@site/src/components/ApiToken';
 
-[Make](https://www.make.com/) _(formerly Integromat)_ allows you to create scenarios where you can integrate various services (modules) to automate and centralize jobs. Apify has its own module you can use to run Apify Actors, get notified about run statuses, and receive Actor results directly in your Make scenario.
+[Make](https://www.make.com/) _(formerly Integromat)_ allows you to create scenarios where you can integrate various services (modules) to automate and centralize jobs. Apify has its own module you can use to run Apify Actors, send requests to [Server Actors](/actors/running/server-actors), and get notified about run statuses. You can also receive Actor results directly in your Make scenario.
 
 <ThirdPartyDisclaimer />
 
@@ -123,6 +123,22 @@ In the "Spreadsheet ID" field, enter the ID of the target Google Sheets file, wh
 That’s it! Once the Actor run is complete, its data will be exported to the Google Sheets file.
 You can initiate the Actor run via Apify Console, a scheduler, or from another Make.com scenario.
 
+## Send a request to a Server Actor
+
+A [Server Actor](/actors/running/server-actors) answers HTTP requests in real time, like a web API. The **Send Server Actor request** module sends one request to a Server Actor and returns its response, without waiting for a run to start. To start a run, or for an Actor that isn't a Server Actor, use **Run an Actor** instead. For a Server Actor that's only a Model Context Protocol (MCP) server, use the **MCP Client** app in Make with the [MCP URL](/actors/running/server-actors#use-server-actors-as-mcp-servers) from the Actor's **Server** tab.
+
+1. Add the Apify module called **Send Server Actor request** to your scenario, and select your [Apify connection](#create-a-connection-to-apify).
+1. In **Actor search method**, choose where to find the Actor, then select or enter the **Actor**:
+    - **Select from Apify Store**: Pick from the 300 most popular Server Actors in Apify Store.
+    - **Select from recently used Actors**: Pick from your own Actors, including private ones, and other Actors you used.
+    - **Enter manually**: Enter the Actor's ID, `username/actor-name`, or Apify Store or Apify Console URL, or map it from an earlier module.
+1. In **Endpoint**, select one of the endpoints from the Actor's [web server schema](/actors/development/actor-definition/web-server-schema). If the Actor has no web server schema, or you need another path, choose **Custom path** and check the Actor's README for its endpoints. An Actor you entered manually has no **Endpoint** field, so go to the next step.
+1. Fill in the request. For an endpoint from the list, use the fields under **Path parameters**, **Query parameters**, and **Body**. For **Custom path**, or an Actor you entered manually, fill in **Method**, **Path**, **Query parameters**, and **Body (JSON)**.
+
+The module returns the response as **HTTP status**, **Content type**, **Response headers**, and **Response body**. It parses a JSON body into fields that later modules can map, and returns other text as a string.
+
+Apify waits up to 5 minutes for the Actor to respond. If the Actor returns an error status, the module fails and shows the Actor's own error message. It also fails on a binary response. It doesn't follow redirects, and returns a redirect as the response.
+
 ## Available modules and triggers
 
 ### Triggers
@@ -134,6 +150,7 @@ You can initiate the Actor run via Apify Console, a scheduler, or from another M
 
 - **Run a Task:** Runs a selected Actor task.
 - **Run an Actor:** Runs a selected Actor.
+- **Send Server Actor request:** Sends one request to a [Server Actor](/actors/running/server-actors) and returns its response.
 - **Scrape Single URL:** Runs a scraper for the website and returns its content as text, markdown and HTML.
 - **Make an API Call:** Makes an arbitrary authorized API call.
 
