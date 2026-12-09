@@ -8,7 +8,7 @@ slug: /integrations/n8n
 import ThirdPartyDisclaimer from '@site/sources/_partials/_third-party-integration.mdx';
 import { GetApiTokenHint } from '@site/src/components/ApiToken';
 
-[n8n](https://n8n.io/) is an open source, fair-code licensed tool for workflow automation. With the [Apify integration for n8n](https://github.com/apify/n8n-nodes-apify), you can connect Apify Actors and storage to hundreds of services You can run scrapers, extract data, and trigger workflows based on Actor or task events.
+[n8n](https://n8n.io/) is an open source, fair-code licensed tool for workflow automation. With the [Apify integration for n8n](https://github.com/apify/n8n-nodes-apify), you can connect Apify Actors and storage to hundreds of services. You can run scrapers, extract data, send requests to [Server Actors](/actors/running/server-actors), and trigger workflows based on Actor or task events.
 
 In this guide, you'll learn how to install the Apify node, set up authentication, and incorporate it into your n8n workflows as either a trigger or an action.
 
@@ -153,6 +153,32 @@ You can run Apify operations, retrieve the results, and use AI to process, analy
 
   ![Apify Node](../../images/n8n-ai-defined-param.png)
 
+## Use Apify node with Server Actors
+
+A [Server Actor](/actors/running/server-actors) answers HTTP requests in real time, like a web API. The **Send a Server Actor request** action sends one request to a Server Actor and returns its response in the same step, without starting an Actor run. It requires `@apify/n8n-nodes-apify` v0.10.0 or later.
+
+1. Create a workflow.
+1. Select **Add Node** and search for **Apify**.
+1. Select **Send a Server Actor request**.
+1. Configure it:
+    - **Actor**: choose a Server Actor from Apify Store. To use a Server Actor that isn't in Apify Store, such as your own private one, enter its URL or ID.
+    - **Endpoint**: choose an endpoint from the Actor's [web server schema](/actors/development/actor-definition/web-server-schema). If the Actor doesn't list its endpoints, or you need a path that isn't listed, choose **Custom Path**. Enter the **Method** and **Path**, and the **Query Parameters** and **Body** as JSON. The Actor's README describes its endpoints.
+    - **Parameters**: fill in the selected endpoint's fields. The node builds them from the web server schema.
+1. Add the nodes that process the response. The node returns the response's `status`, `contentType`, and `body`.
+1. Save and execute the workflow.
+
+Apify waits up to 5 minutes for the Actor to respond. The node parses JSON responses and returns other text responses as a string. It fails when the Actor responds with an error status or a binary response.
+
+:::caution The Actor may charge for each request
+
+The node sends each request once and never retries it. Keep **Retry On Fail** turned off in the node settings, because it would send a failed request again.
+
+:::
+
+When you use this action as an AI tool, choose the Actor and the endpoint in the node yourself. The AI model can fill in the endpoint's parameters, but not the Actor or the endpoint.
+
+If the Actor is a Model Context Protocol (MCP) server, use n8n's [MCP Client Tool](https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolmcp/) node with the Actor's [MCP URL](/actors/running/server-actors#use-server-actors-as-mcp-servers) instead. You can find the MCP URL in the Actor's **Server** tab. The MCP Client Tool node times out after 60 seconds by default, so raise the timeout for slow tools.
+
 ## Available Operations
 
 The Apify node provides a range of operations for managing Actors, tasks, runs, and storage. These can be used as actions in your workflows. For triggers, focus on event-based activations to start workflows automatically.
@@ -164,6 +190,7 @@ Run and manage Actors directly.
 - **Run an Actor**: Starts a specified Actor with customizable parameters
 - **Run an Actor and get dataset**: Starts an Actor and returns its dataset items once the run finishes
 - **Web Fetch**: Runs the [Web Fetch](https://apify.com/apify/web-fetch) Actor to fetch a single URL and return its content as Markdown, HTML, text, links, or raw. Requires `@apify/n8n-nodes-apify` v0.8.0 or later
+- **Send a Server Actor request**: Sends one HTTP request to a [Server Actor](/actors/running/server-actors) and returns its response, without starting a run. Requires `@apify/n8n-nodes-apify` v0.10.0 or later
 - **Get last run**: Retrieve metadata for the most recent run of an Actor
 
 ### Actor Tasks
