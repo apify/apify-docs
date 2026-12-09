@@ -66,7 +66,7 @@ Apify doesn't know which of your users started a run, so keep that mapping in yo
 
 ## Pass costs on to your users
 
-Apify bills all runs to your account. Before you offer an Actor to your users, check its [pricing model](/actors/store#pricing-models), because it decides which cost fields you get. To charge your users for what they use, read the cost of each finished run from the [Get run](/api/v2/actor-run-get) API response:
+Apify bills all runs to your account. Before you offer an Actor to your users, check its [pricing model](/actors/store#pricing-models), because it decides which cost fields you get. To charge your users for what they use, read the cost of each finished run from the response of the [Get Actor run](/api/v2/actor-run-get) endpoint:
 
 - `usageTotalUsd` is the final cost of the run in USD, with all discounts of your plan applied. It stays accurate even if your plan changes later. For pay-per-event Actors, it's the sum of the charged events, plus platform usage if the Actor charges it separately. For pay-per-usage Actors, it's the platform usage. The value can still change after the run finishes, while Apify accounts for the last charged events.
 - `eventUsage` breaks down the cost of a pay-per-event run by event type, which you can show to your users.

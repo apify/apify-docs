@@ -163,7 +163,7 @@ When you run an Actor with a scoped token in this mode, Apify will inject a toke
 This way you can be sure that Actors won't accidentally - or intentionally - access any data they shouldn't. However, Actors might not function properly if the scope is not sufficient.
 
 :::caution Server Actors limitation
-Restricted access mode is not supported for [Server Actors](/actors/running/server-actors). Requests to a Server Actor that use a scoped token set to restricted access fail with a `400` error.
+Restricted access mode isn't supported for [Server Actors](/actors/running/server-actors). Requests to a Server Actor that use a scoped token set to restricted access fail with a `400` error.
 :::
 
 :::tip Transitive restrictions

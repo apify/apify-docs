@@ -6,7 +6,7 @@ sidebar_position: 5.1
 slug: /actors/running/restricted-access
 ---
 
-When you run an Actor, Apify passes it an API token that acts on your behalf, so the Actor can call the [Apify API](/api/v2). What this token can access depends on the token you used to start the run and on the Actor's [permission level](/actors/running/permissions). If you start a full-permission Actor with your main API token, the Actor can access your whole account, including your other runs and their data. This guide shows how to run Actors you don't control with a [scoped token](/integrations/api#limited-permissions), so that each run can only access the resources it needs.
+This guide shows how to run Actors you don't control with a [scoped token](/integrations/api#limited-permissions), so that each run can only access the resources it needs. When you run an Actor, Apify passes it an API token that acts on your behalf, so the Actor can call the [Apify API](/api/v2). What this token can access depends on the token you used to start the run and on the Actor's [permission level](/actors/running/permissions). If you start a full-permission Actor with your main API token, the Actor can access your whole account, including your other runs and their data.
 
 ## Use cases
 
