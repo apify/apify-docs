@@ -18,7 +18,7 @@ jobs:
                     fetch-depth: 0  # The check reads commit history of each page
 
             -   name: Use Node.js 24
-                uses: actions/setup-node@v7.1.0
+                uses: actions/setup-node@v7.2.0
                 with:
                     node-version: 26
                     check-latest: true
