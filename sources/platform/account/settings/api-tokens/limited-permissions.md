@@ -86,8 +86,10 @@ Actors can't access data they shouldn't, by accident or on purpose. However, an 
 The restriction is transitive: if the Actor runs another Actor, that Actor's access is restricted as well.
 
 :::caution Server Actors limitation
-[Server Actors](/actors/running/server-actors) don't support restricted access mode. You can send requests to a Server Actor with a scoped token configured for restricted access, but Apify doesn't guarantee that it works.
+[Server Actors](/actors/running/server-actors) don't support restricted access mode. Requests to a Server Actor that use a scoped token set to restricted access fail with a `400` error.
 :::
+
+To run Actors you don't control, such as Actors your users pick from Apify Store, see [Run Actors with restricted access](/actors/running/restricted-access).
 
 ### Default run storages
 
