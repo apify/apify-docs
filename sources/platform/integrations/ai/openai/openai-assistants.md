@@ -13,7 +13,7 @@ The OpenAI Assistants can access OpenAI knowledge base ([vector store](https://p
 Unlike Custom GPT, OpenAI Assistants are available via API, enabling integration with Apify to automatically update assistant data and deliver real-time information, improving the quality of answers.
 
 In this tutorial, we’ll start by demonstrating how to create an assistant and integrate real-time data using function calling with the [RAG Web Browser](https://apify.com/apify/rag-web-browser).
-Next, we’ll show how to save data from Apify Actors into the OpenAI Vector Store for easy retrieval through [file-search](https://platform.openai.com/docs/assistants/tools/file-search).
+Next, we’ll show how to save data from Apify Actors into the OpenAI Vector Store for easy retrieval through [file-search](https://developers.openai.com/api/docs/guides/tools-file-search).
 
 <ThirdPartyDisclaimer />
 
@@ -245,7 +245,7 @@ for m in client.beta.threads.messages.list(thread_id=run.thread_id):
 
 ## Save data into OpenAI Vector Store and use it in the assistant
 
-To provide real-time or proprietary data, OpenAI Assistants can access the [OpenAI Vector Store](https://platform.openai.com/docs/assistants/tools/file-search/vector-stores) to retrieve information for their answers.
+To provide real-time or proprietary data, OpenAI Assistants can access the [OpenAI Vector Store](https://developers.openai.com/api/docs/guides/tools-file-search) to retrieve information for their answers.
 With the [Apify OpenAI Vector Store Integration](https://apify.com/jiri.spilka/openai-vector-store-integration), data saving and updating the OpenAI Vector Store can be fully automated.
 The following image illustrates the Apify-OpenAI Vector Store integration:
 

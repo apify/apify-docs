@@ -96,7 +96,7 @@ Install the matching extra, set the provider's API key, and create a `model` ins
 
 ### Amazon Bedrock
 
-Bedrock is the default provider and ships with the base `strands-agents` install. Configure your AWS credentials with `aws configure` or environment variables before running your agent. See the [Bedrock provider docs](https://strandsagents.com/docs/user-guide/concepts/model-providers/amazon-bedrock/) for the full configuration reference.
+Bedrock is the default provider and ships with the base `strands-agents` install. Configure your AWS credentials with `aws configure` or environment variables before running your agent. See the [Bedrock provider docs](https://strandsagents.com/docs/user-guide/sdk/model-providers/amazon-bedrock/) for the full configuration reference.
 
 ```python
 from strands.models import BedrockModel
@@ -106,7 +106,7 @@ model = BedrockModel(model_id="global.anthropic.claude-sonnet-4-6", region_name=
 
 ### OpenAI
 
-See the [OpenAI provider docs](https://strandsagents.com/docs/user-guide/concepts/model-providers/openai/) for the full configuration reference.
+See the [OpenAI provider docs](https://strandsagents.com/docs/user-guide/sdk/model-providers/openai/) for the full configuration reference.
 
 ```bash
 pip install 'strands-agents[openai]'
@@ -125,7 +125,7 @@ model = OpenAIModel(
 
 ### Anthropic
 
-See the [Anthropic provider docs](https://strandsagents.com/docs/user-guide/concepts/model-providers/anthropic/) for the full configuration reference.
+See the [Anthropic provider docs](https://strandsagents.com/docs/user-guide/sdk/model-providers/anthropic/) for the full configuration reference.
 
 ```bash
 pip install 'strands-agents[anthropic]'
@@ -145,7 +145,7 @@ model = AnthropicModel(
 
 ### Ollama (local)
 
-No API key required. See the [Ollama provider docs](https://strandsagents.com/docs/user-guide/concepts/model-providers/ollama/) for the full configuration reference.
+No API key required. See the [Ollama provider docs](https://strandsagents.com/docs/user-guide/sdk/model-providers/ollama/) for the full configuration reference.
 
 ```bash
 pip install 'strands-agents[ollama]'
@@ -160,7 +160,7 @@ model = OllamaModel(host="http://localhost:11434", model_id="qwen3.5")
 
 :::tip Other providers
 
-Strands also supports Google Gemini, LiteLLM, and LMStudio. See the [Strands model providers documentation](https://strandsagents.com/docs/user-guide/concepts/model-providers/) for the full list.
+Strands also supports Google Gemini, LiteLLM, and LMStudio. See the [Strands model providers documentation](https://strandsagents.com/docs/user-guide/sdk/model-providers/) for the full list.
 
 :::
 
