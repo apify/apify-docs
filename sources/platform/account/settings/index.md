@@ -104,7 +104,7 @@ Click **Delete** on the connector card. The connector is removed immediately and
 
 ## Organizations
 
-The **Organizations** tab is where you can view your accounts' current organizations, create new organizations, or convert your user account into an organization account. For more information on how to set up an organization, check out this [article](https://help.apify.com/en/articles/8698948-how-to-set-up-an-organization-account).
+The **Organizations** tab is where you can view your accounts' current organizations, create new organizations, or convert your user account into an organization account. For more information on how to set up an organization, see [Organization account](/account/collaboration/organization).
 
 ## Notifications
 
