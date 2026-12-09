@@ -149,12 +149,6 @@ A [Server Actor](/actors/running/server-actors) answers HTTP requests in real ti
 
 Apify waits up to 5 minutes for the Actor to respond. The node parses JSON responses and returns other text responses as a string. It doesn't follow redirects, and it fails when the Actor responds with an error status or a binary response.
 
-:::caution The Actor may charge for each request
-
-The node sends each request once and never retries it. Keep **Retry On Fail** turned off in the node settings, because it would send a failed request again.
-
-:::
-
 If the Actor is a Model Context Protocol (MCP) server, use n8n's [MCP Client](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.mcpclient/) node with the Actor's [MCP URL](/actors/running/server-actors#use-server-actors-as-mcp-servers) instead. For an **AI Agent** node, use the [MCP Client Tool](https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolmcp/) node. You can find the MCP URL in the Actor's **Server** tab. Both nodes time out after 60 seconds by default, so raise the timeout for slow tools.
 
 ## Use Apify node as an AI tool
