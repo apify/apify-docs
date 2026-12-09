@@ -130,6 +130,31 @@ Actions allow you to perform operations like running an Actor within a workflow.
 1. Save and execute the workflow
     ![Apify Node](../../images/n8n-workflow-example.webp)
 
+### Send a request to a Server Actor
+
+A [Server Actor](/actors/running/server-actors) answers HTTP requests in real time, like a web API. The **Send a Server Actor request** action sends one request to a Server Actor and returns its response in the same step, without starting an Actor run. It requires `@apify/n8n-nodes-apify` v0.10.0 or later.
+
+1. Create a workflow.
+1. Select **Add Node** and search for **Apify**.
+1. Select **Send a Server Actor request**.
+1. Configure it:
+    - **Actor**: choose a Server Actor from Apify Store. To use a Server Actor that isn't in Apify Store, such as your own private one, enter its URL or ID.
+    - **Endpoint**: choose an endpoint from the Actor's [web server schema](/actors/development/actor-definition/web-server-schema). If the Actor doesn't list its endpoints, or you need a path that isn't listed, choose **Custom Path**. Enter the **Method** and **Path**, and the **Query Parameters** and **Body** as JSON. The Actor's README describes its endpoints.
+    - **Parameters**: fill in the selected endpoint's fields. The node builds them from the web server schema.
+1. Add the nodes that process the response. The node returns the response's `status`, `contentType`, and `body`.
+1. Save and execute the workflow.
+    <!-- TODO screenshot: n8n-send-server-actor-request.webp. Node details view after a run: Actor = Web Fetch, its GET / endpoint selected, Parameters filled in, and the output panel showing status, contentType, and body. Light theme, #F86606 borders on Endpoint and Parameters, personal data blurred. Alt text: "Send a Server Actor request node with the Web Fetch Actor, its GET / endpoint, and the response in the output panel". -->
+
+Apify waits up to 5 minutes for the Actor to respond. The node parses JSON responses and returns other text responses as a string. It fails when the Actor responds with an error status or a binary response.
+
+:::caution The Actor may charge for each request
+
+The node sends each request once and never retries it. Keep **Retry On Fail** turned off in the node settings, because it would send a failed request again.
+
+:::
+
+If the Actor is a Model Context Protocol (MCP) server, use n8n's [MCP Client](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.mcpclient/) node with the Actor's [MCP URL](/actors/running/server-actors#use-server-actors-as-mcp-servers) instead. For an **AI Agent** node, use the [MCP Client Tool](https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolmcp/) node. You can find the MCP URL in the Actor's **Server** tab. Both nodes time out after 60 seconds by default, so raise the timeout for slow tools.
+
 ## Use Apify node as an AI tool
 
 You can run Apify operations, retrieve the results, and use AI to process, analyze, and summarize the data, or generate insights and recommendations.
@@ -153,31 +178,7 @@ You can run Apify operations, retrieve the results, and use AI to process, analy
 
   ![Apify Node](../../images/n8n-ai-defined-param.png)
 
-## Use Apify node with Server Actors
-
-A [Server Actor](/actors/running/server-actors) answers HTTP requests in real time, like a web API. The **Send a Server Actor request** action sends one request to a Server Actor and returns its response in the same step, without starting an Actor run. It requires `@apify/n8n-nodes-apify` v0.10.0 or later.
-
-1. Create a workflow.
-1. Select **Add Node** and search for **Apify**.
-1. Select **Send a Server Actor request**.
-1. Configure it:
-    - **Actor**: choose a Server Actor from Apify Store. To use a Server Actor that isn't in Apify Store, such as your own private one, enter its URL or ID.
-    - **Endpoint**: choose an endpoint from the Actor's [web server schema](/actors/development/actor-definition/web-server-schema). If the Actor doesn't list its endpoints, or you need a path that isn't listed, choose **Custom Path**. Enter the **Method** and **Path**, and the **Query Parameters** and **Body** as JSON. The Actor's README describes its endpoints.
-    - **Parameters**: fill in the selected endpoint's fields. The node builds them from the web server schema.
-1. Add the nodes that process the response. The node returns the response's `status`, `contentType`, and `body`.
-1. Save and execute the workflow.
-
-Apify waits up to 5 minutes for the Actor to respond. The node parses JSON responses and returns other text responses as a string. It fails when the Actor responds with an error status or a binary response.
-
-:::caution The Actor may charge for each request
-
-The node sends each request once and never retries it. Keep **Retry On Fail** turned off in the node settings, because it would send a failed request again.
-
-:::
-
-When you use this action as an AI tool, choose the Actor and the endpoint in the node yourself. The AI model can fill in the endpoint's parameters, but not the Actor or the endpoint.
-
-If the Actor is a Model Context Protocol (MCP) server, use n8n's [MCP Client Tool](https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolmcp/) node with the Actor's [MCP URL](/actors/running/server-actors#use-server-actors-as-mcp-servers) instead. You can find the MCP URL in the Actor's **Server** tab. The MCP Client Tool node times out after 60 seconds by default, so raise the timeout for slow tools.
+The AI model can't fill in every field. In [Send a Server Actor request](#send-a-request-to-a-server-actor), choose the Actor and the endpoint in the node yourself, and let the AI model fill in the endpoint's parameters.
 
 ## Available Operations
 
