@@ -95,11 +95,17 @@ Add the **Run Actor task** tool to your workflow and enter the **Task ID** you w
 
 ![Run Actor Task Node](../images/dify-task-input.png)  
 
-#### Scrape Single URL  
+#### Web Fetch
 
-Add the **Scrape Single URL** tool and enter the **URL** to scrape (for example, `https://docs.apify.com/`). Select the **Crawler type**, use **Raw HTTP** for faster execution within Dify's timeout limits. Add an **Output** node and map its output variable to the result.  
+Add the **Web Fetch** tool to fetch a single web page, PDF, or file with the [Web Fetch](https://apify.com/apify/web-fetch) Actor. Configure it with the following parameters:
 
-![Scrape Single URL Node](../images/dify-scrape-input.png)  
+- **URL**: The URL to fetch (for example, `https://docs.apify.com/`)
+- **Formats**: A comma-separated list of formats to return: `markdown`, `html`, `text`, `links`, or `raw` (for example, `markdown,links`). Leave it empty to let Web Fetch choose a format based on the content type
+- **Headers**: _(Optional)_ Custom HTTP headers to send to the target URL, as a JSON object (for example, `{"Accept-Language": "fr-FR"}`)
+
+Add an **Output** node and map its output variable to the result. A page that responds with an error status, such as 404, still comes back as a result, so check `fetch.httpStatusCode`.
+
+The **Scrape Single URL** tool is deprecated. Existing workflows that use it keep working, but use **Web Fetch** for new ones.
 
 #### Get Dataset Items
 
