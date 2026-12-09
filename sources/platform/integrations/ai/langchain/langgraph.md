@@ -218,11 +218,11 @@ from langchain_apify import ApifyActorsTool
 from langchain_openai import ChatOpenAI
 
 llm = ChatOpenAI(model="gpt-6-luna")
-trends = ApifyActorsTool("apify/google-trends-scraper", handle_tool_error=True)
+trends = ApifyActorsTool("apify/google-trends-scraper")
 agent_executor = create_agent(llm, [trends])
 ```
 
-When the Actor run doesn't succeed, `ApifyActorsTool` raises a `ToolException`. With `handle_tool_error=True`, the agent gets the error as the tool result and can decide what to do next. Without it, the exception stops the agent.
+When the Actor run doesn't succeed, the agent gets the error as the tool result and can decide what to do next.
 
 ## Resources
 

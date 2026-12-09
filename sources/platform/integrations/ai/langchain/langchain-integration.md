@@ -398,13 +398,11 @@ result = tool.invoke({"run_input": {"searchTerms": ["web scraping", "data extrac
 
 The tool returns the Actor's dataset items as JSON between [untrusted content markers](#work-with-untrusted-content-markers), with the Actor ID as the source. Pass `mark_output_untrusted=False` to get the items as a Python list instead.
 
-If the Actor run doesn't succeed, `ApifyActorsTool` raises a `ToolException`, which stops an agent. To return the error to the agent as the tool result instead, so it can retry or try another approach, set LangChain's `handle_tool_error`:
+If the Actor run doesn't succeed or the Apify API returns an error, `ApifyActorsTool` returns the error message as the tool result, like the dedicated tools, so an agent can retry or try another approach. When you call the tool directly, check for that message, or raise a `ToolException` instead by setting LangChain's `handle_tool_error` to `False`:
 
 ```python
-tool = ApifyActorsTool("apify/google-trends-scraper", handle_tool_error=True)
+tool = ApifyActorsTool("apify/google-trends-scraper", handle_tool_error=False)
 ```
-
-The dedicated tools always return a failed run to the agent as the tool result, so they don't need this setting.
 
 ## Next steps
 
