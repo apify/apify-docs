@@ -128,19 +128,18 @@ Run `/mcp`, select the **apify** server, and choose **Authenticate** to re-trigg
 
 If the browser doesn't open automatically, copy the OAuth URL shown in the terminal and paste it into your browser manually.
 
-If you're running Droid in a headless environment (SSH, remote container), the MCP OAuth flow can't complete. You have two options:
+If you run Droid over SSH and the session can access the same system keyring, you can sign in to MCP locally first. If you can't complete MCP sign-in, you can still use the CLI and SDK skills:
 
-- Keep using MCP: authenticate locally first so the OAuth token is stored in your system keyring, then reconnect remotely.
-- Work without MCP: use the CLI and SDK skills instead, which authenticate through the Apify CLI:
+- For Actor development, actorization, or scraping with the Apify CLI, run `apify login`. In a headless environment, pass an [Apify API token](/integrations/api#create-api-token) instead:
 
   ```bash
-  apify login
+  apify login --token "<YOUR_API_TOKEN>"
   ```
 
-  In a non-interactive environment, pass an API token from [Apify Console > Settings > Integrations](https://console.apify.com/settings/integrations) instead:
+- For SDK integration with `apify-client`, set `APIFY_TOKEN` in the shell that runs your application. The application doesn't use your CLI login:
 
   ```bash
-  apify login -t <YOUR_API_TOKEN>
+  export APIFY_TOKEN="<YOUR_API_TOKEN>"
   ```
 
 ## Limitations
