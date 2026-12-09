@@ -120,7 +120,7 @@ Once you are happy with the test, you can publish the Zap. When it is turned on,
 > Fetches a web page, PDF, or other file and returns it as Markdown, HTML, plain text, links, or raw content.
 > It gets past bot protection, which makes it a good fit for large language model (LLM) workflows.
 
-The action calls the [Web Fetch](https://apify.com/apify/web-fetch) Actor. Under **Output formats**, set each format you want to **Yes**. Only Markdown defaults to **Yes**. The step fails when the website responds with an error status, such as 404. To return the error page and its status instead, set **Fail on error status** to **No**.
+The action calls the [Web Fetch](https://apify.com/apify/web-fetch) Actor. The step fails when the website responds with an error status, such as 404. To return the error page and its status instead, set **Fail on error status** to **No**.
 
 Web Fetch replaces the deprecated **Scrape Single URL** action, which no longer appears in the action list. Existing Zaps that use it keep working.
 
