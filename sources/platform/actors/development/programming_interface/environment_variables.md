@@ -110,18 +110,20 @@ The `apify env` commands of the [Apify CLI](/cli) manage the variables of the Ac
 | Command | Description |
 | --- | --- |
 | `apify env ls` | List the variables of the Actor version. Secret values stay hidden. |
-| `apify env set <name> [--secret]` | Create or update one variable. The value comes from a prompt or from standard input, never from an argument. |
+| `apify env set <name> [--plain]` | Create or update one variable. New variables are secret unless you pass `--plain`. To make an existing plain variable secret, pass `--secret`. The value comes from a prompt or from standard input, never from an argument. |
 | `apify env rm <name>` | Delete one variable. |
 | `apify env push` | Upload the variables from `.env`. Shows the changes and asks before it applies them. New variables are secret unless you pass `--plain`, keys with an empty value are skipped, and `--prune` also deletes variables that aren't in `.env`. |
 | `apify env pull` | Write the platform variables into `.env`. Secret variables get an empty value, or keep the value already in `.env`. |
 | `apify env diff` | Compare `.env` with the platform, and exit with code 1 when they differ. Use it in pre-commit hooks and CI. |
 
-To set a secret without putting its value in the command, let the CLI prompt for it, or pipe it to standard input:
+New variables are secret by default. To set one without putting its value in the command, let the CLI prompt for it, or pipe it to standard input:
 
 ```bash
-apify env set MYSQL_PASSWORD --secret
-printf '%s' "$MYSQL_PASSWORD" | apify env set MYSQL_PASSWORD --secret
+apify env set MYSQL_PASSWORD
+printf '%s' "$MYSQL_PASSWORD" | apify env set MYSQL_PASSWORD
 ```
+
+To create a plain variable, pass `--plain`.
 
 For all options, read the [environment variables guide](/cli/docs/vars) of the Apify CLI.
 
@@ -167,7 +169,7 @@ apify env push
 
 ### Secure environment variables
 
-For sensitive data such as API keys or passwords, mark the variable as secret: enable **Secret** in Apify Console, pass `--secret` to `apify env set`, or set `isSecret` with the `set-actor-env-var` MCP tool. Secret values are encrypted at rest and redacted from Actor run logs. They're write-only: once saved, Apify Console, the Apify API, the Apify CLI, and the Apify MCP server never return them.
+For sensitive data such as API keys or passwords, mark the variable as secret: enable **Secret** in Apify Console, or set `isSecret` with the `set-actor-env-var` MCP tool. In the Apify CLI, `apify env set` and `apify env push` create new variables as secret unless you pass `--plain`, and `apify env set --secret` turns an existing plain variable into a secret. Secret values are encrypted at rest and redacted from Actor run logs. They're write-only: once saved, Apify Console, the Apify API, the Apify CLI, and the Apify MCP server never return them.
 
 :::caution Visibility of environment variables in public Actors
 
