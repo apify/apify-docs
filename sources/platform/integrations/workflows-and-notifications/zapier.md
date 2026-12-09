@@ -9,7 +9,7 @@ import ThirdPartyDisclaimer from '@site/sources/_partials/_third-party-integrati
 
 With [Apify integration for Zapier](https://zapier.com/apps/apify/integrations), you can connect your Apify Actors to Slack, Trello, Google Sheets, Dropbox, Salesforce, and more.
 
-Your Zaps can run Actors and tasks, fetch a web page, search Apify Store, read datasets, read and write key-value store records, and look up or abort Actor runs. A Zap can also start whenever an Actor or a task run finishes.
+Zaps are automated workflows in Zapier. Your Zaps can run Actors and tasks, fetch a web page, search Apify Store, read datasets, read and write key-value store records, and look up or abort Actor runs. A Zap can also start whenever an Actor or a task run finishes.
 
 You can build Zaps in the Zap editor, or describe a workflow to an AI tool like Claude, ChatGPT, or Grok Build (formerly Cursor) and let it build the Zap for you. For the full list of operations, see [Triggers](#triggers), [Actions](#actions), and [Searches](#searches).
 
@@ -32,17 +32,17 @@ In the create Zap form, you can choose whether you want to use Apify as the trig
 
 Select **Trigger** and find Apify using the search box.
 
-![Apify Zapier Trigger 2](../images/zapier-trigger.png)
+![Zapier app search with Apify as the first result](../images/zapier-trigger.png)
 
 Then select which trigger you want to use.
 
-![Apify Zapier Trigger 2](../images/zapier-trigger-2.png)
+![Apify triggers in Zapier: Finished Actor Run and Finished Task Run](../images/zapier-trigger-2.png)
 
 ### Step 2: Create a connection to your Apify account
 
-Next, connect your Apify account.
+Now connect your Apify account.
 
-Next to **Connect to Apify**, select the **Select** button. Or you can select an account if you already have one connected.
+Next to **Connect to Apify**, use the **Select** button. If you already connected an account, select it instead.
 
 The connection configuration options open in a new tab in your browser.
 
@@ -56,25 +56,25 @@ Continue by selecting the **Allow Access** button.
 
 The connection is now created and the configuration form closes. You can continue with the Zap configuration and select the Actor you want to use as trigger.
 
-The last step is to test the connection. The **Test Trigger** button lets you test the trigger. The test should prefill data from existing Actor runs you have in Apify. If you don't have any runs, you can create one in Apify Console and then test the connection again.
+The last step is to test the connection. The **Test Trigger** button lets you test the trigger. The test should prefill data from existing Actor runs you have in Apify. If you don't have any runs, you can create one in [Apify Console](https://console.apify.com/) and then test the connection again.
 
 After a successful test, you can continue with the Zap configuration and set up the action for the Zap.
 
 ### Step 3: Set up your Apify action in Zapier
 
-You are able to use any action to follow your Apify trigger. For example, you can use Gmail to send an email about a finished Actor run.
+You can use any action to follow your Apify trigger. For example, you can use Gmail to send an email about a finished Actor run.
 
-This guide uses Apify as an action to start an Actor run.
+This guide shows how to use Apify as an action to start an Actor run.
 
 After you select Apify as an action, select the action you want to use. This example uses the **Run Actor** action.
 
-![Zapier Action](../images/zapier-action-1.png)
+![Apify actions in Zapier, including Run Actor and Run Task](../images/zapier-action-1.png)
 
-Select the connection you want to use. If you don't have any connections, create a new one by selecting **Sign in** and following [Step 2](#step-2-create-a-connection-to-your-apify-account).
+Select the connection you want to use. If you don't have any connections, create a new one by selecting **Sign in** and following the steps in [Create a connection to your Apify account](#step-2-create-a-connection-to-your-apify-account).
 
-Next, select the Actor you want to use. You can use the search box to find the Actor. This example uses the Web Scraper Actor.
+Next, select the Actor you want to use. You can use the search box to find the Actor. This example uses the [Web Scraper](https://apify.com/apify/web-scraper) Actor.
 
-![Zapier Action](../images/zapier-action-2.png)
+![Run Actor action settings in Zapier with Web Scraper selected](../images/zapier-action-2.png)
 
 Fill in the input for the Actor and select **Continue** to advance to the next step.
 
@@ -85,27 +85,25 @@ The **Run synchronously** field controls whether the Zap waits for the run:
 
 Use the **Test step** button to test the action. It starts the Actor run on Apify and shows its data in Zapier. When you test a single step, Zapier waits about 25 seconds and shows the results produced so far. Test the whole Zap to see all results.
 
-![Zapier Action](../images/zapier-action-3.png)
-
 When the test passes, publish the Zap. Once you turn it on, the Zap runs the Actor every time the trigger fires.
 
-## Build Zaps with Apify from AI tools
+## Build Apify Zaps with AI tools
 
 Describe an automation to an AI tool, such as Claude, ChatGPT, or Grok Build (formerly Cursor), and it builds a Zap that connects Apify with your other apps. Zapier keeps the Zap running after the conversation ends. The Zap starts on a schedule, a webhook, or an app event, like a finished Actor run.
 
-The AI tool can use all Apify [triggers](#triggers), [actions](#actions), and [searches](#searches). Zapier handles authentication with each connected app, so you don't give your Apify credentials to the AI tool.
+AI tools can use all Apify [triggers](#triggers), [actions](#actions), and [searches](#searches). Zapier handles authentication with each connected app, so you don't give your Apify credentials to the AI tools.
 
 To build a Zap from an AI tool:
 
-1. Connect your Apify account in Zapier, as described in [Step 2](#step-2-create-a-connection-to-your-apify-account).
+1. Connect your Apify account in Zapier, as described in [Create a connection to your Apify account](#step-2-create-a-connection-to-your-apify-account).
 1. Connect Zapier to Claude or ChatGPT, or add Zapier to the Grok Build desktop app (formerly Cursor). For other AI tools, follow the [Zapier MCP quickstart](https://docs.zapier.com/mcp/get-started/quickstart).
 1. Describe the workflow and ask the AI tool to build it as a Zap.
 
-The AI tool connects through Zapier MCP, a hosted MCP server at `https://mcp.zapier.com/api/v1/connect`. For availability, plans, and pricing, see Zapier's guide to [building Zaps from an AI tool](https://help.zapier.com/hc/en-us/articles/48391476448141).
+The AI tool connects through Zapier MCP, a hosted Model Context Protocol (MCP) server at `https://mcp.zapier.com/api/v1/connect`. For availability, plans, and pricing, see Zapier's guide to [building Zaps from an AI tool](https://docs.zapier.com/zaps/get-started-with-zaps).
 
 ### Example: Collect Google Maps leads weekly
 
-This prompt builds a Zap that collects places from Google Maps every week and saves them to a Google Sheet. Before you send it, replace the search term, location, and spreadsheet name with your own, and make sure Google Sheets is also connected in Zapier.
+This prompt builds a Zap that collects places from Google Maps every week and saves them to a Google Sheet. Before you send it, replace the search term, location, and spreadsheet name with your own, and make sure your Google Sheets account is also connected in Zapier.
 
 ```prompt title="Build a Zap that saves Google Maps places to a sheet"
 Use Zapier to build a Zap that runs every Monday at 9 AM.
