@@ -132,7 +132,7 @@ Actions allow you to perform operations like running an Actor within a workflow.
 
 ### Send a request to a Server Actor
 
-A [Server Actor](/actors/running/server-actors) answers HTTP requests in real time, like a web API. The **Send a Server Actor request** action sends one request to a Server Actor and returns its response in the same step, without starting an Actor run. It requires `@apify/n8n-nodes-apify` v0.10.0 or later.
+A [Server Actor](/actors/running/server-actors) answers HTTP requests in real time, like a web API. The **Send a Server Actor request** action sends one request to a Server Actor and returns its response in the same step. It requires `@apify/n8n-nodes-apify` v0.10.0 or later.
 
 1. Create a workflow.
 1. Select **Add Node** and search for **Apify**.
@@ -145,7 +145,7 @@ A [Server Actor](/actors/running/server-actors) answers HTTP requests in real ti
 1. Save and execute the workflow.
     <!-- TODO screenshot: n8n-send-server-actor-request.webp. Node details view after a run: Actor = Web Fetch, its GET / endpoint selected, Parameters filled in, and the output panel showing status, contentType, and body. Light theme, #F86606 borders on Endpoint and Parameters, personal data blurred. Alt text: "Send a Server Actor request node with the Web Fetch Actor, its GET / endpoint, and the response in the output panel". -->
 
-Apify waits up to 5 minutes for the Actor to respond. The node parses JSON responses and returns other text responses as a string. It fails when the Actor responds with an error status or a binary response.
+Apify waits up to 5 minutes for the Actor to respond. The node parses JSON responses and returns other text responses as a string. It doesn't follow redirects, and it fails when the Actor responds with an error status or a binary response.
 
 :::caution The Actor may charge for each request
 
@@ -191,7 +191,7 @@ Run and manage Actors directly.
 - **Run an Actor**: Starts a specified Actor with customizable parameters
 - **Run an Actor and get dataset**: Starts an Actor and returns its dataset items once the run finishes
 - **Web Fetch**: Runs the [Web Fetch](https://apify.com/apify/web-fetch) Actor to fetch a single URL and return its content as Markdown, HTML, text, links, or raw. Requires `@apify/n8n-nodes-apify` v0.8.0 or later
-- **Send a Server Actor request**: Sends one HTTP request to a [Server Actor](/actors/running/server-actors) and returns its response, without starting a run. Requires `@apify/n8n-nodes-apify` v0.10.0 or later
+- **Send a Server Actor request**: Sends one HTTP request to a [Server Actor](/actors/running/server-actors) and returns its response. Requires `@apify/n8n-nodes-apify` v0.10.0 or later
 - **Get last run**: Retrieve metadata for the most recent run of an Actor
 
 ### Actor Tasks
@@ -241,5 +241,6 @@ If you encounter issues, start by double-checking basics.
 
 - **Authentication errors**: Verify your API token or OAuth2 settings in **Credentials**.
 - **Operation failures**: Check input parameters, JSON syntax, and resource IDs in your Apify account.
+- **Server Actor missing from the list**: In **Send a Server Actor request**, the **Actor** list shows only Server Actors from Apify Store. Enter any other Server Actor by its URL or ID.
 
 Feel free to explore other resources and contribute to the integration on [GitHub](https://github.com/apify/n8n-nodes-apify).
