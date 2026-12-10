@@ -79,7 +79,7 @@ In such situation, to build your Actor automatically on every push, manually add
     https://api.apify.com/v2/actors/YOUR-ACTOR-NAME/builds?token=<YOUR_API_TOKEN>&version=0.0&tag=latest&waitForFinish=60
     ```
 
-1. Create a dedicated [scoped API token](/account/api-tokens/limited-permissions#create-a-scoped-token) for the webhook. Turn on **Limit token permissions**, add the Actor under **Resource-specific permissions**, and give the token only the **Build** permission on it.
+1. Create a dedicated [scoped API token](/account/api-tokens/limited-permissions#create-a-scoped-token) for the webhook. Turn on **Limit token permissions**, add the Actor under **Resource-specific permissions**, and select the **Build** permission. Apify Console also selects **Read**, which **Build** requires. In **Expiration**, choose how long the webhook should work. With the default of 90 days, builds stop when the token [expires](/account/api-tokens#expiration).
 1. Replace the `<YOUR_API_TOKEN>` placeholder in the URL with the scoped token.
 1. In your GitHub repository, go to **Settings > Webhooks > Add webhook**.
 1. Paste the endpoint URL into **Payload URL** and set **Content type** to `application/json`.
@@ -87,9 +87,9 @@ In such situation, to build your Actor automatically on every push, manually add
 
 Every push to the repository now triggers a build of the linked Actor version.
 
-:::caution Use a build-only token
+:::caution Use a scoped token
 
-The token is part of the payload URL, so repository admins can see it in the webhook settings and GitHub keeps it in the delivery history. Don't use your default API token here. Create a separate build-only token for each repository, and revoke it when it's no longer needed.
+The token is part of the payload URL, so repository admins can see it in the webhook settings, and GitHub keeps it in the delivery history. Don't use a token with full access to your account here, and delete the token when you no longer need the webhook.
 
 :::
 
