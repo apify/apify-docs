@@ -3,6 +3,7 @@ title: OpenAI Assistants integration
 sidebar_label: OpenAI Assistants
 description: The OpenAI Assistants integration no longer works because OpenAI shut down the Assistants API on August 26, 2026. Use the OpenAI Agents SDK integration instead.
 slug: /integrations/openai-assistants
+unlisted: true
 ---
 
 :::caution OpenAI shut down the Assistants API
