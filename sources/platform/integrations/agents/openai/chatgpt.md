@@ -69,13 +69,7 @@ In ChatGPT Business, Enterprise, and Edu workspaces, admins and owners control w
 - Business - only admins and owners can create and publish plugins for custom MCP servers.
 - Enterprise and Edu - admins and owners can give selected members permission to add custom MCP servers with role-based access control (RBAC). The permission name is **Create plugins with MCPs**. Only admins and owners can publish plugins to the workspace.
 
-To add Apify for the whole workspace, an admin or owner does the following:
-
-1. In the ChatGPT admin console, select your workspace, then open **Plugins**.
-1. Select **Add**, then select **Create MCP plugin**.
-1. Fill in the form with the values from [Add Apify to ChatGPT](#add-apify-to-chatgpt). Leave **Use dynamic tools** selected, so each member gets the tools from their own connection.
-
-Members find the plugin in the workspace's plugins and install it before using it in a conversation. For publishing, access control, and tool settings, see [OpenAI's article on custom MCP servers](https://help.openai.com/en/articles/12584461).
+To add Apify for the whole workspace, an admin or owner creates an MCP plugin in the ChatGPT admin console, using the values from [Add Apify to ChatGPT](#add-apify-to-chatgpt). For the steps, publishing, and access control, see [OpenAI's article on custom MCP servers](https://help.openai.com/en/articles/12584461).
 
 ## Troubleshooting
 
