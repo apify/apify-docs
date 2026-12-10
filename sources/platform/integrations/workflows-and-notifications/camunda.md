@@ -255,7 +255,7 @@ The Apify Outbound Connector lets your BPMN process invoke operations on Apify. 
 - [Get key-value store record](#get-key-value-store-record)
 - [Scrape single URL](#scrape-single-url) (deprecated)
 
-To learn where to find the Actor, task, or dataset IDs in Apify Console, see [Find resource IDs](#find-resource-ids).
+To learn where to find the Actor, task, or dataset IDs in Apify Console, see [Find Actor and task identifiers](#find-actor-and-task-identifiers).
 
 ### Actions
 
