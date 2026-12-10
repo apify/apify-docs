@@ -14,7 +14,7 @@ import { CreateApiTokenLink } from '@site/src/components/ApiToken';
 
 - The [Apify MCP server](/mcp) for searching Apify Store, running Actors, and retrieving datasets through the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/getting-started/intro).
 - An `apify` routing agent that picks the right tool or skill from a natural-language request.
-- An always-on `apify` rule with the same routing guidance, so every session knows when to use Apify.
+- An `apify` rule with the same routing guidance, which Antigravity loads when a request involves Apify.
 - Five built-in [skills](#bundled-skills) for common workflows.
 
 <ThirdPartyDisclaimer />
