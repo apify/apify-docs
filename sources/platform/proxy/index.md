@@ -191,10 +191,10 @@ The table below describes the available parameters.
     <tbody>
     <tr>
         <th><code>groups</code></th>
-        <td>Required</td>
+        <td>Optional</td>
         <td>
             Set proxied requests to use servers from the selected groups:
-            <br/>- <code>groups-[group name]</code> or <code>auto</code> when using [datacenter proxies](./datacenter_proxy.md).
+            <br/>- <code>groups-[group name]</code> when using [datacenter proxies](./datacenter_proxy.md). If you leave out <code>groups</code>, Apify Proxy uses [automatic mode](#automatic-mode).
             <br/>- <code>groups-RESIDENTIAL</code> when using [residential proxies](./residential_proxy.md).
             <br/>- <code>groups-GOOGLE_SERP</code> when using [Google SERP proxies](./google_serp_proxy.md).
             <br/>- <code>groups-UNBLOCKER</code> when using [Unblocker](./unblocker.md).
@@ -220,7 +220,7 @@ The table below describes the available parameters.
     </tbody>
 </table>
 
-To specify only some parameters, provide those and omit the rest. To use the default behavior (not specifying `groups`, `session`, or `country`), set the username to `auto` (a placeholder, since the username cannot be empty).
+To specify only some parameters, provide those and omit the rest. To use the default behavior (not specifying `groups`, `session`, or `country`), set the username to `auto` (a placeholder, since the username cannot be empty). Without `groups`, Apify Proxy selects groups in [automatic mode](#automatic-mode).
 
 ## IP address rotation {#ip-address-rotation}
 
@@ -244,7 +244,13 @@ Sessions are available for [datacenter](./datacenter_proxy.md) and [residential]
 
 ## Proxy groups
 
-You can see which proxy groups you have access to on the [Proxy page](https://console.apify.com/proxy/groups) in Apify Console. To use a specific proxy group (or multiple groups), specify it in the `username` parameter.
+You can see which proxy groups you have access to on the [Proxy page](https://console.apify.com/proxy/groups) in Apify Console. To use a specific proxy group (or multiple groups), specify it in the `username` parameter. Separate group names with `+`, for example `groups-SHADER+BUYPROXIES94952`.
+
+### Automatic mode
+
+If you set the username to `auto` or leave out the `groups` parameter, Apify Proxy uses automatic mode. It selects from all datacenter proxy groups your account can use, which includes the shared groups in your plan and any [dedicated groups](./datacenter_proxy.md#dedicated-proxy-groups) you bought. Apify excludes specific groups from automatic mode. To use one of them, name it in `groups`.
+
+Automatic mode selects datacenter proxies. To use [residential proxies](./residential_proxy.md), [Google SERP proxies](./google_serp_proxy.md), or [Unblocker](./unblocker.md), name the group, as in `groups-RESIDENTIAL`.
 
 ## Proxy IP addresses
 
