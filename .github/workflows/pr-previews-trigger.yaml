@@ -1,6 +1,6 @@
 name: Docs PR Previews (trigger)
 
-# Runs from master so it can use the token's environment; never check out or run pull request content here.
+# Runs from master, which the token policy in apify-docs-private requires; never check out or run pull request content here.
 on:
   workflow_run:
     workflows: [Docs PR Previews]
@@ -9,6 +9,8 @@ on:
 permissions:
   # Downloads the record uploaded by the triggering run.
   actions: read
+  # For the Docs Deployer token.
+  id-token: write
 
 concurrency:
   cancel-in-progress: false
@@ -21,7 +23,7 @@ jobs:
       github.event.workflow_run.conclusion == 'success'
       && github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
-    # Only for the service account token, this job deploys nothing itself.
+    # The token policy in apify-docs-private only allows this workflow in this environment; this job deploys nothing itself.
     environment:
       name: automation
       deployment: false
@@ -32,6 +34,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ github.event.workflow_run.id }}
+
+      - name: Get Docs Deployer token
+        id: app-token
+        uses: apify/actions/get-github-app-token@v1.14.0
+        with:
+          app: apify-docs-deployer
+          repositories: apify-docs-private
+          permissions: |
+            actions: write
 
       - name: Trigger preview
         run: |
@@ -50,4 +61,4 @@ jobs:
           gh workflow run apify_docs_pr.yml --repo apify/apify-docs-private \
             --field pr-number="$pr_number" --field original-repository="$GITHUB_REPOSITORY" "${extra[@]}"
         env:
-          GH_TOKEN: ${{ secrets.APIFY_SERVICE_ACCOUNT_GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}

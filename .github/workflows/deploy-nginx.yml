@@ -14,10 +14,23 @@ jobs:
   trigger-deployment:
     name: Trigger Nginx deployment
     runs-on: ubuntu-latest
+    # The token policy in apify-docs-private only allows this workflow in this environment.
     environment:
       name: automation
       deployment: false
+    permissions:
+      # For the Docs Deployer token.
+      id-token: write
     steps:
+      - name: Get Docs Deployer token
+        id: app-token
+        uses: apify/actions/get-github-app-token@v1.14.0
+        with:
+          app: apify-docs-deployer
+          repositories: apify-docs-private
+          permissions: |
+            actions: write
+
       - name: Trigger deployment workflow in apify-docs-private
         run: |
           gh workflow run deploy-nginx.yml \
@@ -25,4 +38,4 @@ jobs:
             --field deployment=apify-docs
           echo "✅ Deployment workflow triggered successfully"
         env:
-          GITHUB_TOKEN: ${{ secrets.APIFY_SERVICE_ACCOUNT_GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
