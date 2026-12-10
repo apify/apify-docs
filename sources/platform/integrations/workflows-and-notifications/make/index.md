@@ -137,7 +137,7 @@ A [Server Actor](/actors/running/server-actors) answers HTTP requests in real ti
 
 The module returns the response as **HTTP status**, **Content type**, **Response headers**, and **Response body**. It parses a JSON body into fields that later modules can map, and returns other text as a string.
 
-Apify waits up to 5 minutes for the Actor to respond. If the Actor returns an error status, the module fails and shows the Actor's own error message. It also fails on a binary response. It doesn't follow redirects, and returns a redirect as the response.
+If the Actor doesn't respond within 5 minutes, Make sends the request again. After three tries, the module fails. You may be charged for each request. If the Actor returns an error status, the module fails and shows the Actor's own error message. It also fails on a binary response. It doesn't follow redirects, and returns a redirect as the response.
 
 ## Available modules and triggers
 
