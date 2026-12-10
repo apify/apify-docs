@@ -57,4 +57,5 @@ The UI keeps variables enclosed in strings, which means the payload template is 
 ## Next steps
 
 - [Develop integration-ready Actors](/integrations/actors/integration-ready-actors) - design your own Actor to be used as an integration target.
+- [Integrating Actors via API](/integrations/actors/integrating-actors-via-api) - set up the same integrations programmatically with the Apify API.
 - [Connecting scrapers with Apify integrations](https://blog.apify.com/connecting-scrapers-apify-integration/) - a complete walkthrough on the Apify blog.
