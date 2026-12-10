@@ -38,6 +38,8 @@ In ChatGPT Business, Enterprise, and Edu workspaces, an admin may need to add Ap
 
 1. Select **Create as a plugin**.
 
+ChatGPT doesn't let you edit the server URL later. To use a different set of tools, delete the plugin and add it again with a new URL.
+
 ## Sign in to Apify
 
 1. ChatGPT shows the plugin details. Select **Connect Apify**.
@@ -59,8 +61,6 @@ ChatGPT returns to the **Plugins** page. The connection stays authenticated for 
     <FindGoogleMapsActorPrompt />
 
 ChatGPT searches Apify Store through the Apify MCP server and summarizes the top Actor's inputs, pricing, and output, without running the Actor.
-
-By default, ChatGPT asks you to confirm any tool call unless the tool is marked as read-only.
 
 ## Add Apify for your workspace
 
@@ -85,7 +85,9 @@ In Business, Enterprise, and Edu workspaces, only admins, owners, and members wi
 
 ### Wrong Apify account
 
-Revoke ChatGPT's access in [Apify Console > Settings > API & Integrations](https://console.apify.com/settings/integrations). If you connected an organization account, switch to that organization in Console first. Then reconnect in ChatGPT: open **Settings > Plugins > Apify**, select **Connect**, and choose the correct account on the Apify sign-in page. On the permission page, you can also use **Wrong account?** to switch accounts.
+On the **Plugins** page, open Apify and select **Connect another account**. Then choose the correct account on the **Sign in with Apify** page.
+
+To remove ChatGPT's access from the wrong account, revoke it in [Apify Console > Settings > API & Integrations](https://console.apify.com/settings/integrations). If it's an organization account, switch to that organization in Console first.
 
 ## Limitations
 
