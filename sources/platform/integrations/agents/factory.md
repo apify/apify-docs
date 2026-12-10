@@ -130,7 +130,7 @@ If the browser doesn't open automatically, copy the OAuth URL shown in the termi
 
 If you run Droid over SSH and the session can access the same system keyring, you can sign in to MCP locally first. If you can't complete MCP sign-in, you can still use the CLI and SDK skills:
 
-- For Actor development, actorization, or scraping with the Apify CLI, run `apify login`. In a headless environment, pass an [Apify API token](/integrations/api#create-api-token) instead:
+- For Actor development, actorization, or scraping with the Apify CLI, run `apify login`. In a headless environment, pass an [Apify API token](/account/api-tokens#create-api-token) instead:
 
   ```bash
   apify login --token "<YOUR_API_TOKEN>"

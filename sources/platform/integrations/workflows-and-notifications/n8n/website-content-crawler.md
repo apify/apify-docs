@@ -77,9 +77,7 @@ If you're running a self-hosted n8n instance, you can install the Apify communit
 
 ![Apify Install Node](images/install.png)
 
-<a id="connect-self-hosted"></a>
-
-### Connect
+### Connect {#connect-self-hosted}
 
 1. Create an account at [Apify](https://console.apify.com/). You can sign up using your email, Gmail, or GitHub account.
 
