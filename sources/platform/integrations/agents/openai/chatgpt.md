@@ -18,7 +18,7 @@ You add the [Apify MCP server](/mcp) to ChatGPT as a custom MCP server, which Ch
 ## Prerequisites
 
 - [An Apify account](https://console.apify.com/sign-up) with a verified email address - sign up for free if you don't have one. ChatGPT signs in to your account with OAuth, so you don't need an API token.
-- A ChatGPT plan that supports custom MCP servers - see [OpenAI's article on custom MCP servers](https://help.openai.com/en/articles/12584461) for plan availability. You add custom MCP servers in ChatGPT on the web.
+- A paid ChatGPT plan - the Free plan doesn't support custom MCP servers. You add custom MCP servers in ChatGPT on the web.
 
 In ChatGPT Business, Enterprise, and Edu workspaces, an admin may need to add Apify for you. See [Add Apify for your workspace](#add-apify-for-your-workspace).
 
@@ -28,7 +28,7 @@ In ChatGPT Business, Enterprise, and Edu workspaces, an admin may need to add Ap
 
 1. Fill in the form:
 
-    - **Icon** - Upload the [Apify icon](https://mcp.apify.com/images/apify_icon_256.png). ChatGPT accepts icons up to 10 KB.
+    - **Icon** (optional) - Upload the [Apify icon](https://mcp.apify.com/images/apify_icon_256.png). ChatGPT accepts PNG files up to 10 KB.
     - **Name** - Enter a name for the plugin, for example `Apify`.
     - **Description** (optional) - Enter a description, for example `Extract data from any website with thousands of scrapers, crawlers, and automations on Apify Store`.
     - **Connection** - Keep **Server URL** and enter `https://mcp.apify.com` to use the default set of Apify tools. To choose different tools, build a URL in the [Apify MCP server configurator](https://mcp.apify.com). See [tool selection](/mcp#tool-selection) for all options.
@@ -40,11 +40,13 @@ In ChatGPT Business, Enterprise, and Edu workspaces, an admin may need to add Ap
 
 ## Sign in to Apify
 
-1. When ChatGPT shows the **Continue to Apify** button, select it.
+1. ChatGPT shows the plugin details. Select **Connect Apify**.
 
-1. On the Apify sign-in page, choose the user or organization account ChatGPT should use.
+1. On the **Sign in with Apify** page, select the user or organization account ChatGPT should use.
 
-1. On the permission page, check that the Apify account is correct and that the redirect URL is on `chatgpt.com`, then select **Allow access**. ChatGPT gets full access to the selected Apify account.
+1. On the **ChatGPT asks for permission** page, a warning says that the application was registered dynamically and wasn't verified by Apify. This warning is expected for ChatGPT.
+
+    Check that the Apify account and the redirect URL `https://chatgpt.com/connector_platform_oauth_redirect` are correct, then select **Allow access**. ChatGPT gets full API access to the selected Apify account.
 
 ChatGPT returns to the **Plugins** page. The connection stays authenticated for future chats. You can revoke access at any time in [Apify Console > Settings > API & Integrations](https://console.apify.com/settings/integrations): select **Revoke access** next to ChatGPT.
 
@@ -79,7 +81,7 @@ Members find the plugin in the workspace's plugins and install it before using i
 
 ### Add custom MCP server is missing
 
-In Business, Enterprise, and Edu workspaces, only admins, owners, and members with permission can add custom MCP servers. Ask a workspace admin to add Apify for the workspace, as described in [Add Apify for your workspace](#add-apify-for-your-workspace). Outside a workspace, check that your ChatGPT plan supports custom MCP servers.
+In Business, Enterprise, and Edu workspaces, only admins, owners, and members with permission can add custom MCP servers. Ask a workspace admin to add Apify for the workspace, as described in [Add Apify for your workspace](#add-apify-for-your-workspace).
 
 ### Wrong Apify account
 
