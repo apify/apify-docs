@@ -150,8 +150,6 @@ Configure the action:
 - **Endpoint**: Choose one of the endpoints from the Actor's [web server schema](/actors/development/actor-definition/web-server-schema). The action then shows the endpoint's parameters as fields. If the Actor doesn't list its endpoints, or you need another path, choose **Custom path**. The Actor's README describes its endpoints.
 - **Method**, **Path**, **Query parameters**, and **Body (JSON)**: Enter these when you choose **Custom path**.
 
-![Send Server Actor Request action in Zapier with the Web Fetch Actor, its Fetch a URL (GET) endpoint, and the endpoint's fields](../images/zapier-send-server-actor-request.webp)
-
 The action returns the response as **HTTP status**, **Content type**, and **Response body**. It parses a JSON body into fields that later steps can map, and returns other text as a string. It doesn't follow redirects, and it fails on an error status or a binary response. The Actor must answer within about 25 seconds, because Zapier stops a step after 30 seconds.
 
 ### Web Fetch
