@@ -95,6 +95,10 @@ Add the **Run Actor task** tool to your workflow and enter the **Task** you want
 
 ![Run Actor Task Node](../images/dify-task-input.png)  
 
+#### Web Fetch
+
+Add the **Web Fetch** tool and enter the **URL** to fetch (for example, `https://docs.apify.com/`). In **Formats**, list the formats to return, separated by commas: `markdown`, `html`, `text`, `links`, or `raw`. Leave it empty to let Web Fetch pick a format based on the content type. Add an **Output** node and map its output variable to the result.
+
 #### Scrape Single URL  
 
 Dify lists this tool as **(Deprecated) Scrape Single URL**. The plugin will remove it in a future release and recommends the **Web Fetch** tool instead.

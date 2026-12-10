@@ -62,10 +62,10 @@ These examples use the Website Content Crawler Actor, which performs deep websit
 
 Another way to interact with Milvus is through the [API client for Python](/api/client/python).
 
-1. Install the API client for Python by running the following command:
+1. Install the API client for Python by running the following command. Version 3 of the client requires Python 3.11 or later:
 
     ```bash
-    pip install apify-client
+    pip install "apify-client>=3"
     ```
 
 1. Create a Python script and import all the necessary modules:

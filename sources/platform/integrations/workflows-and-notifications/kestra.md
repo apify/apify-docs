@@ -40,6 +40,7 @@ Tasks allow you to perform operations like running an Actor within a workflow. T
 - `io.kestra.plugin.apify.task.Run` - Starts an Actor task run.
 - `io.kestra.plugin.apify.dataset.Get` - Fetches items from a dataset.
 - `io.kestra.plugin.apify.dataset.GetLastRun` - Returns the most recent run of an Actor.
+- `io.kestra.plugin.apify.dataset.Save` - Saves dataset items as a file in Kestra's internal storage, for example as JSON or CSV.
 
 To build a flow that runs an Actor and logs its results:
 

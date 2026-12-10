@@ -71,9 +71,9 @@ For example, the `text-embedding-3-small` model from OpenAI generates vectors of
 
 Another way to interact with Pinecone is through the [API client for Python](/api/client/python).
 
-1. Install the API client for Python by running the following command:
+1. Install the API client for Python by running the following command. Version 3 of the client requires Python 3.11 or later:
 
-    `pip install apify-client`
+    `pip install "apify-client>=3"`
 
 1. Create a Python script and import all the necessary modules:
 

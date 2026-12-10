@@ -126,7 +126,7 @@ Both triggers create and manage Apify webhooks automatically when you enable or 
 - **Run Actor** starts a specified Actor with customizable parameters:
   - **Actor Source** (**Recently Used** or **Apify Store**)
   - **Actor**
-  - **Input JSON**: The JSON input the Actor gets. It's prefilled with the example values from the Actor's input schema when available.
+  - **Input JSON**: The JSON input the Actor gets. It's prefilled with the prefill values from the Actor's input schema when available.
   - **Build**, **Memory**, **Timeout** (in seconds)
   - **Wait for Finish** (on by default):
     - If enabled, returns the run details and dataset items (if available).

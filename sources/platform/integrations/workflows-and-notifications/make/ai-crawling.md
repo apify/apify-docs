@@ -52,8 +52,9 @@ The module doesn't set crawl limits, so the Actor defaults apply: it follows lin
 
 ### Advanced Settings module
 
-Use the Advanced Settings module to control how far the crawler goes. Besides **Start URLs** and **Crawler type**, it has these fields:
+Use the Advanced Settings module to control how far the crawler goes. Besides **Start URLs**, it has these fields:
 
+- **Crawler type**: A stealthy Firefox browser (default), a headless Chrome browser, or a raw HTTP client (Cheerio). This module has no adaptive option. The Actor marks the Chrome option as deprecated and uses Firefox instead.
 - **Consider URLs from Sitemaps**: The crawler also looks for sitemaps on the domains of the start URLs and crawls the matching pages it finds there. Off by default.
 - **Max crawling depth**: How many links the crawler follows from the start URLs. Start URLs have depth `0`. Set it to `0` to crawl only the start URLs. Defaults to `20`.
 - **Max pages**: The maximum number of pages to crawl, including the start URLs. Defaults to `9999999`, which is effectively unlimited, so set it to keep the crawl small.

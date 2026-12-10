@@ -19,7 +19,7 @@ This approach enables the agent to provide more comprehensive and accurate respo
 
 :::caution Amazon Bedrock Agents is closed to new customers
 
-Amazon Bedrock Agents, now called Agents Classic, stopped accepting new customers on July 30, 2026. In an AWS account with no Bedrock Agents activity in the past 12 months, creating an agent fails with an `AccessDeniedException`. Existing agents keep working, and AWS recommends [Amazon Bedrock AgentCore](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html) for new agents.
+Amazon Bedrock Agents, renamed to Agents Classic, [stopped accepting new customers](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html) on July 30, 2026. In an AWS account with no Bedrock Agents activity in the past 12 months, creating an agent fails with an `AccessDeniedException`. Existing agents keep working, and AWS recommends [Amazon Bedrock AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html) for new agents.
 
 Even in an account that can still create agents, this tutorial doesn't work as written:
 

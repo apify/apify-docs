@@ -64,10 +64,10 @@ The examples utilize the Website Content Crawler Actor, which deeply crawls webs
 
 Another way to interact with Qdrant is through the [API client for Python](/api/client/python).
 
-1. Install the API client for Python by running the following command:
+1. Install the API client for Python by running the following command. Version 3 of the client requires Python 3.11 or later:
 
     ```bash
-    pip install apify-client
+    pip install "apify-client>=3"
     ```
 
 1. Create a Python script and import all the necessary modules:

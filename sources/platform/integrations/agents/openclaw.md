@@ -165,7 +165,7 @@ Actor execution time varies depending on the task complexity. Check Actor run st
 | `enabled` | boolean | `true` when an API token is set | Enable or disable the plugin |
 | `apiKey` | string | `APIFY_API_KEY` env var | Your Apify API token |
 | `baseUrl` | string | `https://api.apify.com` | Apify API base URL |
-| `maxResults` | number | `20` | Default maximum results per Actor run (1-1000). Currently not applied: the `collect` action returns all dataset items, truncated to 50,000 characters per run |
+| `maxResults` | number | `20` | Default maximum results per Actor run (1-1000). The `collect` action ignores this option and returns all dataset items, truncated to 50,000 characters per run |
 | `enabledTools` | string[] | `[]` (all enabled) | Which tools to register. The only tool is `apify` |
 
 ## Troubleshooting
