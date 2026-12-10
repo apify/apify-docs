@@ -1,0 +1,24 @@
+description: Unauthorized - the authentication token is missing or not valid, or the git provider rejected the integration's token.
+content:
+  application/json:
+    schema:
+      $ref: ../schemas/common/errors/AuthErrors.yaml#/GitIntegrationUnauthorizedError
+    examples:
+      token-not-provided:
+        summary: The request doesn't include an API token.
+        value:
+          error:
+            type: token-not-provided
+            message: Authentication token was not provided
+      user-or-token-not-found:
+        summary: The API token isn't valid, or its user no longer exists.
+        value:
+          error:
+            type: user-or-token-not-found
+            message: User was not found or authentication token is not valid
+      invalid-git-auth-token:
+        summary: The git provider rejected the integration's token.
+        value:
+          error:
+            type: invalid-git-auth-token
+            message: Authorization for the GitHub integration failed due to invalid or expired token.

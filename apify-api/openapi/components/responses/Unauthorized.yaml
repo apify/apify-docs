@@ -2,7 +2,7 @@ description: Unauthorized - the authentication token is missing or not valid.
 content:
   application/json:
     schema:
-      $ref: ../schemas/common/ErrorResponse.yaml
+      $ref: ../schemas/common/errors/AuthErrors.yaml#/UnauthorizedError
     examples:
       token-not-provided:
         summary: The request doesn't include an API token.
