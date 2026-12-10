@@ -18,13 +18,14 @@ You add the [Apify MCP server](/mcp) to ChatGPT as a custom MCP server, which Ch
 ## Prerequisites
 
 - [An Apify account](https://console.apify.com/sign-up) with a verified email address - sign up for free if you don't have one. ChatGPT signs in to your account with OAuth, so you don't need an API token.
-- A paid ChatGPT plan - the Free plan doesn't support custom MCP servers. You add custom MCP servers in ChatGPT on the web.
+- A paid ChatGPT plan - the Free plan doesn't support custom MCP servers.
+- ChatGPT on the web - you add custom MCP servers at [chatgpt.com](https://chatgpt.com), not in the mobile app.
 
 In ChatGPT Business, Enterprise, and Edu workspaces, an admin may need to add Apify for you. See [Add Apify for your workspace](#add-apify-for-your-workspace).
 
 ## Add Apify to ChatGPT
 
-1. In ChatGPT, open [**Plugins**](https://chatgpt.com/plugins). Select **Add** in the top-right corner, then select **Add custom MCP server**.
+1. In ChatGPT, open [**Plugins**](https://chatgpt.com/plugins). Select **Add**, then select **Add custom MCP server**.
 
 1. Fill in the form:
 
@@ -73,9 +74,13 @@ To add Apify for the whole workspace, an admin or owner creates an MCP plugin in
 
 ## Troubleshooting
 
-### Add custom MCP server is missing
+### The Add custom MCP server option is missing
 
 In Business, Enterprise, and Edu workspaces, only admins, owners, and members with permission can add custom MCP servers. Ask a workspace admin to add Apify for the workspace, as described in [Add Apify for your workspace](#add-apify-for-your-workspace).
+
+### ChatGPT doesn't use Apify
+
+Type `@` in the message box and select the Apify plugin, so ChatGPT uses it for that message. If Apify tools are missing, open Apify on the **Plugins** page and select **Refresh tools**.
 
 ### Wrong Apify account
 
@@ -85,19 +90,19 @@ To remove ChatGPT's access from the wrong account, revoke it in [Apify Console >
 
 ## Limitations
 
-- The `call-actor` tool waits up to 45 seconds (30 by default) for a run to finish. For longer runs, it returns the run status, and ChatGPT can check the run and get the results in later tool calls.
+- ChatGPT waits up to 45 seconds for an Actor run to finish. For longer runs, it can check on the run and fetch the results later in the chat.
 - The Apify MCP server doesn't search for or run [full-permission Actors](/mcp#excluded-actors).
 - Each Actor run consumes Apify platform usage from your plan on top of any ChatGPT usage. See [Apify billing](/account/billing).
 
 ## Related integrations
 
-- [OpenAI Agents SDK integration](/integrations/openai-agents) - Integrate Apify MCP server with OpenAI Agents SDK
+- [OpenAI Agents SDK integration](/integrations/openai-agents) - Use the Apify MCP server with the OpenAI Agents SDK
 - [Codex app integration](/integrations/codex-app) - Install the Apify plugin for Codex in the ChatGPT desktop app
 - [Claude.ai integration](/integrations/claude-ai) - Connect Apify to Claude in your browser
 
 ## Resources
 
-- [Connecting custom MCP servers in ChatGPT](https://help.openai.com/en/articles/12584461) - OpenAI's guide to custom MCP servers, including plan availability and workspace settings
+- [Connecting custom MCP servers in ChatGPT](https://help.openai.com/en/articles/12584461) - OpenAI's guide to custom MCP servers, including workspace settings
 - [Add custom MCP server](https://developers.openai.com/api/docs/guides/custom-mcp-server) - OpenAI's developer guide to connecting an MCP server to ChatGPT
-- [Apify MCP server](https://mcp.apify.com) - Interactive configuration tool for the Apify MCP server
+- [Apify MCP server configurator](https://mcp.apify.com) - Interactive configuration tool for the Apify MCP server
 - [Apify MCP documentation](/mcp) - Complete guide to using the Apify MCP server
