@@ -23,7 +23,7 @@
         "access": "public"
     },
     "dependencies": {
-        "@apify/docs-search-modal": "^1.4.0",
+        "@apify/docs-search-modal": "^2.0.0",
         "@apify/ui-icons": "^1.61.3",
         "@apify/ui-library": "^1.179.0",
         "@docusaurus/theme-common": "^3.10.2",
