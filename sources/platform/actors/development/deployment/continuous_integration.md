@@ -9,7 +9,6 @@ sidebar_position: 2
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import CreateApiToken from '@site/sources/_partials/_create-api-token.mdx';
-import { GetApiTokenHint } from '@site/src/components/ApiToken';
 
 
 Automating your Actor development process can save time and reduce errors, especially for projects with multiple Actors or frequent updates. Instead of manually pushing code, building Actors, and running tests, you can automate these steps to run whenever you push code to your repository.
@@ -244,7 +243,14 @@ To configure the webhook:
     https://api.apify.com/v2/actors/YOUR-ACTOR-NAME/builds?token=<YOUR_API_TOKEN>&version=0.0&tag=latest&waitForFinish=60
     ```
 
-1. Replace the `<YOUR_API_TOKEN>` placeholder in the URL with an API token. <GetApiTokenHint />
+1. Create a dedicated [scoped API token](/account/api-tokens/limited-permissions#create-a-scoped-token) for the webhook. Turn on **Limit token permissions**, add the Actor under **Resource-specific permissions**, and give the token only the **Build** permission on it.
+1. Replace the `<YOUR_API_TOKEN>` placeholder in the URL with the scoped token.
 1. In your repository hosting provider, add a webhook that fires on push events and set the URL to the build API endpoint you copied.
 
 For example, in GitHub, go to **Settings** > **Webhooks** > **Add webhook** and paste the URL into the **Payload URL** field.
+
+:::caution Use a build-only token
+
+The token is part of the webhook URL, so anyone who can view the webhook settings or delivery history in your hosting provider can see it. Don't use your default API token here. Create a separate build-only token for each repository, and revoke it when it's no longer needed.
+
+:::
