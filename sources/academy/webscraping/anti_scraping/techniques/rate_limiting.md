@@ -55,7 +55,7 @@ To set up the SessionPool for different rate-limiting scenarios, you can use var
 
 When dealing with frequent and unpredictable blockage, the `maxErrorScore` option can be set to trash a session after it's hit a certain number of errors.
 
-To learn more about all configurations available in `sessionPoolOptions`, refer to the [Crawlee documentation](https://crawlee.dev/api/core/interface/SessionPoolOptions).
+To learn more about all configurations available in `sessionPoolOptions`, refer to the [Crawlee documentation](https://crawlee.dev/js/api/basic-crawler/interface/SessionPoolOptions).
 
 > Don't worry too much about these configurations. Crawlee's defaults are usually good enough for the majority of use cases.
 
