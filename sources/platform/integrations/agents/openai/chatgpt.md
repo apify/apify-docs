@@ -1,93 +1,108 @@
 ---
 title: ChatGPT integration
 sidebar_label: ChatGPT
-description: Learn how to connect ChatGPT to the Apify MCP server to give your conversations access to real-time web data and Actor-powered automation tasks.
+description: Connect ChatGPT to the Apify MCP server as a custom plugin, sign in with OAuth, and run Actors from your chats to pull real-time web data into the conversation.
 slug: /integrations/chatgpt
 ---
 
 import ThirdPartyDisclaimer from '@site/sources/_partials/_third-party-integration.mdx';
-import { CreateApiTokenLink } from '@site/src/components/ApiToken';
+import FindGoogleMapsActorPrompt from '@site/sources/_partials/_find-google-maps-actor-prompt.mdx';
 
-The _ChatGPT_ integration enables you to connect ChatGPT to Apify's extensive library of [Actors](https://apify.com/store) through the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/getting-started/intro).
-This allows ChatGPT to access real-time web data and automation capabilities by using Apify tools directly in conversations.
-By default, the Apify MCP server exposes a set of tools that let you search and run any Actor you have access to, including all public Actors. For example, you can ask ChatGPT:
+The ChatGPT integration connects ChatGPT to Apify's library of [Actors](https://apify.com/store) through the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/getting-started/intro).
+ChatGPT can then search Apify Store, run Actors, and use real-time web data directly in your conversations.
 
-```prompt title="Get an Instagram profile"
-Find and run an Actor that scrapes Instagram profiles and gets the profile of @natgeo.
-```
-
-In this tutorial, you'll learn how to connect _ChatGPT_ to the _Apify MCP server_ using a custom connector.
+You add the [Apify MCP server](/mcp) to ChatGPT as a custom MCP server, which ChatGPT saves as a plugin.
 
 <ThirdPartyDisclaimer />
 
 ## Prerequisites
 
-Before connecting ChatGPT to Apify, you'll need:
+- [An Apify account](https://console.apify.com/sign-up) with a verified email address - sign up for free if you don't have one. ChatGPT signs in to your account with OAuth, so you don't need an API token.
+- A paid ChatGPT plan - the Free plan doesn't support custom MCP servers.
+- ChatGPT on the web - you add custom MCP servers at [chatgpt.com](https://chatgpt.com), not in the mobile app.
 
-- _An Apify account_ - If you don't have an Apify account already, you can [sign up](https://console.apify.com/sign-up)
-- _Apify API token_ - <CreateApiTokenLink /> This token authorizes the MCP server to run Actors on your behalf.
-- _An OpenAI account with access to ChatGPT_ - You need an OpenAI account to use ChatGPT.
-- _ChatGPT with Developer mode enabled_ - You must enable [Developer Mode](https://platform.openai.com/docs/guides/developer-mode) to add custom connectors (when the Developer mode is active, the message input box is outlined in orange).
+In ChatGPT Business, Enterprise, and Edu workspaces, an admin may need to add Apify for you. See [Add Apify for your workspace](#add-apify-for-your-workspace).
 
-## Create an MCP connector
+## Add Apify to ChatGPT
 
-1. In ChatGPT, go to **Settings > Apps & Connectors > Create**. If you don't see the **Create** button, enable Developer mode or reload the page.
+1. In ChatGPT, open [**Plugins**](https://chatgpt.com/plugins). Select **Add**, then select **Add custom MCP server**.
 
-1. Fill in the following fields:
+1. Fill in the form:
 
-    - **Name** - a user-facing title, e.g., `apify-mcp`
-    - **Description** - a short description of what the connector does
-    - **MCP Server URL** - choose one of the following:
-        - `https://mcp.apify.com` - use the default set of Apify tools
-        - `https://mcp.apify.com?tools=actors,docs,mtrunkat/url-list-download-html` - use specific tools
-        - Refer to [mcp.apify.com](https://mcp.apify.com) for details
-    - **Authentication** - OAuth, you don’t need to provide a client ID or secret.
+    - **Icon** (optional) - Upload the [Apify icon](https://mcp.apify.com/images/apify_icon_256.png). ChatGPT accepts PNG files up to 10 KB.
+    - **Name** - Enter a name for the plugin, for example `Apify`.
+    - **Description** (optional) - Enter a description, for example `Extract data from any website with thousands of scrapers, crawlers, and automations on Apify Store`.
+    - **Connection** - Keep **Server URL** and enter `https://mcp.apify.com` to use the default set of Apify tools. To choose different tools, build a URL in the [Apify MCP server configurator](https://mcp.apify.com). See [tool selection](/mcp#tool-selection) for all options.
+    - **Authentication** - Keep **OAuth**. You don't need to provide a client ID or secret.
 
-1. Select **Create** to proceed to the authentication page.
-You’ll be redirected to the Apify website to authorize ChatGPT to access your Apify account.
+1. Review the risk warning and select **I understand and want to continue**.
 
-![ChatGPT Create connection](../../images/chatgpt-connector.png)
+1. Select **Create as a plugin**.
 
-Once authorized, you'll return to ChatGPT and see a success message with a list of tools available from the Apify MCP server.
+ChatGPT doesn't let you edit the server URL later. To use a different set of tools, delete the plugin and add it again with a new URL.
 
-:::caution Cannot modify tools after creation
-ChatGPT does not allow modifying the selected tools after the connector is created.
-If you need to add or remove tools later, you'll need to create a new connector.
-:::
+## Sign in to Apify
 
-## Try the MCP connector in ChatGPT
+1. ChatGPT shows the plugin details. Select **Connect Apify**.
 
-Once your connector is ready:
+1. On the **Sign in with Apify** page, select the user or organization account ChatGPT should use.
 
-1. Open a **new chat** in ChatGPT.
-1. Click the **+** button near the message composer and select **More**.
-1. Choose your **Apify MCP connector** to add it to the conversation.
-1. Ask ChatGPT to use Apify tools, for example:
+1. On the **ChatGPT asks for permission** page, a warning says that the application was registered dynamically and wasn't verified by Apify. This warning is expected for ChatGPT.
 
-   ```prompt title="Summarize AI agent trends"
-   Search the web and summarize recent trends in AI agents.
-   ```
+    Check that the Apify account and the redirect URL `https://chatgpt.com/connector_platform_oauth_redirect` are correct, then select **Allow access**. ChatGPT gets full API access to the selected Apify account.
 
-You'll need to grant permission for each Apify tool when it's used for the first time.
-You should see ChatGPT calling Apify tools - such as the [RAG Web Browser](https://apify.com/apify/rag-web-browser) - to gather information.
+ChatGPT returns to the **Plugins** page. The connection stays authenticated for future chats. You can revoke access at any time in [Apify Console > Settings > API & Integrations](https://console.apify.com/settings/integrations): select **Revoke access** next to ChatGPT.
 
-![ChatGPT Apify tools](../../images/chatgpt-with-rag-web-browser.png)
+## Run your first prompt
+
+1. Open a new chat in ChatGPT.
+1. Type `@` in the message box and select the Apify plugin.
+1. Describe what you want in natural language, for example:
+
+    <FindGoogleMapsActorPrompt />
+
+ChatGPT searches Apify Store through the Apify MCP server and summarizes the top Actor's inputs, pricing, and output, without running the Actor.
+
+## Add Apify for your workspace
+
+In ChatGPT Business, Enterprise, and Edu workspaces, admins and owners control who can add custom MCP servers:
+
+- Business - only admins and owners can create and publish plugins for custom MCP servers.
+- Enterprise and Edu - admins and owners can give selected members permission to add custom MCP servers with role-based access control (RBAC). The permission name is **Create plugins with MCPs**. Only admins and owners can publish plugins to the workspace.
+
+To add Apify for the whole workspace, an admin or owner creates an MCP plugin in the ChatGPT admin console, using the values from [Add Apify to ChatGPT](#add-apify-to-chatgpt). For the steps, publishing, and access control, see [OpenAI's article on custom MCP servers](https://help.openai.com/en/articles/12584461).
+
+## Troubleshooting
+
+### The Add custom MCP server option is missing
+
+In Business, Enterprise, and Edu workspaces, only admins, owners, and members with permission can add custom MCP servers. Ask a workspace admin to add Apify for the workspace, as described in [Add Apify for your workspace](#add-apify-for-your-workspace).
+
+### ChatGPT doesn't use Apify
+
+Type `@` in the message box and select the Apify plugin, so ChatGPT uses it for that message. If Apify tools are missing, open Apify on the **Plugins** page and select **Refresh tools**.
+
+### Wrong Apify account
+
+On the **Plugins** page, open Apify and select **Connect another account**. Then choose the correct account on the **Sign in with Apify** page.
+
+To remove ChatGPT's access from the wrong account, revoke it in [Apify Console > Settings > API & Integrations](https://console.apify.com/settings/integrations). If it's an organization account, switch to that organization in Console first.
 
 ## Limitations
 
-- MCP integration in ChatGPT is still in _beta_ and may have some limitations or bugs.
-- Tool selection and execution can be _slow_, especially with the latest GPT models.
-- _Custom connectors_ are only available in ChatGPT _Developer mode_.
-- When creating connectors that include social media scrapers (Instagram, TikTok), OpenAI may display a _Safety Scan_ warning indicating that some tools might fetch sensitive data.
+- ChatGPT waits up to 45 seconds for an Actor run to finish. For longer runs, it can check on the run and fetch the results later in the chat.
+- The Apify MCP server doesn't search for or run [full-permission Actors](/mcp#excluded-actors).
+- Each Actor run consumes Apify platform usage from your plan on top of any ChatGPT usage. See [Apify billing](/account/billing).
 
 ## Related integrations
 
-- [OpenAI Assistants integration](/integrations/openai-assistants) - Use Apify Actors with OpenAI Assistants API via function calling
-- [OpenAI Agents SDK integration](/integrations/openai-agents) - Integrate Apify MCP server with OpenAI Agents SDK
+- [OpenAI Agents SDK integration](/integrations/openai-agents) - Use the Apify MCP server with the OpenAI Agents SDK
+- [Codex app integration](/integrations/codex-app) - Install the Apify plugin for Codex in the ChatGPT desktop app
+- [Claude.ai integration](/integrations/claude-ai) - Connect Apify to Claude in your browser
 
 ## Resources
 
-- [ChatGPT Developer mode](https://platform.openai.com/docs/guides/developer-mode) - Learn how to enable Developer Mode in ChatGPT
-- [Connectors and MCP servers](https://platform.openai.com/docs/guides/tools-connectors-mcp) - Official OpenAI documentation on using MCP servers with ChatGPT
-- [Apify MCP server](https://mcp.apify.com) - Interactive configuration tool for the Apify MCP server
+- [Connecting custom MCP servers in ChatGPT](https://help.openai.com/en/articles/12584461) - OpenAI's guide to custom MCP servers, including workspace settings
+- [Add custom MCP server](https://developers.openai.com/api/docs/guides/custom-mcp-server) - OpenAI's developer guide to connecting an MCP server to ChatGPT
+- [Apify MCP server configurator](https://mcp.apify.com) - Interactive configuration tool for the Apify MCP server
 - [Apify MCP documentation](/mcp) - Complete guide to using the Apify MCP server
