@@ -114,7 +114,7 @@ When inserting dynamic data, Bubble replaces the selected text. Place your curso
 
 ## Run Apify plugin actions from Bubble events
 
-Create workflows that run Apify plugin actions in response to events in your Bubble app, such as button clicks or form submissions.
+Create workflows that run Apify plugin actions in response to events in your Bubble app, such as button presses or form submissions.
 
 1. Open the **Workflow** tab and create a new workflow (for example, **When Run button is clicked**).
     - You can also click `Add workflow` button:
@@ -228,7 +228,7 @@ This approach avoids Bubble timeouts, keeps the UI responsive, and scales to lar
 
 ## Available Apify actions and data sources
 
-::: tip Check out the documentation
+:::tip Check out the documentation
 
 Each API call links to the Apify documentation. To learn more about any plugin action or data call, go to the **Plugins** page in your app, select the Apify plugin, and use the documentation links in the field descriptions.
 

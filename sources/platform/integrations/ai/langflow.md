@@ -33,13 +33,13 @@ Langflow can either be installed locally or used in the cloud. The cloud version
 
 :::
 
-First, install the Langflow platform using Python package and project manager [uv](https://docs.astral.sh/uv/):
+First, install the Langflow platform with its component bundles, which include the Apify components, using Python package and project manager [uv](https://docs.astral.sh/uv/):
 
 ```bash
-uv pip install langflow
+uv pip install "langflow[bundles]"
 ```
 
-After installing Langflow, you can start the platform:
+After installing Langflow, set the `LANGFLOW_SUPERUSER_PASSWORD` environment variable (you sign in to the UI as `langflow` with this password), then start the platform:
 
 ```bash
 uv run langflow run
@@ -51,7 +51,7 @@ When the platform is started, open the Langflow UI using `http://127.0.0.1:7860`
 
 ### Create a new flow
 
-On the Langflow welcome screen, click the **New Flow** button and then create **Blank Flow**:
+On the Langflow welcome screen, select the **New Flow** button and then create **Blank Flow**:
 ![New Flow screen - Blank Flow](../images/langflow/new_blank_flow.png)
 
 Now, you can start building your flow.
@@ -70,10 +70,10 @@ Set the **Run input** field to pass arguments to the Actor run, allowing it to s
 {"query": "what is monero?", "maxResults": 3}
 ```
 
-Click **Run**.
+Select **Run**.
 ![Flow - Apify Actors Run](../images/langflow/apify_actors_run.png)
 
-After the run finishes, click **Output** to view the results.
+After the run finishes, select **Output** to view the results.
 ![Flow - Apify Actors Output](../images/langflow/apify_actors_output.png)
 
 The output should look similar to this:
@@ -111,7 +111,7 @@ To be able to interact with the agent, add **Chat Input** and **Chat Output** co
 Then connect both Apify Actor components **Tool** outputs to the Agent component **Tools** input so that the agent can call the Apify Actors. The final flow that can search the web for a company's social media profiles and extract data from them should look like this:
 ![Flow - Final](../images/langflow/flow.png)
 
-Click the **Playground** button and chat with the agent to test the flow:
+Select the **Playground** button and chat with the agent to test the flow:
 ![Flow - Playground](../images/langflow/playground.png)
 
 Here is an example agent output for the following query:

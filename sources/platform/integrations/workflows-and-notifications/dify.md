@@ -65,9 +65,9 @@ Actions let you perform operations like running an Actor within a workflow. For 
 
 Add the **Run Actor** tool to your workflow and configure it with the following parameters:  
 
-- **Actor ID**: The unique ID of the Actor to run (for example, `2Mdma1N6Fd0y3QEjR` for Google Maps Scraper)  
-- **JSON body for input**: The JSON input for the Actor run  
-- **Wait for finish**: Select `True` to make the workflow wait for the run to complete
+- **Actor**: The unique ID of the Actor to run (for example, `2Mdma1N6Fd0y3QEjR` for Google Maps Extractor)  
+- **Input**: The JSON input for the Actor run  
+- **Wait for Finish**: Select `True` to make the workflow wait for the run to complete
 
 ```json title="Example of JSON input"
 {
@@ -91,13 +91,19 @@ You can now start the workflow and view the results.
 
 #### Run an Actor task  
 
-Add the **Run Actor task** tool to your workflow and enter the **Task ID** you want to execute. Add an **Output** node and map its output variable to the result from this tool.  
+Add the **Run Actor task** tool to your workflow and enter the **Task** you want to execute. Add an **Output** node and map its output variable to the result from this tool.  
 
 ![Run Actor Task Node](../images/dify-task-input.png)  
 
+#### Web Fetch
+
+Add the **Web Fetch** tool and enter the **URL** to fetch (for example, `https://docs.apify.com/`). In **Formats**, list the formats to return, separated by commas: `markdown`, `html`, `text`, `links`, or `raw`. Leave it empty to let Web Fetch pick a format based on the content type. Add an **Output** node and map its output variable to the result.
+
 #### Scrape Single URL  
 
-Add the **Scrape Single URL** tool and enter the **URL** to scrape (for example, `https://docs.apify.com/`). Select the **Crawler type**, use **Raw HTTP** for faster execution within Dify's timeout limits. Add an **Output** node and map its output variable to the result.  
+Dify lists this tool as **(Deprecated) Scrape Single URL**. The plugin will remove it in a future release and recommends the **Web Fetch** tool instead.
+
+Add the **(Deprecated) Scrape Single URL** tool and enter the **URL to scrape** (for example, `https://docs.apify.com/`). Select the **Crawler type**, use **Cheerio (Raw HTTP)** for faster execution within Dify's timeout limits. Add an **Output** node and map its output variable to the result.  
 
 ![Scrape Single URL Node](../images/dify-scrape-input.png)  
 
@@ -108,9 +114,9 @@ Add the **Get Dataset Items** tool and enter the **Dataset ID** to retrieve item
 ![Get Dataset Items Node](../images/dify-dataset-input.png)
 ![Get Dataset Items Node](../images/dify-dataset-flow.png)
 
-#### Get Key-Value Store
+#### Get Key-Value Store Record
 
-Add the **Get Key-Value Store** tool and enter the **Store ID** and **Key** for the record you want to retrieve. Add an **Output** node and map its output to the tool's result. You can also download files from the store.  
+Add the **Get Key-Value Store Record** tool and enter the **Key-Value Store ID** and **Key-Value Store Record Key** for the record you want to retrieve. Add an **Output** node and map its output to the tool's result. You can also download files from the store.  
 
 ![Get Key-Value Store Node](../images/dify-key-value-input.png)
 ![Get Key-Value Store Node](../images/dify-key-value-files.png)
@@ -121,7 +127,7 @@ Triggers enable your Dify application to respond automatically to Apify events, 
 
 ### Set up a webhook endpoint
 
-In Dify, navigate to **Plugins** from the top menu. Click on your plugin and look for **Endpoints** section. Select the **+** icon to create a new endpoint. Choose the **Workflow** or **Chatflow** application you want to trigger and give it a name. Select **Save**. Dify will generate two URLs.  
+In Dify, navigate to **Plugins** from the top menu. Select your plugin and look for **Endpoints** section. Select the **+** icon to create a new endpoint. Choose the **Workflow** or **Chatflow** application you want to trigger and give it a name. Select **Save**. Dify will generate two URLs.  
 
 ![Create Dify Endpoint](../images/dify-workflow-endpoints.png)
 ![Create Dify Endpoint](../images/dify-workflow-input.png)  
