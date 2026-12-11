@@ -11,7 +11,7 @@ import Example from '!!raw-loader!roa-loader!./dealing_with_dynamic_pages.js';
 
 ---
 
-## A quick experiment {#quick-experiment}
+## A quick experiment
 
 The [Warehouse store](https://warehouse-theme-metal.myshopify.com/) is a demo store run by Shopify. Each product page there ends with a **You may also like** section, which recommends other products from the store.
 
