@@ -1,6 +1,6 @@
 ---
 title: Extracting data
-description: Learn how to extract data from a page with evaluate functions, then how to parse it by using a second library called Cheerio.
+description: Learn how to extract data from a page with evaluate functions in Playwright and Puppeteer, then how to parse it in Node.js with a library called Cheerio.
 sidebar_position: 2
 slug: /puppeteer-playwright/executing-scripts/collecting-data
 pagination: true
@@ -9,18 +9,18 @@ pagination: true
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-**Learn how to extract data from a page with evaluate functions, then how to parse it by using a second library called Cheerio.**
+**Learn how to extract data from a page with evaluate functions in Playwright and Puppeteer, then how to parse it in Node.js with a library called Cheerio.**
 
 ---
 
-Now that we know how to execute scripts on a page, we're ready to learn a bit about data extraction. In this lesson, we'll be scraping all the on-sale products from our [Fakestore](https://demo-webstore.apify.org/search/on-sale) website. Playwright & Puppeteer offer two main methods for data extraction:
+Now that we know how to execute scripts on a page, we're ready to learn a bit about data extraction. In this lesson, we'll be scraping the on-sale products on the first page of the [Sales collection](https://warehouse-theme-metal.myshopify.com/collections/sales) in the Warehouse store, a demo store run by Shopify. Playwright & Puppeteer offer two main methods for data extraction:
 
 1. Directly in `page.evaluate()` and other evaluate functions such as `page.$$eval()`.
 2. In the Node.js context using a parsing library such as [Cheerio](https://www.npmjs.com/package/cheerio)
 
 :::tip Crawlee and parsing with Cheerio
 
-If you are using Crawlee, we highly recommend the [parseWithCheerio](https://crawlee.dev/api/playwright-crawler/interface/PlaywrightCrawlingContext#parseWithCheerio) function for unified data extraction syntax. This way, switching between browser and plain HTTP scraping is a breeze.
+If you are using Crawlee, we highly recommend the [parseWithCheerio](https://crawlee.dev/js/api/playwright-crawler/interface/PlaywrightCrawlingContext#parseWithCheerio) function for unified data extraction syntax. This way, switching between browser and plain HTTP scraping is a breeze.
 
 :::
 
@@ -37,7 +37,7 @@ import { chromium } from 'playwright';
 const browser = await chromium.launch({ headless: false });
 const page = await browser.newPage();
 
-await page.goto('https://demo-webstore.apify.org/search/on-sale');
+await page.goto('https://warehouse-theme-metal.myshopify.com/collections/sales');
 
 // code will go here
 
@@ -55,11 +55,11 @@ import puppeteer from 'puppeteer';
 const browser = await puppeteer.launch({ headless: false });
 const page = await browser.newPage();
 
-await page.goto('https://demo-webstore.apify.org/search/on-sale');
+await page.goto('https://warehouse-theme-metal.myshopify.com/collections/sales');
 
 // code will go here
 
-await page.waitForTimeout(10000);
+await new Promise((resolve) => setTimeout(resolve, 10000));
 
 await browser.close();
 ```
@@ -69,7 +69,7 @@ await browser.close();
 
 <!-- > Notice the slightly different syntax between Playwright and Puppeteer with `waitForLoadState('DOMContentLoaded')` and `waitForNavigation({ waitUntil: 'DOMContentLoaded' })`. Sometimes, the differences are fairly subtle like this, but later on we'll run into some more significant differences. -->
 
-## Extracting from the browser context {#extracting-in-page-evaluate}
+## Extracting from the browser context
 
 Whatever is returned from the callback function in `page.evaluate()` will be returned by the evaluate function, which means that we can set it to a variable like so:
 
@@ -83,11 +83,11 @@ We'll be returning a bunch of product objects from this function, which will be 
 
 ```js
 const products = await page.evaluate(() => {
-    const productCards = Array.from(document.querySelectorAll('a[class*="ProductCard_root"]'));
+    const productCards = Array.from(document.querySelectorAll('.product-item'));
 
     return productCards.map((element) => {
-        const name = element.querySelector('h3[class*="ProductCard_name"]').textContent;
-        const price = element.querySelector('div[class*="ProductCard_price"]').textContent;
+        const name = element.querySelector('.product-item__title').textContent.trim();
+        const price = element.querySelector('.price').lastChild.textContent.trim();
 
         return {
             name,
@@ -99,11 +99,26 @@ const products = await page.evaluate(() => {
 console.log(products);
 ```
 
+Each product card has two price elements, the sale price and the original price. `querySelector()` returns the first one, which is the sale price. Its last child node is the text with the amount, so we skip the visually hidden `Sale price` label.
+
 When we run this code, we see this logged to our console:
 
-![Products logged to the console](./images/log-products.png)
+```text
+[
+  {
+    name: 'JBL Flip 4 Waterproof Portable Bluetooth Speaker',
+    price: '$74.95'
+  },
+  {
+    name: 'Sony XBR-950G BRAVIA 4K HDR Ultra HD TV',
+    price: 'From $1,398.00'
+  },
+  { name: 'Sony SACS9 10" Active Subwoofer', price: '$158.00' },
+  ...
+]
+```
 
-## Using jQuery {#using-jquery}
+## Using jQuery
 
 Working with `document.querySelector` is cumbersome and quite verbose, but with the `page.addScriptTag()` function and the latest [jQuery CDN link](https://releases.jquery.com/), we can inject jQuery into the current page to gain access to its syntactical sweetness:
 
@@ -119,13 +134,13 @@ Now, since we're able to use jQuery, let's translate our vanilla JavaScript code
 await page.addScriptTag({ url: 'https://code.jquery.com/jquery-3.6.0.min.js' });
 
 const products = await page.evaluate(() => {
-    const productCards = Array.from($('a[class*="ProductCard_root"]'));
+    const productCards = Array.from($('.product-item'));
 
     return productCards.map((element) => {
         const card = $(element);
 
-        const name = card.find('h3[class*="ProductCard_name"]').text();
-        const price = card.find('div[class*="ProductCard_price"]').text();
+        const name = card.find('.product-item__title').text().trim();
+        const price = card.find('.price').first().contents().last().text().trim();
 
         return {
             name,
@@ -137,9 +152,9 @@ const products = await page.evaluate(() => {
 console.log(products);
 ```
 
-This will output the same exact result as the code in the previous section.
+Unlike `querySelector()`, jQuery's `find()` returns every matching element, so we use `first()` to keep only the sale price. With that, this will output the same exact result as the code in the previous section.
 
-## Parsing in the Node.js context {#parsing-in-node-context}
+## Parsing in the Node.js context
 
 One of the most popular parsing libraries for Node.js is [Cheerio](https://www.npmjs.com/package/cheerio), which can be used in tandem with Playwright and Puppeteer. It is extremely beneficial to parse the page's HTML in the Node.js context for a number of reasons:
 
@@ -165,7 +180,11 @@ Finally, we can create a `Cheerio` object based on our page's current content li
 const $ = load(await page.content());
 ```
 
-> It's important to note that this `$` object is static. If any content on the page changes, the `$` variable will not automatically be updated. It will need to be re-declared or re-defined.
+:::caution The $ object is static
+
+The `$` object is a snapshot of the page at the moment we call `load()`. If any content on the page changes later, `$` won't update automatically. To work with the new content, call `load(await page.content())` again.
+
+:::
 
 Here's our full code so far:
 
@@ -179,7 +198,7 @@ import { load } from 'cheerio';
 const browser = await chromium.launch({ headless: false });
 const page = await browser.newPage();
 
-await page.goto('https://demo-webstore.apify.org/search/on-sale');
+await page.goto('https://warehouse-theme-metal.myshopify.com/collections/sales');
 
 const $ = load(await page.content());
 
@@ -198,7 +217,7 @@ import { load } from 'cheerio';
 const browser = await puppeteer.launch({ headless: false });
 const page = await browser.newPage();
 
-await page.goto('https://demo-webstore.apify.org/search/on-sale');
+await page.goto('https://warehouse-theme-metal.myshopify.com/collections/sales');
 
 const $ = load(await page.content());
 
@@ -215,13 +234,13 @@ Now, to loop through all of the products, we'll make use of the `$` object and l
 ```js
 const $ = load(await page.content());
 
-const productCards = Array.from($('a[class*="ProductCard_root"]'));
+const productCards = Array.from($('.product-item'));
 
 const products = productCards.map((element) => {
     const card = $(element);
 
-    const name = card.find('h3[class*="ProductCard_name"]').text();
-    const price = card.find('div[class*="ProductCard_price"]').text();
+    const name = card.find('.product-item__title').text().trim();
+    const price = card.find('.price').first().contents().last().text().trim();
 
     return {
         name,
@@ -246,17 +265,17 @@ import { load } from 'cheerio';
 const browser = await chromium.launch({ headless: false });
 const page = await browser.newPage();
 
-await page.goto('https://demo-webstore.apify.org/search/on-sale');
+await page.goto('https://warehouse-theme-metal.myshopify.com/collections/sales');
 
 const $ = load(await page.content());
 
-const productCards = Array.from($('a[class*="ProductCard_root"]'));
+const productCards = Array.from($('.product-item'));
 
 const products = productCards.map((element) => {
     const card = $(element);
 
-    const name = card.find('h3[class*="ProductCard_name"]').text();
-    const price = card.find('div[class*="ProductCard_price"]').text();
+    const name = card.find('.product-item__title').text().trim();
+    const price = card.find('.price').first().contents().last().text().trim();
 
     return {
         name,
@@ -279,17 +298,17 @@ import { load } from 'cheerio';
 const browser = await puppeteer.launch({ headless: false });
 const page = await browser.newPage();
 
-await page.goto('https://demo-webstore.apify.org/search/on-sale');
+await page.goto('https://warehouse-theme-metal.myshopify.com/collections/sales');
 
 const $ = load(await page.content());
 
-const productCards = Array.from($('a[class*="ProductCard_root"]'));
+const productCards = Array.from($('.product-item'));
 
 const products = productCards.map((element) => {
     const card = $(element);
 
-    const name = card.find('h3[class*="ProductCard_name"]').text();
-    const price = card.find('div[class*="ProductCard_price"]').text();
+    const name = card.find('.product-item__title').text().trim();
+    const price = card.find('.price').first().contents().last().text().trim();
 
     return {
         name,
@@ -305,6 +324,6 @@ await browser.close();
 </TabItem>
 </Tabs>
 
-## Next up {#next}
+## Next up
 
 Our [next lesson](../reading_intercepting_requests.md) will be discussing something super cool - request interception and reading data from requests and responses. It's like using DevTools, except programmatically!
