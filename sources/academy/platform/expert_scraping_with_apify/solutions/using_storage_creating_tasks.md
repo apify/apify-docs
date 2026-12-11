@@ -15,7 +15,7 @@ pagination: true
 
 **Q: What are the differences between default (unnamed) and named storage? Which one would you use for everyday usage?**
 
-**A:** Unnamed storage is deleted when your plan's data retention period ends. Named storage is retained indefinitely. For everyday usage, it's best to use default unnamed storages unless the data should be retained for longer.
+**A:** Apify deletes unnamed storages when your plan's data retention period ends, but keeps named storages indefinitely. For everyday usage, it's best to use default unnamed storages unless the data needs to outlive the retention period.
 
 :::tip Named storages are easier to identify
 
