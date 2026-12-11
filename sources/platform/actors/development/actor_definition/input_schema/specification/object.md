@@ -42,6 +42,12 @@ The object where the proxy configuration is stored has the following structure:
 }
 ```
 
+If `apifyProxyGroups` is missing, Apify Proxy selects groups in [automatic mode](/proxy#automatic-mode).
+
+The proxy settings users choose affect what a run costs. For [pay-per-event](/actors/monetize/pay-per-event) Actors, Apify deducts platform usage, including proxy traffic, from your payout. For example, a user who selects `RESIDENTIAL` raises your costs. To make users pay for it instead, [pass platform usage costs on to users](/actors/monetize/pay-per-event#platform-usage-costs).
+
+The input schema can't limit which proxy groups users select. To restrict users to specific groups, check `apifyProxyGroups` in your Actor code before you create the proxy configuration. You can also leave the proxy field out of the input schema and set the groups in your code.
+
 Example of a black box object:
 
 ```json
