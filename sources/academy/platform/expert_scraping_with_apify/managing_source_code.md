@@ -58,7 +58,7 @@ And you're done! 🎉
 
 :::note Repository permissions
 
-Automatic builds work only if your connected GitHub account can administer the repository, which is the case for a repository you own. See [Continuous integration](/actors/development/deployment/continuous-integration) for details.
+Automatic builds work only if your connected GitHub account can administer the repository, which is the case for a repository you own. See [Automated builds](/actors/development/deployment/continuous-integration#automatic-builds) for details.
 
 :::
 
