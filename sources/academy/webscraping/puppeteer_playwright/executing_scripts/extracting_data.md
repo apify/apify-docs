@@ -20,7 +20,7 @@ Now that we know how to execute scripts on a page, we're ready to learn a bit ab
 
 :::tip Crawlee and parsing with Cheerio
 
-If you are using Crawlee, we highly recommend the [parseWithCheerio](https://crawlee.dev/api/playwright-crawler/interface/PlaywrightCrawlingContext#parseWithCheerio) function for unified data extraction syntax. This way, switching between browser and plain HTTP scraping is a breeze.
+If you are using Crawlee, we highly recommend the [parseWithCheerio](https://crawlee.dev/js/api/playwright-crawler/interface/PlaywrightCrawlingContext#parseWithCheerio) function for unified data extraction syntax. This way, switching between browser and plain HTTP scraping is a breeze.
 
 :::
 
