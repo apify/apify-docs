@@ -79,20 +79,20 @@ properties:
   isListed:
     type: [boolean, "null"]
     examples: [true]
-    description: Whether the Actor is listed in Apify Store. `null` while the listing is pending, `false` when the Actor
+    description: Whether the Actor is listed in Apify Store. `null` while the listing is pending.
       was delisted.
   listedAt:
     type: [string, "null"]
     format: date-time
     examples: ["2026-03-02T10:15:00.000Z"]
     description: The date and time the Actor was last listed in Apify Store. Follows the ISO 8601 format.
-      It is kept after delisting, so it can be set together with `delistedAt`.
+      Delisting the Actor doesn't clear this value.
   delistedAt:
     type: [string, "null"]
     format: date-time
     examples: [null]
     description: The date and time the Actor was last delisted from Apify Store. Follows the ISO 8601 format.
-      It is kept after listing again, so it can be set together with `listedAt`.
+      Listing the Actor again doesn't clear this value.
   deploymentKey:
     type: string
     examples: [ssh-rsa AAAA ...]
