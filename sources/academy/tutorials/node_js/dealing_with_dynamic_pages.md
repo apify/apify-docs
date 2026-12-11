@@ -99,7 +99,7 @@ Let's change a few lines of our code to switch the crawler type from CheerioCraw
 
 > Also, don't forget to run `npm i puppeteer` in order to install the `puppeteer` package!
 
-Running JavaScript isn't enough on its own, though. The browser fetches the recommendations with a separate request, so they can still be missing at the moment our code reads the page. To make sure our scraper doesn't race the page, we'll tell it to wait until at least one recommended product appears, using the [`page.waitForSelector()`](https://pptr.dev/api/puppeteer.page.waitforselector) function:
+The browser fetches the recommendations with a separate request after it gets the page's HTML. Usually they're in place by the time our code reads the page, but on a slow connection or a busy server they might not be yet, and the scraper would quietly return no products. To make the scraper more reliable, we'll tell it to wait until at least one recommended product appears, using the [`page.waitForSelector()`](https://pptr.dev/api/puppeteer.page.waitforselector) function:
 
 <RunnableCodeBlock className="language-js" type="puppeteer">
     {Example}
