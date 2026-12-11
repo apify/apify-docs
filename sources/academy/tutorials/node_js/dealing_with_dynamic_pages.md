@@ -1,5 +1,5 @@
 ---
-title: How to scrape from dynamic pages
+title: How to scrape dynamic pages
 description: Learn about dynamic pages and dynamic content. How can we find out if a page is dynamic? How do we programmatically scrape dynamic content?
 sidebar_position: 14.4
 slug: /node-js/dealing-with-dynamic-pages
