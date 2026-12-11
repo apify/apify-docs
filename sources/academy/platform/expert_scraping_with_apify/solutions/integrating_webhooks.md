@@ -251,7 +251,7 @@ Additionally, the **filter-actor** should have a new run. Its **Output** tab sho
 
 ![Output tab of a filter-actor run in Apify Console with the filtered dataset in a table](./images/dataset-preview.svg)
 
-## Quiz answers 📝 {#quiz-answers}
+## Quiz answers 📝
 
 **Q: How do you allocate more CPU for an Actor's run?**
 

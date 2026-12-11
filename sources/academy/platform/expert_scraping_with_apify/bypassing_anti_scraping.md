@@ -17,7 +17,7 @@ It is generally quite difficult to recognize the anti-scraping protections a pag
 
 You might have already noticed that we've been using the `RESIDENTIAL` proxy group in the `proxyConfiguration` within our Amazon scraping Actor. But what does that mean? This is a proxy group from [Apify Proxy](https://apify.com/proxy) which has been preventing us from being blocked by Amazon this entire time. We'll be learning more about proxies and Apify Proxy in this lesson.
 
-## Learning 🧠 {#learning}
+## Learning 🧠
 
 - Skim [this page](https://apify.com/proxy) for a general idea of Apify Proxy.
 - Give the [proxy documentation](/proxy) a solid readover (feel free to skip most of the examples).
@@ -25,7 +25,7 @@ You might have already noticed that we've been using the `RESIDENTIAL` proxy gro
 - Gain a solid understanding of the [SessionPool](https://crawlee.dev/api/core/class/SessionPool).
 - Look at a few Actors on the [Apify store](https://apify.com/store). How are they utilizing proxies?
 
-## Knowledge check 📝 {#quiz}
+## Knowledge check 📝
 
 1. What are the different types of proxies that Apify proxy offers? What are the main differences between them?
 2. Which proxy groups do users get on the free plan? Can they access the proxy from their computer?

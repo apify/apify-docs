@@ -42,7 +42,7 @@ Take a look at the files within the project. You'll notice that there is a `Dock
 
 Webhooks are a powerful tool that can be used for just about anything. You can set up actions to be taken when an Actor reaches a certain state (started, failed, succeeded, etc). These actions usually take the form of an API call (generally a POST request).
 
-## Learning 🧠 {#learning}
+## Learning 🧠
 
 Prior to moving forward, please read over these resources:
 
@@ -51,7 +51,7 @@ Prior to moving forward, please read over these resources:
 - Learn about [Actor-to-Actor integrations](/integrations/actors), which Apify Console offers as the main way to chain Actors.
 - Learn [how to run Actors](/academy/api/run-actor-and-retrieve-data-via-api) using Apify's REST API.
 
-## Knowledge check 📝 {#quiz}
+## Knowledge check 📝
 
 1. How do you allocate more CPU for an Actor's run?
 2. Within itself, can you get the exact time that an Actor was started?

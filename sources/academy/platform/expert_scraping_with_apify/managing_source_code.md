@@ -13,7 +13,7 @@ pagination: true
 
 In this brief lesson, we'll discuss how to better manage an Actor's source code. Until now, you've worked on your Actors' code locally and pushed it directly to the Apify platform. However, there's a better and more standard way.
 
-## Learning 🧠 {#learning}
+## Learning 🧠
 
 Thus far, every time we've updated our code on the Apify platform, we've used the `apify push` CLI command; however, this can be problematic for a few reasons - mainly because, if someone else wants to make a change to/maintain your code, they don't have access to it, as it is on your local machine.
 
@@ -21,7 +21,7 @@ If you're not yet familiar with Git, please get familiar with it through the [Gi
 
 Also, try to explore the **Web IDE** in **filter-actor**, which you created in the previous lesson, before moving forward.
 
-## Knowledge check 📝 {#quiz}
+## Knowledge check 📝
 
 1. Do you have to rebuild an Actor each time the source code is changed?
 2. In Git, what is the difference between **pushing** changes and making a **pull request**?

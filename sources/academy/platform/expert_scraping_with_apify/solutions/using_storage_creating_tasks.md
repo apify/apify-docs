@@ -7,7 +7,7 @@ slug: /expert-scraping-with-apify/solutions/using-storage-creating-tasks
 pagination: true
 ---
 
-## Quiz answers 📝 {#quiz-answers}
+## Quiz answers 📝
 
 **Q: What is the relationship between Actors and tasks?**
 
