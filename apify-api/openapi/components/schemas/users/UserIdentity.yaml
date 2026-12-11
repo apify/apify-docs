@@ -1,0 +1,9 @@
+title: UserIdentity
+required:
+  - id
+type: object
+properties:
+  id:
+    type: string
+    description: ID of the user account that the token acts for.
+    examples: [YiKoxjkaS9gjGTqhF]

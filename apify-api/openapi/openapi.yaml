@@ -785,6 +785,8 @@ paths:
     $ref: paths/users/users@me@usage@monthly.yaml
   /v2/users/me/limits:
     $ref: paths/users/users@me@limits.yaml
+  /v2/users/me/identity:
+    $ref: paths/users/users@me@identity.yaml
   "/v2/users/{userId}/usage/monthly":
     $ref: "paths/users/users@{userId}@usage@monthly.yaml"
   "/v2/users/{userId}/limits":
