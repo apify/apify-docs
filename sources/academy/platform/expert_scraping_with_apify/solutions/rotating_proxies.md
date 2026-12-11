@@ -66,7 +66,7 @@ const crawler = new CheerioCrawler({
 
 And that's it! We've successfully configured the session pool to match the task's requirements.
 
-## Limiting proxy location {#limiting-proxy-location}
+## Limiting proxy location
 
 The scraper already uses proxies only from the US, thanks to the `countryCode` key in our `ProxyConfiguration`:
 
@@ -79,7 +79,7 @@ const proxyConfiguration = await Actor.createProxyConfiguration({
 
 Amazon adjusts the page to the location of the visitor. If our scraper used proxies from all over the world, Amazon would show prices in many different currencies, and we wouldn't be able to compare them. With proxies from the US, all prices are in US dollars.
 
-## Quiz answers {#quiz-answers}
+## Quiz answers
 
 **Q: What are the different types of proxies that Apify proxy offers? What are the main differences between them?**
 
