@@ -11,7 +11,7 @@ import Example from '!!raw-loader!roa-loader!./dealing_with_dynamic_pages.js';
 
 ---
 
-## A quick experiment
+## Try CheerioCrawler first
 
 The [Warehouse store](https://warehouse-theme-metal.myshopify.com/) is a demo store run by Shopify. Each product page there ends with a **You may also like** section, which recommends other products from the store.
 
@@ -103,7 +103,7 @@ This happens because CheerioCrawler makes static HTTP requests, so it only gets 
 
 What's the solution? We need a tool that runs the page's JavaScript just like a regular browser does: a headless browser.
 
-## Scraping dynamic content
+## Scrape with a headless browser
 
 Let's change a few lines of our code to switch the crawler type from CheerioCrawler to PuppeteerCrawler, which will run a headless browser and execute the page's JavaScript.
 
@@ -147,7 +147,7 @@ If a website you scrape inserts content or image URLs only after scrolling, use 
 
 :::
 
-## Small recap
+## Recap
 
 Making static HTTP requests only downloads the HTML the server responds with. To get content that JavaScript adds later, we can use a headless browser, which runs the page's JavaScript for us.
 
