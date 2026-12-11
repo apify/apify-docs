@@ -34,29 +34,31 @@ apify push
 
 Then open the **academy-amazon-scraper** Actor in [Apify Console](https://console.apify.com/actors) and start it to check that it works. A run with the default input costs a few cents. The project's README explains how the scraper works, so read it before moving on.
 
-## Advanced Actor overview {#advanced-actors}
+## Advanced Actor overview
 
-Take a look at the files within the project. You'll notice that there is a `Dockerfile` in the project's root folder. Every single Actor has a Dockerfile (the Actor's **Image**) which tells Docker how to start a container on the Apify platform which can successfully run the Actor's code. "Apify Actors" is a serverless platform that runs multiple Docker containers. For a deeper understanding of Actor Dockerfiles, see [Running in Docker](/sdk/js/docs/guides/docker-images).
+Take a look at the files within the project. You'll notice that there is a `Dockerfile` in the project's root folder. Every single Actor has a Dockerfile (the Actor's **Image**) which tells Docker how to start a container on the Apify platform which can successfully run the Actor's code. "Apify Actors" is a serverless platform that runs multiple Docker containers. For a deeper understanding of Actor Dockerfiles, see [Actor Dockerfile and base images](/actors/development/actor-definition/dockerfile).
 
 ## Webhooks {#webhooks}
 
 Webhooks are a powerful tool that can be used for just about anything. You can set up actions to be taken when an Actor reaches a certain state (started, failed, succeeded, etc). These actions usually take the form of an API call (generally a POST request).
 
-## Learning 🧠 {#learning}
+## Learning 🧠
 
 Prior to moving forward, please read over these resources:
 
 - Read about [running Actors, handling Actor inputs, memory and CPU](/actors/running).
 - Learn about [Actor webhooks](/integrations/webhooks), which we will implement in this lesson's task.
+- Learn about [Actor-to-Actor integrations](/integrations/actors), which Apify Console offers as the main way to chain Actors.
 - Learn [how to run Actors](/academy/api/run-actor-and-retrieve-data-via-api) using Apify's REST API.
 
-## Knowledge check 📝 {#quiz}
+## Knowledge check 📝
 
 1. How do you allocate more CPU for an Actor's run?
 2. Within itself, can you get the exact time that an Actor was started?
 3. What are the types of default storages connected to an Actor's run?
 4. Can you change the allocated memory of an Actor while it's running?
 5. How can you run an Actor with Puppeteer on the Apify platform with headless mode set to `false`?
+6. How do Actor-to-Actor integrations relate to webhooks?
 
 ## Our task {#our-task}
 
