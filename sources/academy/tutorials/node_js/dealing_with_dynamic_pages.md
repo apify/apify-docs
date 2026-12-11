@@ -89,7 +89,7 @@ The scraper found no products at all. This is strange, because in the browser, w
 </header><div class="product-recommendations"></div>
 ```
 
-The reason this is happening is because CheerioCrawler makes static HTTP requests, so it only gets the HTML the server responds with. After the page loads in a browser, JavaScript sends one more request to the store, gets the recommended products, and inserts them into the page. Any elements generated dynamically like this (usually after XHR/Fetch requests) are not part of the downloaded HTML, and therefore are not accessible through the `$` object.
+This happens because CheerioCrawler makes static HTTP requests, so it only gets the HTML the server responds with. After the page loads in a browser, JavaScript sends one more request to the store, gets the recommended products, and inserts them into the page. Any elements generated dynamically like this (usually after XHR/Fetch requests) aren't part of the downloaded HTML, so they aren't accessible through the `$` object.
 
 What's the solution? We need to use something that is able to allow the page to follow through with the entire load process - a headless browser.
 
