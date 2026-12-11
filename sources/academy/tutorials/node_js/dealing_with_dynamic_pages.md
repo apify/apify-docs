@@ -75,6 +75,8 @@ await crawler.run([{ url: 'https://warehouse-theme-metal.myshopify.com/products/
 
 > Here, we are using the [`Array.prototype.map()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map) function to loop through all of the product elements and save them into an array we call `results` all at the same time.
 
+Products on sale show two prices, the sale price and the original one, and both have the `price` class. Cheerio's `find()` returns both, so we use `first()` to keep the sale price, and `contents().last()` to skip the visually hidden `Sale price` label.
+
 After running it, you might expect a list of products. **But wait...** What's that being logged to the console?
 
 ```text
