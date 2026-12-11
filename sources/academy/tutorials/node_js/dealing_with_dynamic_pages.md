@@ -127,7 +127,7 @@ Here's the full code with all the changes:
     {Example}
 </RunnableCodeBlock>
 
-Let's run this and check our dataset results...
+Let's run the scraper and check the first item in our dataset:
 
 ```json
 {
