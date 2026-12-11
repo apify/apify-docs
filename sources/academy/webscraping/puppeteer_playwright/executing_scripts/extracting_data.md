@@ -13,7 +13,7 @@ import TabItem from '@theme/TabItem';
 
 ---
 
-Now that we know how to execute scripts on a page, we're ready to learn a bit about data extraction. In this lesson, we'll be scraping the on-sale products listed on the first page of the [Sales page](https://warehouse-theme-metal.myshopify.com/collections/sales) of the Warehouse store, a demo store run by Shopify. Playwright & Puppeteer offer two main methods for data extraction:
+Now that we know how to execute scripts on a page, we're ready to learn a bit about data extraction. In this lesson, we'll be scraping the on-sale products on the first page of the [Sales collection](https://warehouse-theme-metal.myshopify.com/collections/sales) in the Warehouse store, a demo store run by Shopify. Playwright & Puppeteer offer two main methods for data extraction:
 
 1. Directly in `page.evaluate()` and other evaluate functions such as `page.$$eval()`.
 2. In the Node.js context using a parsing library such as [Cheerio](https://www.npmjs.com/package/cheerio)
