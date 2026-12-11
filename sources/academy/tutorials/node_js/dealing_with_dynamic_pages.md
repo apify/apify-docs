@@ -89,7 +89,9 @@ After running it, you might expect a list of products, but the console shows thi
 []
 ```
 
-The scraper found no products at all. This is strange, because in the browser, we can see the recommended products, and DevTools shows the `.product-item` elements inside the `.product-recommendations` element. DevTools shows the page after the browser has run its JavaScript, though, so let's look at the HTML the server sends us. Paste `view-source:https://warehouse-theme-metal.myshopify.com/products/jbl-flip-4-waterproof-portable-bluetooth-speaker` into your browser's address bar (or download the page with `curl`) and search for `product-recommendations`. The section is there, but the element which should contain the products is empty:
+The scraper found no products at all. This is strange, because in the browser, we can see the recommended products, and DevTools shows the `.product-item` elements inside the `.product-recommendations` element. DevTools shows the page after the browser has run its JavaScript, though, so let's look at the HTML the server sends us.
+
+Paste `view-source:https://warehouse-theme-metal.myshopify.com/products/jbl-flip-4-waterproof-portable-bluetooth-speaker` into your browser's address bar (or download the page with `curl`) and search for `product-recommendations`. The section is there, but the element that should contain the products is empty:
 
 ```html
 <header class="section__header">
