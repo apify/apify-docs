@@ -109,9 +109,9 @@ Let's run this and check our dataset results...
 
 ```json
 {
-  "title": "JBL Charge 3 Portable Bluetooth Speaker",
-  "price": "$99.95",
-  "image": "https://warehouse-theme-metal.myshopify.com/cdn/shop/products/30667e89f98c50c9a57a8f10d34d3cc3.jpg?v=1559655757&width=1225"
+  "title": "Sony XBR-950G BRAVIA 4K HDR Ultra HD TV",
+  "price": "From $1,398.00",
+  "image": "https://warehouse-theme-metal.myshopify.com/cdn/shop/products/sonyxbr55front_f72cc8ff-fcd6-4141-b9cc-e1320f867785.jpg?v=1559061527&width=2571"
 }
 ```
 
