@@ -105,7 +105,11 @@ What's the solution? We need to use something that is able to allow the page to 
 
 Let's change a few lines of our code to switch the crawler type from CheerioCrawler to PuppeteerCrawler, which will run a headless browser and execute the page's JavaScript. PuppeteerCrawler doesn't give us the `$` object directly. Instead, our request handler calls [`parseWithCheerio()`](https://crawlee.dev/js/api/puppeteer-crawler/interface/PuppeteerCrawlingContext#parseWithCheerio) to create `$` from the page's current content. The extraction code itself stays the same. We'll also save the results to a [dataset](https://crawlee.dev/js/docs/guides/result-storage#dataset) instead of logging them.
 
-> Also, don't forget to run `npm i puppeteer` in order to install the `puppeteer` package!
+PuppeteerCrawler needs the `puppeteer` package, so let's install it first:
+
+```shell
+npm i puppeteer
+```
 
 The browser fetches the recommendations with a separate request after it gets the page's HTML. Usually they're in place by the time our code reads the page. On a slow connection or a busy server, though, they might not be there yet, and the scraper would return no products without any error.
 
