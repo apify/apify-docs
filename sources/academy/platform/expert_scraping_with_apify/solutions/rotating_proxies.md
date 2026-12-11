@@ -22,7 +22,11 @@ const proxyConfiguration = await Actor.createProxyConfiguration({
 
 The starter comes with this configuration ready, so we haven't had to think about it so far. When you [create a `ProxyConfiguration`](../../../webscraping/anti_scraping/mitigation/using_proxies.md) and pass it to a crawler, Crawlee will make the crawler automatically rotate through the proxies. This entire time, we've been using the `RESIDENTIAL` proxy group to avoid being blocked by Amazon.
 
-> Go ahead and try commenting out the proxy configuration code then running the scraper. What happens?
+:::tip Try it without proxies
+
+Go ahead and try commenting out the proxy configuration code then running the scraper. What happens?
+
+:::
 
 In order to rotate sessions, we must utilize the [`SessionPool`](https://crawlee.dev/api/core/class/SessionPool), which our crawler has actually been using all along, because the `useSessionPool` option is `true` by default. The SessionPool advances the concept of proxy rotation by tying proxies to user-like sessions and rotating those instead. In addition to a proxy, each user-like session has cookies attached to it and, potentially, a browser fingerprint as well.
 
