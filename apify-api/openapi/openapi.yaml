@@ -100,15 +100,6 @@ info:
     Optionally, you can include the query parameters described in the [Run Actor](/api/v2/actors-runs-post) section to customize your
     run.
 
-    If you're using Node.js, the best way to run an Actor is using the
-    `Apify.call()` method from the [Apify
-    SDK](https://sdk.apify.com/docs/api/apify#apifycallactid-input-options). It
-    runs the Actor using the account you are currently logged into (determined
-    by the [secret API token](https://console.apify.com/account#/integrations)).
-    The result is an [Actor run
-    object](https://sdk.apify.com/docs/typedefs/actor-run) and its output (if
-    any).
-
     A typical workflow is as follows:
 
     1. Run an Actor or task using the [Run Actor](/api/v2/actors-runs-post) or
@@ -127,6 +118,19 @@ info:
     endpoint. This will ensure that the request waits for 300 seconds (5
     minutes) for the run to finish and returns its output. If the run takes
     longer, the request will time out and throw an error.
+
+    ### Use the Apify SDK for JavaScript
+
+    In Node.js, you can run an Actor with the
+    [`Actor.call()`](https://docs.apify.com/sdk/js/reference/class/Actor#call)
+    method of the [Apify SDK](https://docs.apify.com/sdk/js). It starts the
+    Actor with the [API token](https://docs.apify.com/account/api-tokens)
+    from the `APIFY_TOKEN` environment variable or the one you pass to the method.
+    It waits for the run to finish and returns an [Actor
+    run](https://docs.apify.com/sdk/js/reference/interface/ActorRun) object.
+
+    To get the run's results, read its default dataset with the
+    [Get dataset items](/api/v2/dataset-items-get) endpoint.
 
     ## Legacy `/v2/acts/` URL prefix
     <span id="/introduction/legacy-acts-prefix"></span>
