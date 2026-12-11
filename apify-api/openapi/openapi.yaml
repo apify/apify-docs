@@ -119,16 +119,15 @@ info:
     minutes) for the run to finish and returns its output. If the run takes
     longer, the request will time out and throw an error.
 
-    ### Use an API client
+    ### Use the Apify SDK for JavaScript
 
     In Node.js, you can run an Actor with the
-    [`call()`](https://docs.apify.com/api/client/js/reference/class/ActorClient#call)
-    method of the [Apify API client for
-    JavaScript](https://docs.apify.com/api/client/js/docs). It starts the Actor
-    with your [API token](https://console.apify.com/settings/integrations),
-    waits for the run to finish, and returns the run object, the same one the
-    [Get Actor run](/api/v2/actor-run-get) endpoint
-    returns.
+    [`Actor.call()`](https://docs.apify.com/sdk/js/reference/class/Actor#call)
+    method of the [Apify SDK](https://docs.apify.com/sdk/js). It starts the
+    Actor with the [API token](https://docs.apify.com/account/api-tokens)
+    from the `APIFY_TOKEN` environment variable or the one you pass to the method.
+    It waits for the run to finish and returns an [Actor
+    run](https://docs.apify.com/sdk/js/reference/interface/ActorRun) object.
 
     To get the run's results, read its default dataset with the
     [Get dataset items](/api/v2/dataset-items-get) endpoint.
