@@ -48,7 +48,7 @@ git push -u origin main
 
 Once the code is on GitHub, open your **academy-amazon-scraper** Actor in Apify Console. On the **Source** tab, change **Source type** from **Web IDE**, which is what we've been using so far, to **Git repository**.
 
-Select **Change** in the **Provider** row and connect your GitHub account. Then, go ahead and paste the link to your repository into the **Git URL** text field and click **Save**. For more details, see [Source types](/actors/development/deployment/source-types#git-repository).
+Select **Change** in the **Provider** row and connect your GitHub account. Then, go ahead and paste the link to your repository into the **Git URL** text field and select **Save**. For more details, see [Source types](/actors/development/deployment/source-types#git-repository).
 
 The final step is to check your **Build settings**. Under the Git URL field, there're two options: **Automatic builds** and **Manual builds**. Select **Automatic builds**. It tells Apify to rebuild your Actor whenever you push to GitHub.
 
