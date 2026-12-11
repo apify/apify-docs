@@ -124,15 +124,15 @@ Each successful request costs 3 units for the page fetch. When the website block
 | Add-on | Units |
 | --- | --- |
 | Page fetch | 3 |
-| + Residential proxy | +3 |
-| + Anti-bot solver | +4 |
-| + JavaScript rendering | +10 |
+| + Premium proxy | +3 |
+| + Captcha solving | +4 |
+| + Browser rendering | +10 |
 
-Add-ons stack, so a request costs 3, 6, 10 or 20 units. For example, a request that needed the anti-bot solver also went through a residential proxy, so it costs 3 + 3 + 4 = 10 units.
+Add-ons stack, so a request costs 3, 6, 10 or 20 units. For example, a request that needed captcha solving also went through a premium proxy, so it costs 3 + 3 + 4 = 10 units.
 
 Unblocker always starts with the cheapest method and switches to a more powerful one only when the website blocks the request, so you pay for the least that works. If Unblocker can't get a response from the website, you aren't charged.
 
-If you set a `country`, Unblocker always uses a residential proxy, so each request costs at least 6 units.
+If you set a `country`, Unblocker always uses a premium proxy, so each request costs at least 6 units.
 
 To see what a request cost, check the `x-apify-unblocker-units` response header. Each successful response includes it with the number of units the request used.
 
