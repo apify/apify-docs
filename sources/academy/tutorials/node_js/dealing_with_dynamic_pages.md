@@ -75,7 +75,7 @@ await crawler.run([{ url: 'https://warehouse-theme-metal.myshopify.com/products/
 
 > Here, we are using the [`Array.prototype.map()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map) function to loop through all of the product elements and save them into an array we call `results` all at the same time.
 
-After running it, you might expect a list of ten products. **But wait...** What's that being logged to the console?
+After running it, you might expect a list of products. **But wait...** What's that being logged to the console?
 
 ```text
 []
@@ -115,7 +115,7 @@ Let's run this and check our dataset results...
 }
 ```
 
-Each of the ten products looks like this, and each image is a valid link that can be visited. These are the results we were after. The store decides which products to recommend, so your results might differ slightly.
+Each product looks like this, and each image is a valid link that can be visited. These are the results we were after. The store decides which products to recommend, so your results might differ slightly.
 
 :::note Lazy-loaded content
 
