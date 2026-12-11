@@ -50,11 +50,17 @@ Once the code is on GitHub, open your **academy-amazon-scraper** Actor in Apify 
 
 Select **Change** in the **Provider** row and connect your GitHub account. Then, go ahead and paste the link to your repository into the **Git URL** text field and click **Save**. For more details, see [Source types](/actors/development/deployment/source-types#git-repository).
 
-The final step is to check your **Build settings**. Under the Git URL field, there're two options: **Automatic builds** and **Manual builds**. Select **Automatic builds**. It tells Apify to rebuild your Actor whenever you push to GitHub. Automatic builds work only if your connected GitHub account can administer the repository, which is the case for a repository you own. See [Continuous integration](/actors/development/deployment/continuous-integration) for details.
+The final step is to check your **Build settings**. Under the Git URL field, there're two options: **Automatic builds** and **Manual builds**. Select **Automatic builds**. It tells Apify to rebuild your Actor whenever you push to GitHub.
 
 ![Build settings with Automatic builds selected](./images/build-settings.webp)
 
 And you're done! 🎉
+
+:::note Repository permissions
+
+Automatic builds work only if your connected GitHub account can administer the repository, which is the case for a repository you own. See [Continuous integration](/actors/development/deployment/continuous-integration) for details.
+
+:::
 
 ## Quick chat about code management {#code-management}
 
