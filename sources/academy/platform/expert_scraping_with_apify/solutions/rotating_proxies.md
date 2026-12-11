@@ -97,13 +97,13 @@ Amazon adjusts the page to the location of the visitor. If our scraper used prox
 
 **A:** No, because most websites tie an IP address to a session. If you start making requests with cookies used with a different IP address, the website might see it as unusual activity and either block the scraper or automatically log out.
 
-**Q: Construct a proxy URL that will select proxies only from the US.**
+**Q: How do you make the scraper use proxies only from the US?**
 
-**A:** Add the `country-US` parameter to the proxy [username](/proxy#username-parameters), next to the proxy group. For example, to use US residential proxies: `http://groups-RESIDENTIAL,country-US:<proxy_password>@proxy.apify.com:8000`
+**A:** Set `countryCode: 'US'` in the options of `Actor.createProxyConfiguration()`, as shown in [Limiting proxy location](#limiting-proxy-location). When you connect to Apify Proxy without the SDK, add the `country` parameter to the proxy [username](/proxy#username-parameters) instead.
 
 **Q: What do you need to do to rotate a proxy (one proxy usually has one IP)? How does this differ for CheerioCrawler and PuppeteerCrawler?**
 
-**A:** Making a new request with the proxy endpoint above will automatically rotate it. Sessions can also be used to automatically do this. While proxy rotation is fairly straightforward for Cheerio, it's more complex in Puppeteer, as you have to retire the browser each time a new proxy is rotated in. The SessionPool will automatically retire a browser when a session is retired. Sessions can be manually retired with `session.retire()`.
+**A:** Each new request through Apify Proxy automatically gets a different proxy. Sessions can also be used to automatically do this. While proxy rotation is fairly straightforward for Cheerio, it's more complex in Puppeteer, as you have to retire the browser each time a new proxy is rotated in. The SessionPool will automatically retire a browser when a session is retired. Sessions can be manually retired with `session.retire()`.
 
 **Q: Name a few different ways how a website can prevent you from scraping it.**
 

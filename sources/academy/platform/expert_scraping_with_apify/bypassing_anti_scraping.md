@@ -31,7 +31,7 @@ You might have already noticed that we've been using the `RESIDENTIAL` proxy gro
 2. Which proxy groups do users get on the free plan? Can they access the proxy from their computer?
 3. How can you prevent an error from occurring if one of the proxy groups that a user has is removed? What are the best practices for these scenarios?
 4. Does it make sense to rotate proxies when you are logged into a website?
-5. Construct a proxy URL that will select proxies **only from the US**.
+5. How do you make the scraper use proxies **only from the US**?
 6. What do you need to do to rotate a proxy (one proxy usually has one IP)? How does this differ for CheerioCrawler and PuppeteerCrawler?
 7. Name a few different ways how a website can prevent you from scraping it.
 
