@@ -1,0 +1,44 @@
+UnauthorizedErrorType:
+  type: string
+  enum:
+    - token-not-provided
+    - user-or-token-not-found
+
+UnauthorizedErrorDetail:
+  allOf:
+    - $ref: ../ErrorDetail.yaml
+    - type: object
+      properties:
+        type:
+          $ref: "#/UnauthorizedErrorType"
+
+UnauthorizedError:
+  type: object
+  required:
+    - error
+  properties:
+    error:
+      $ref: "#/UnauthorizedErrorDetail"
+
+GitIntegrationUnauthorizedErrorType:
+  type: string
+  enum:
+    - token-not-provided
+    - user-or-token-not-found
+    - invalid-git-auth-token
+
+GitIntegrationUnauthorizedErrorDetail:
+  allOf:
+    - $ref: ../ErrorDetail.yaml
+    - type: object
+      properties:
+        type:
+          $ref: "#/GitIntegrationUnauthorizedErrorType"
+
+GitIntegrationUnauthorizedError:
+  type: object
+  required:
+    - error
+  properties:
+    error:
+      $ref: "#/GitIntegrationUnauthorizedErrorDetail"
