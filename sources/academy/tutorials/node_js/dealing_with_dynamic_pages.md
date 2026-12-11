@@ -121,7 +121,7 @@ Each product looks like this, and each image is a valid link that can be visited
 
 :::note Lazy-loaded content
 
-Some websites go a step further and load content only once the user scrolls to it, which is called *lazy loading*. The images in the Warehouse store use the browser's native `loading="lazy"` attribute, so their URLs are in the HTML as soon as it's on the page, and we don't need to scroll. If a website you scrape inserts content or image URLs only after scrolling, use the [`infiniteScroll`](https://crawlee.dev/api/puppeteer-crawler/namespace/puppeteerUtils#infiniteScroll) utility function from Crawlee to scroll down the page before extracting data.
+Some websites go a step further and load content only once the user scrolls to it, which is called *lazy loading*. The images in the Warehouse store use the browser's native `loading="lazy"` attribute, so their URLs are in the HTML as soon as it's on the page, and we don't need to scroll. If a website you scrape inserts content or image URLs only after scrolling, use the [`infiniteScroll`](https://crawlee.dev/js/api/puppeteer-crawler/namespace/puppeteerUtils#infiniteScroll) utility function from Crawlee to scroll down the page before extracting data.
 
 :::
 
