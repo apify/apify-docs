@@ -149,4 +149,6 @@ If a website you scrape inserts content or image URLs only after scrolling, use 
 
 ## Small recap
 
-Making static HTTP requests only downloads the HTML the server responds with. We must use a browser to allow dynamic code to load, or find different means altogether of scraping the data. For example, the page gets the recommended products as a ready-made HTML fragment from the store's `/recommendations/products` endpoint. The same endpoint also has a JSON variant, `/recommendations/products.json?product_id=1916176597043` (the number is the ID of the JBL Flip 4), which we could request directly (see [API Scraping](../../webscraping/api_scraping/index.md)).
+Making static HTTP requests only downloads the HTML the server responds with. We must use a browser to allow dynamic code to load, or find different means altogether of scraping the data.
+
+For example, the page gets the recommended products as a ready-made HTML fragment from the store's `/recommendations/products` endpoint. The same endpoint also has a JSON variant, `/recommendations/products.json?product_id=1916176597043` (the number is the ID of the JBL Flip 4), which we could request directly (see [API Scraping](../../webscraping/api_scraping/index.md)).
