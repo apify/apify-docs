@@ -26,7 +26,7 @@ exclusiveStartKey:
     type: string
     example: Ihnsp8YrvJ8102Kj
 
-limit:
+keysLimit:
   name: limit
   in: query
   description: Number of keys to be returned.
@@ -72,7 +72,7 @@ prefixRecords:
     type: string
     example: my-prefix/
 
-attachment:
+recordAttachment:
   name: attachment
   in: query
   description: |
