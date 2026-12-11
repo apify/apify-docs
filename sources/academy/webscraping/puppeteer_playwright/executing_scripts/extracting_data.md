@@ -116,7 +116,7 @@ Each product card has two price elements, the sale price and the original price.
 ]
 ```
 
-## Using jQuery {#using-jquery}
+## Using jQuery
 
 Working with `document.querySelector` is cumbersome and quite verbose, but with the `page.addScriptTag()` function and the latest [jQuery CDN link](https://releases.jquery.com/), we can inject jQuery into the current page to gain access to its syntactical sweetness:
 

@@ -103,7 +103,7 @@ This happens because CheerioCrawler makes static HTTP requests, so it only gets 
 
 What's the solution? We need a tool that runs the page's JavaScript just like a regular browser does: a headless browser.
 
-## Scraping dynamic content {#scraping-dynamic-content}
+## Scraping dynamic content
 
 Let's change a few lines of our code to switch the crawler type from CheerioCrawler to PuppeteerCrawler, which will run a headless browser and execute the page's JavaScript. PuppeteerCrawler doesn't give us the `$` object directly. Instead, our request handler calls [`parseWithCheerio()`](https://crawlee.dev/js/api/puppeteer-crawler/interface/PuppeteerCrawlingContext#parseWithCheerio) to create `$` from the page's current content. The extraction code itself stays the same. We'll also save the results to a [dataset](https://crawlee.dev/js/docs/guides/result-storage#dataset) instead of logging them.
 
@@ -139,6 +139,6 @@ Some websites go a step further and load content only once the user scrolls to i
 
 :::
 
-## Small recap {#small-recap}
+## Small recap
 
 Making static HTTP requests only downloads the HTML the server responds with. We must use a browser to allow dynamic code to load, or find different means altogether of scraping the data. For example, the page gets the recommended products as a ready-made HTML fragment from the store's `/recommendations/products` endpoint. The same endpoint also has a JSON variant, `/recommendations/products.json?product_id=1916176597043` (the number is the ID of the JBL Flip 4), which we could request directly (see [API Scraping](../../webscraping/api_scraping/index.md)).
