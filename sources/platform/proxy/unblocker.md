@@ -12,7 +12,7 @@ Unblocker is a proxy service designed to scrape any website - from pages without
 
 This makes it a good choice for accessing websites with advanced bot protection while keeping your scraping code simple.
 
-Pricing is based on Unblocker units, which are separate from [compute units](/actors/running/usage-and-resources/compute-units). Each successful request costs 10 units. Units are priced per 1,000 at a rate that depends on your plan, and your consumption is displayed on your [proxy usage dashboard](https://console.apify.com/proxy/usage) in Apify Console.
+Pricing is based on Unblocker units, which are separate from [compute units](/actors/running/usage-and-resources/compute-units). Each request costs a base amount for the page fetch, plus units for any add-ons Unblocker needed to get the page. For details, see [Pricing](#pricing).
 
 ## Connect to Unblocker
 
@@ -114,6 +114,27 @@ async def main():
 
 </TabItem>
 </Tabs>
+
+## Pricing
+
+Unblocker units are priced per 1,000 at a rate that depends on your plan. For current rates, see [Apify pricing](https://apify.com/pricing). Your consumption is displayed on your [proxy usage dashboard](https://console.apify.com/proxy/usage) in Apify Console.
+
+Each successful request costs 3 units for the page fetch. When the website blocks a plain fetch, Unblocker adds what it needs to get the page, and each add-on is charged on top:
+
+| Add-on | Units |
+| --- | --- |
+| Page fetch | 3 |
+| + Premium proxy | +3 |
+| + Captcha solving | +4 |
+| + Browser rendering | +10 |
+
+Add-ons stack, so a request costs 3, 6, 10 or 20 units. For example, a request that needed captcha solving also went through a premium proxy, so it costs 3 + 3 + 4 = 10 units.
+
+Unblocker always starts with the cheapest method and switches to a more powerful one only when the website blocks the request, so you pay for the least that works. If Unblocker can't get a response from the website, you aren't charged.
+
+If you set a `country`, Unblocker always uses a premium proxy, so each request costs at least 6 units.
+
+To see what a request cost, check the `x-apify-unblocker-units` response header. Each successful response includes it with the number of units the request used.
 
 ## Related features
 
