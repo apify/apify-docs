@@ -178,7 +178,11 @@ Finally, we can create a `Cheerio` object based on our page's current content li
 const $ = load(await page.content());
 ```
 
-> It's important to note that this `$` object is static. If any content on the page changes, the `$` variable will not automatically be updated. It will need to be re-declared or re-defined.
+:::caution The $ object is static
+
+The `$` object is a snapshot of the page at the moment we call `load()`. If any content on the page changes later, `$` won't update automatically. To work with the new content, call `load(await page.content())` again.
+
+:::
 
 Here's our full code so far:
 
