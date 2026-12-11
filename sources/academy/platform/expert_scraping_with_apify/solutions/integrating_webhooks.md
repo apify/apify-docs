@@ -275,7 +275,7 @@ Additionally, the **filter-actor** should have a new run. Its **Output** tab sho
 
 **Q: How do Actor-to-Actor integrations relate to webhooks?**
 
-**A:** [Actor-to-Actor integrations](/integrations/actors) are webhooks underneath. You set them up in the **Integrations** tab of an Actor. You fill in the called Actor's input in its regular input form, and Console builds the payload template from it, so the quoting error this lesson warns about can't happen. In practice, they're the easiest way to chain Actors. This lesson uses a raw webhook because it shows what happens behind an integration: the event, the API call, and the payload sent to the other Actor.
+**A:** [Actor-to-Actor integrations](/integrations/actors) are webhooks underneath. You set them up in the **Integrations** tab of an Actor. You fill in the called Actor's input in its regular input form, and Console builds the payload template from it. That way, the quoting error this lesson warns about can't happen. In practice, they're the easiest way to chain Actors. This lesson uses a raw webhook because it shows what happens behind an integration: the event, the API call, and the payload sent to the other Actor.
 
 ## Wrap up {#wrap-up}
 
