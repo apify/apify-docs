@@ -147,10 +147,14 @@ If a website you scrape inserts content or image URLs only after scrolling, use 
 
 :::
 
+## Look for an API first
+
+Our scraper works, but running a whole browser is slow and uses a lot of memory, so it should be the last resort. Content that JavaScript adds to a page has to come from somewhere, and usually it's an API the website calls in the background. Scraping that API directly is often easier and more efficient.
+
+That's the case here, too. The page gets the recommended products as a ready-made HTML fragment from the store's `/recommendations/products` endpoint. The same endpoint also has a JSON variant, `/recommendations/products.json?product_id=1916176597043`, where the number is the ID of the JBL Flip 4. It returns the recommended products as structured data, including their titles, prices, and images, and we don't need a browser to get it.
+
+To learn how to find and scrape such APIs, see the [API scraping](../../webscraping/api_scraping/index.md) course.
+
 ## Recap
 
-Making static HTTP requests only downloads the HTML the server responds with. To get content that JavaScript adds later, we can use a headless browser, which runs the page's JavaScript for us.
-
-A browser should be the last resort, though, because it's slow and uses a lot of memory. Usually, it's easier and more efficient to find the API the website loads its data from, and scrape that instead. To learn how, see the [API scraping](../../webscraping/api_scraping/index.md) course.
-
-For example, the page gets the recommended products as a ready-made HTML fragment from the store's `/recommendations/products` endpoint. The same endpoint also has a JSON variant, `/recommendations/products.json?product_id=1916176597043` (the number is the ID of the JBL Flip 4). It returns the recommended products as structured data, including their titles, prices, and images, and we don't need a browser to get it.
+A plain HTTP request only downloads the HTML the server responds with, so it misses any content that JavaScript adds later. A headless browser runs the page's JavaScript and sees the page the same way a user does. Before reaching for one, though, check whether the website loads its data from an API we could scrape directly.
