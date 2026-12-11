@@ -99,7 +99,7 @@ Amazon adjusts the page to the location of the visitor. If our scraper used prox
 
 **Q: How do you make the scraper use proxies only from the US?**
 
-**A:** Set `countryCode: 'US'` in the options of `Actor.createProxyConfiguration()`, as shown in [Limiting proxy location](#limiting-proxy-location). When you connect to Apify Proxy without the SDK, add the `country` parameter to the proxy [username](/proxy#username-parameters) instead.
+**A:** Set `countryCode: 'US'` in the options of `Actor.createProxyConfiguration()`, as shown in [Limiting proxy location](#limiting-proxy-location). When you connect to Apify Proxy without the SDK, add the `country` parameter to the [proxy username](/proxy#username-parameters) instead.
 
 **Q: What do you need to do to rotate a proxy (one proxy usually has one IP)? How does this differ for CheerioCrawler and PuppeteerCrawler?**
 
