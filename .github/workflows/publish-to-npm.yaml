@@ -47,9 +47,17 @@ jobs:
             name: automation
             deployment: false
         steps:
+            -   name: Get Open Source Release Bot token
+                id: app-token
+                uses: apify/actions/get-github-app-token@v1.15.0
+                with:
+                    app: apify-open-source-release-bot
+                    permissions: |
+                        contents: write
+
             -   uses: actions/checkout@v7.0.1
                 with:
-                    token: ${{ secrets.APIFY_SERVICE_ACCOUNT_GITHUB_TOKEN }}
+                    token: ${{ steps.app-token.outputs.token }}
 
             -   name: Use Node.js
                 uses: actions/setup-node@v7.2.0
@@ -105,41 +113,61 @@ jobs:
                     message: 'chore: publish new version of @apify/docs-theme [skip ci]'
                     add: 'apify-docs-theme/package.json'
                     pull: '--rebase --autostash'
-                    github-token: ${{ secrets.APIFY_SERVICE_ACCOUNT_GITHUB_TOKEN }}
+                    github-token: ${{ steps.app-token.outputs.token }}
 
     rebuild-docs:
         needs: publish
         strategy:
             matrix:
+                # Repository names without the owner, as the token action takes them.
                 repo:
-                    - apify/apify-sdk-js
-                    - apify/apify-cli
-                    - apify/apify-client-js
+                    - apify-sdk-js
+                    - apify-cli
+                    - apify-client-js
 
         runs-on: ubuntu-latest
         environment:
             name: automation
             deployment: false
         steps:
+            -   name: Get Open Source Release Bot token
+                id: app-token
+                uses: apify/actions/get-github-app-token@v1.15.0
+                with:
+                    app: apify-open-source-release-bot
+                    repositories: ${{ matrix.repo }}
+                    permissions: |
+                        actions: write
+
             -   env:
-                    GITHUB_TOKEN: ${{ secrets.APIFY_SERVICE_ACCOUNT_GITHUB_TOKEN }}
+                    GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
                 run: |
-                    gh workflow run docs.yaml --repo ${{ matrix.repo }}
+                    gh workflow run docs.yaml --repo apify/${{ matrix.repo }}
 
     rebuild-python-docs:
         needs: publish
         strategy:
             matrix:
+                # Repository names without the owner, as the token action takes them.
                 repo:
-                    - apify/apify-sdk-python
-                    - apify/apify-client-python
+                    - apify-sdk-python
+                    - apify-client-python
 
         runs-on: ubuntu-latest
         environment:
             name: automation
             deployment: false
         steps:
+            -   name: Get Open Source Release Bot token
+                id: app-token
+                uses: apify/actions/get-github-app-token@v1.15.0
+                with:
+                    app: apify-open-source-release-bot
+                    repositories: ${{ matrix.repo }}
+                    permissions: |
+                        actions: write
+
             -   env:
-                    GITHUB_TOKEN: ${{ secrets.APIFY_SERVICE_ACCOUNT_GITHUB_TOKEN }}
+                    GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
                 run: |
-                    gh workflow run manual_release_docs.yaml --repo ${{ matrix.repo }}
+                    gh workflow run manual_release_docs.yaml --repo apify/${{ matrix.repo }}
