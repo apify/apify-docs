@@ -2,11 +2,14 @@ import { Dataset, PuppeteerCrawler } from 'crawlee';
 
 const BASE_URL = 'https://warehouse-theme-metal.myshopify.com';
 
+// Switch CheerioCrawler to PuppeteerCrawler
 const crawler = new PuppeteerCrawler({
+    // Replace "$" with "page" and "parseWithCheerio"
     requestHandler: async ({ page, parseWithCheerio }) => {
         // Wait until JavaScript renders the recommended products
         await page.waitForSelector('.product-recommendations .product-item');
 
+        // Create the $ Cheerio object based on the page's content
         const $ = await parseWithCheerio();
 
         const products = $('.product-recommendations .product-item');
@@ -25,7 +28,7 @@ const crawler = new PuppeteerCrawler({
             };
         });
 
-        // Push our results to the dataset
+        // Instead of logging the results, push them to the dataset
         await Dataset.pushData(results);
     },
 });

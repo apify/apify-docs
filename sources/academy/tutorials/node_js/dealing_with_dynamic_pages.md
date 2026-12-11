@@ -95,7 +95,7 @@ What's the solution? We need to use something that is able to allow the page to 
 
 ## Scraping dynamic content {#scraping-dynamic-content}
 
-Let's change a few lines of our code to switch the crawler type from CheerioCrawler to PuppeteerCrawler, which will run a headless browser and execute the page's JavaScript:
+Let's change a few lines of our code to switch the crawler type from CheerioCrawler to PuppeteerCrawler, which will run a headless browser and execute the page's JavaScript. PuppeteerCrawler doesn't give us the `$` object directly. Instead, our request handler gets the Puppeteer `page`, and we call `parseWithCheerio()` to create `$` from the page's current content. The extraction code itself stays the same. We'll also save the results to a [dataset](https://crawlee.dev/js/docs/guides/result-storage#dataset) instead of logging them.
 
 > Also, don't forget to run `npm i puppeteer` in order to install the `puppeteer` package!
 
