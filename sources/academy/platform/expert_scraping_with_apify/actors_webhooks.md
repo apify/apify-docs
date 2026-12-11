@@ -34,7 +34,7 @@ apify push
 
 Then open the **academy-amazon-scraper** Actor in [Apify Console](https://console.apify.com/actors) and start it to check that it works. A run with the default input costs a few cents. The project's README explains how the scraper works, so read it before moving on.
 
-## Advanced Actor overview {#advanced-actors}
+## Advanced Actor overview
 
 Take a look at the files within the project. You'll notice that there is a `Dockerfile` in the project's root folder. Every single Actor has a Dockerfile (the Actor's **Image**) which tells Docker how to start a container on the Apify platform which can successfully run the Actor's code. "Apify Actors" is a serverless platform that runs multiple Docker containers. For a deeper understanding of Actor Dockerfiles, see [Actor Dockerfile and base images](/actors/development/actor-definition/dockerfile).
 
