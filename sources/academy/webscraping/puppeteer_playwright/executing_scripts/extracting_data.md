@@ -69,7 +69,7 @@ await browser.close();
 
 <!-- > Notice the slightly different syntax between Playwright and Puppeteer with `waitForLoadState('DOMContentLoaded')` and `waitForNavigation({ waitUntil: 'DOMContentLoaded' })`. Sometimes, the differences are fairly subtle like this, but later on we'll run into some more significant differences. -->
 
-## Extracting from the browser context {#extracting-in-page-evaluate}
+## Extracting from the browser context
 
 Whatever is returned from the callback function in `page.evaluate()` will be returned by the evaluate function, which means that we can set it to a variable like so:
 
@@ -152,7 +152,7 @@ console.log(products);
 
 Unlike `querySelector()`, jQuery's `find()` returns every matching element, so we use `first()` to keep only the sale price. With that, this will output the same exact result as the code in the previous section.
 
-## Parsing in the Node.js context {#parsing-in-node-context}
+## Parsing in the Node.js context
 
 One of the most popular parsing libraries for Node.js is [Cheerio](https://www.npmjs.com/package/cheerio), which can be used in tandem with Playwright and Puppeteer. It is extremely beneficial to parse the page's HTML in the Node.js context for a number of reasons:
 
@@ -322,6 +322,6 @@ await browser.close();
 </TabItem>
 </Tabs>
 
-## Next up {#next}
+## Next up
 
 Our [next lesson](../reading_intercepting_requests.md) will be discussing something super cool - request interception and reading data from requests and responses. It's like using DevTools, except programmatically!
