@@ -105,7 +105,9 @@ What's the solution? We need a tool that runs the page's JavaScript just like a 
 
 ## Scraping dynamic content
 
-Let's change a few lines of our code to switch the crawler type from CheerioCrawler to PuppeteerCrawler, which will run a headless browser and execute the page's JavaScript. PuppeteerCrawler doesn't give us the `$` object directly. Instead, our request handler calls [`parseWithCheerio()`](https://crawlee.dev/js/api/puppeteer-crawler/interface/PuppeteerCrawlingContext#parseWithCheerio) to create `$` from the page's current content. The extraction code itself stays the same. We'll also save the results to a [dataset](https://crawlee.dev/js/docs/guides/result-storage#dataset) instead of logging them.
+Let's change a few lines of our code to switch the crawler type from CheerioCrawler to PuppeteerCrawler, which will run a headless browser and execute the page's JavaScript.
+
+PuppeteerCrawler doesn't give us the `$` object directly. Instead, our request handler calls [`parseWithCheerio()`](https://crawlee.dev/js/api/puppeteer-crawler/interface/PuppeteerCrawlingContext#parseWithCheerio) to create `$` from the page's current content. The extraction code itself stays the same. We'll also save the results to a [dataset](https://crawlee.dev/js/docs/guides/result-storage#dataset) instead of logging them.
 
 PuppeteerCrawler needs the `puppeteer` package, so let's install it first:
 
@@ -115,7 +117,9 @@ npm i puppeteer
 
 The browser fetches the recommendations with a separate request after it gets the page's HTML. Usually they're in place by the time our code reads the page. On a slow connection or a busy server, though, they might not be there yet, and the scraper would return no products without any error.
 
-We could make the scraper pause for a few seconds before reading the page, but a fixed delay is either longer than needed, or too short when the page is slow. It's more reliable to wait for the exact element we need. When we pass a selector to `parseWithCheerio()`, it first waits until at least one matching element appears on the page. If none appears within five seconds, Crawlee retries the request, and if it never succeeds, reports it as failed. That way we notice the problem instead of getting an empty list:
+We could make the scraper pause for a few seconds before reading the page, but a fixed delay is either longer than needed, or too short when the page is slow.
+
+It's more reliable to wait for the exact element we need. When we pass a selector to `parseWithCheerio()`, it first waits until at least one matching element appears on the page. If none appears within five seconds, Crawlee retries the request, and if it never succeeds, reports it as failed. That way we notice the problem instead of getting an empty list:
 
 <RunnableCodeBlock className="language-js" type="puppeteer">
     {Example}
