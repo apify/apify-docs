@@ -83,7 +83,7 @@ Here, we are using the [`Array.prototype.map()`](https://developer.mozilla.org/e
 
 Products on sale show two prices, the sale price and the original one, and both have the `price` class. Cheerio's `find()` returns both, so we use `first()` to keep the sale price, and `contents().last()` to skip the visually hidden `Sale price` label.
 
-After running it, you might expect a list of products. **But wait...** What's that being logged to the console?
+After running it, you might expect a list of products, but the console shows this instead:
 
 ```text
 []
