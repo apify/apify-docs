@@ -9,7 +9,6 @@ sidebar_position: 2
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import CreateApiToken from '@site/sources/_partials/_create-api-token.mdx';
-import { GetApiTokenHint } from '@site/src/components/ApiToken';
 
 
 Automating your Actor development process can save time and reduce errors, especially for projects with multiple Actors or frequent updates. Instead of manually pushing code, building Actors, and running tests, you can automate these steps to run whenever you push code to your repository.
@@ -244,7 +243,14 @@ To configure the webhook:
     https://api.apify.com/v2/actors/YOUR-ACTOR-NAME/builds?token=<YOUR_API_TOKEN>&version=0.0&tag=latest&waitForFinish=60
     ```
 
-1. Replace the `<YOUR_API_TOKEN>` placeholder in the URL with an API token. <GetApiTokenHint />
-1. In your repository hosting provider, add a webhook that fires on push events and set the URL to the build API endpoint you copied.
+1. Create a dedicated [scoped API token](/account/api-tokens/limited-permissions#create-a-scoped-token) for the webhook. Turn on **Limit token permissions**, add the Actor under **Resource-specific permissions**, and select the **Build** permission. Apify Console also selects **Read**, which **Build** requires. In **Expiration**, choose how long the webhook should work. With the default of 90 days, builds stop when the token [expires](/account/api-tokens#expiration).
+1. Replace the `<YOUR_API_TOKEN>` placeholder in the URL with the scoped token.
+1. In your repository hosting provider, add a webhook that fires on push events and set its URL to the build API endpoint URL with your token.
 
 For example, in GitHub, go to **Settings** > **Webhooks** > **Add webhook** and paste the URL into the **Payload URL** field.
+
+:::caution Use a scoped token
+
+The token is part of the webhook URL, so anyone who can view the webhook settings or delivery history in your hosting provider can see it. Don't use a token with full access to your account here, and delete the token when you no longer need the webhook.
+
+:::
