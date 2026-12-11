@@ -13,7 +13,9 @@ import Example from '!!raw-loader!roa-loader!./dealing_with_dynamic_pages.js';
 
 ## A quick experiment {#quick-experiment}
 
-The [Warehouse store](https://warehouse-theme-metal.myshopify.com/) is a demo store run by Shopify. Each product page there ends with a **You may also like** section, which recommends other products from the store. We have been tasked to scrape the title, price, and image of each recommended product from the page of the [JBL Flip 4 speaker](https://warehouse-theme-metal.myshopify.com/products/jbl-flip-4-waterproof-portable-bluetooth-speaker).
+The [Warehouse store](https://warehouse-theme-metal.myshopify.com/) is a demo store run by Shopify. Each product page there ends with a **You may also like** section, which recommends other products from the store.
+
+We have been tasked to scrape the title, price, and image of each recommended product from the page of the [JBL Flip 4 speaker](https://warehouse-theme-metal.myshopify.com/products/jbl-flip-4-waterproof-portable-bluetooth-speaker).
 
 ![Recommended products in the Warehouse store](./images/you-may-also-like.webp)
 
