@@ -4,13 +4,11 @@ const BASE_URL = 'https://warehouse-theme-metal.myshopify.com';
 
 // Switch CheerioCrawler to PuppeteerCrawler
 const crawler = new PuppeteerCrawler({
-    // Replace "$" with "page" and "parseWithCheerio"
-    requestHandler: async ({ page, parseWithCheerio }) => {
-        // Wait until JavaScript renders the recommended products
-        await page.waitForSelector('.product-recommendations .product-item');
-
-        // Create the $ Cheerio object based on the page's content
-        const $ = await parseWithCheerio();
+    // Replace "$" with "parseWithCheerio"
+    requestHandler: async ({ parseWithCheerio }) => {
+        // Wait until JavaScript renders the recommended products,
+        // then create the $ Cheerio object based on the page's content
+        const $ = await parseWithCheerio('.product-recommendations .product-item');
 
         const products = $('.product-recommendations .product-item');
 
