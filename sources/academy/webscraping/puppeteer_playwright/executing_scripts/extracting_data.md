@@ -99,7 +99,9 @@ const products = await page.evaluate(() => {
 console.log(products);
 ```
 
-Each product card has two price elements, the sale price and the original price. `querySelector()` returns the first one, which is the sale price. Its last child node is the text with the amount, so we skip the visually hidden `Sale price` label. When we run this code, we see this logged to our console:
+Each product card has two price elements, the sale price and the original price. `querySelector()` returns the first one, which is the sale price. Its last child node is the text with the amount, so we skip the visually hidden `Sale price` label.
+
+When we run this code, we see this logged to our console:
 
 ```text
 [
