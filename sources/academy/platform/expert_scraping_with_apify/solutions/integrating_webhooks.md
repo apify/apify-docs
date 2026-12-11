@@ -273,7 +273,7 @@ Additionally, the **filter-actor** should have a new run. Its **Output** tab sho
 
 **A:** This can be done by using the `actor-node-puppeteer-chrome` Docker image and making sure that `launchContext.launchOptions.headless` in `PuppeteerCrawlerOptions` is set to `false`.
 
-**Q: How do Actor-to-Actor integrations relate to webhooks, and why does this lesson use a raw webhook instead?**
+**Q: How do Actor-to-Actor integrations relate to webhooks?**
 
 **A:** [Actor-to-Actor integrations](/integrations/actors) are webhooks underneath. You set them up in the **Integrations** tab of an Actor, and their form fills in the input of the called Actor for you, so you can't make mistakes in the payload template, such as the quoting mistake this lesson warns about. In practice, they're the easiest way to chain Actors. This lesson uses a raw webhook because it shows what happens under the hood: the event, the API call, and the payload sent to the other Actor.
 

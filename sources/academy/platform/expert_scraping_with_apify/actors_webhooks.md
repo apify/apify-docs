@@ -58,7 +58,7 @@ Prior to moving forward, please read over these resources:
 3. What are the types of default storages connected to an Actor's run?
 4. Can you change the allocated memory of an Actor while it's running?
 5. How can you run an Actor with Puppeteer on the Apify platform with headless mode set to `false`?
-6. How do Actor-to-Actor integrations relate to webhooks, and why does this lesson use a raw webhook instead?
+6. How do Actor-to-Actor integrations relate to webhooks?
 
 ## Our task {#our-task}
 
