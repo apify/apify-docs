@@ -58,7 +58,7 @@ jobs:
             delete) extra=(--field action=delete) ;;
             *) echo "::error::Unexpected preview action"; exit 1 ;;
           esac
-          gh workflow run apify_docs_pr.yml --repo apify/apify-docs-private \
+          gh workflow run apify_docs_pr.yml --repo apify/apify-docs-private --ref main \
             --field pr-number="$pr_number" --field original-repository="$GITHUB_REPOSITORY" "${extra[@]}"
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}

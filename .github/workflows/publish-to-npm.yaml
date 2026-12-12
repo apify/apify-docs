@@ -142,7 +142,7 @@ jobs:
             -   env:
                     GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
                 run: |
-                    gh workflow run docs.yaml --repo apify/${{ matrix.repo }}
+                    gh workflow run docs.yaml --repo apify/${{ matrix.repo }} --ref master
 
     rebuild-python-docs:
         needs: publish
@@ -170,4 +170,4 @@ jobs:
             -   env:
                     GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
                 run: |
-                    gh workflow run manual_release_docs.yaml --repo apify/${{ matrix.repo }}
+                    gh workflow run manual_release_docs.yaml --repo apify/${{ matrix.repo }} --ref master
