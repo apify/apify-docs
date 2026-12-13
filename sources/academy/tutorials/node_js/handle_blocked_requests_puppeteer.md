@@ -9,7 +9,7 @@ One of the main defense mechanisms websites use to ensure they are not scraped b
 
 > Getting around website defense mechanisms when crawling.
 
-You can use `handleRequestFunction` to set up proxy rotation for a [BasicCrawler](https://crawlee.dev/api/basic-crawler/class/BasicCrawler). The following example shows how to use a fresh proxy on each request if you make requests through the popular [request-promise](https://www.npmjs.com/package/request-promise) npm package:
+You can use `handleRequestFunction` to set up proxy rotation for a [BasicCrawler](https://crawlee.dev/js/api/basic-crawler/class/BasicCrawler). The following example shows how to use a fresh proxy on each request if you make requests through the popular [request-promise](https://www.npmjs.com/package/request-promise) npm package:
 
 ```js
 const Apify = require('apify');

@@ -10,7 +10,7 @@ pagination: true
 
 ---
 
-In [**Crawlee**](https://crawlee.dev), you can use [**FingerprintOptions**](https://crawlee.dev/api/browser-pool/interface/FingerprintOptions) on a crawler to automatically generate fingerprints.
+In [**Crawlee**](https://crawlee.dev), you can use [**FingerprintOptions**](https://crawlee.dev/js/api/browser-pool/interface/FingerprintOptions) on a crawler to automatically generate fingerprints.
 
 ```js
 import { PlaywrightCrawler } from 'crawlee';

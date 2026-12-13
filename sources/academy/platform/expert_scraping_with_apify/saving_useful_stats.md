@@ -19,9 +19,9 @@ The types of values that are saved are up to you, but the most common are error 
 
 Before moving on, give these valuable resources a quick lookover:
 
-- Refamiliarize with the various available data on the [Request object](https://crawlee.dev/api/core/class/Request).
-- Learn about the [`failedRequestHandler` function](https://crawlee.dev/api/basic-crawler/interface/BasicCrawlerOptions#failedRequestHandler).
-- Understand how to use the [`errorHandler`](https://crawlee.dev/api/basic-crawler/interface/BasicCrawlerOptions#errorHandler) function to handle request failures.
+- Refamiliarize with the various available data on the [Request object](https://crawlee.dev/js/api/core/class/Request).
+- Learn about the [`failedRequestHandler` function](https://crawlee.dev/js/api/basic-crawler/interface/BasicCrawlerOptions#failedRequestHandler).
+- Understand how to use the [`errorHandler`](https://crawlee.dev/js/api/basic-crawler/interface/BasicCrawlerOptions#errorHandler) function to handle request failures.
 - Ensure you are comfortable using [key-value stores](/sdk/js/docs/guides/result-storage#key-value-store) and [datasets](/sdk/js/docs/guides/result-storage#dataset), and understand the differences between the two storage types.
 
 ## Knowledge check 📝 {#quiz}
