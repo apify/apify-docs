@@ -1,5 +1,5 @@
 ---
-title: Array input type
+title: Array Actor input schema type
 sidebar_label: Array
 sidebar_position: 4
 description: Define array input fields in an Actor input schema - start URL lists, key-value pairs, multiselect, item validation, and the schema-based editor.
