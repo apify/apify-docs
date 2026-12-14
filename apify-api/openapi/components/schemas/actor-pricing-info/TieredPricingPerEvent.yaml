@@ -1,8 +1,7 @@
 title: TieredPricingPerEvent
 description: |
-  Price per event for a single charge event, keyed by subscription tier. `FREE`, `BRONZE`, `SILVER`,
-  and `GOLD` are always present. `PLATINUM` and `DIAMOND` appear only if the caller has access to them.
-  The price charged is determined by the user's tier.
+  Price of a single charge event, keyed by discount tier. The response always includes `FREE`, `BRONZE`, `SILVER`,
+  and `GOLD`. `PLATINUM` and `DIAMOND` are included only if you own the Actor, have permissions to modify the prices or are on one of those tiers.
 type: object
 additionalProperties:
   $ref: ./TieredPricingPerEventEntry.yaml
