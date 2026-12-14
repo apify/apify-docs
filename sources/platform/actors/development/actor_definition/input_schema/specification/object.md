@@ -6,10 +6,11 @@ description: Define object input fields in an Actor input schema. Pick the proxy
 slug: /actors/development/actor-definition/input-schema/specification/v1/object
 ---
 
-Object fields hold a nested value, such as a proxy configuration or a set of related options. Two things define an object field:
+Object fields hold structured data: keys and values that can be nested to any depth. Most object fields are free-form, meaning the Actor accepts any JSON object, for example custom HTTP headers or extra options passed to a library.
 
-- The `editor` property sets how users enter the value in the Actor input UI. It's required for every object field.
-- The optional `properties` sub-schema validates the sub-properties, whichever editor you choose.
+The `editor` property controls how the field is rendered in the Actor input UI. The general-purpose choice is the `json` editor, which shows a JSON input field. Other editors render a proxy picker or a form with one input per sub-property, or hide the field.
+
+To check the keys and values users enter, add an optional `properties` sub-schema. It validates the sub-properties, whichever editor you choose.
 
 ## Object editors
 
@@ -17,10 +18,16 @@ Choose the editor based on what the object holds:
 
 | Editor | Rendered as | Use it for |
 | --- | --- | --- |
+| [`json`](#json-editor) | JSON input field with syntax highlighting | Free-form objects and objects with deeper nesting. Use it when you don't need a specialized UI |
 | [`proxy`](#proxy-configuration-editor) | Proxy picker with Apify Proxy groups and custom proxy URLs | Letting users choose which proxies the Actor uses |
-| [`json`](#json-editor) | JSON editor with syntax highlighting | Free-form objects and objects with deeper nesting |
 | [`schemaBased`](#schema-based-editor) | One input field per sub-property | Objects with a known set of sub-properties |
 | [`hidden`](#hidden-editor) | Not rendered | Fields set only through the API or the JSON input |
+
+:::note No default editor
+
+Object fields have no default editor. Every top-level object field must set `editor`, otherwise the input schema fails validation. For a plain JSON input field, set `"editor": "json"`. The property is optional only for object sub-properties defined inside a `properties` sub-schema.
+
+:::
 
 ## Properties
 
@@ -36,6 +43,29 @@ On top of the [fields shared by all input types](./index.md#input-fields), objec
 | `properties`           | Object                                                                                 | No       | Defines the sub-schema properties for the object used for validation and UI rendering (`schemaBased` editor). See [Object fields validation](#object-fields-validation).                                                         |
 | `additionalProperties` | Boolean                                                                                | No       | Controls if sub-properties not listed in `properties` are allowed. Defaults to `true`. Set to `false` to make requests with extra properties fail.                                                                               |
 | `required`             | String array                                                                           | No       | An array of sub-properties keys that are required. <br />Note: This applies only if the object field itself is present. If the object field is optional and not included in the input, its required subfields are not validated. |
+
+## JSON editor
+
+The `json` editor lets users enter any JSON object. Use it for free-form values, or for objects too deeply nested for the [schema-based editor](#schema-based-editor).
+
+```json title="Free-form object field"
+{
+    "title": "User object",
+    "type": "object",
+    "description": "Enter object representing user",
+    "prefill": {
+        "name": "John Doe",
+        "email": "janedoe@gmail.com"
+    },
+    "editor": "json"
+}
+```
+
+Rendered input:
+
+![Apify Actor input schema user object](../images/input-schema-user.png)
+
+To check what users enter, add a `properties` sub-schema. See [Object fields validation](#object-fields-validation).
 
 ## Proxy configuration editor
 
@@ -64,6 +94,7 @@ The Actor receives the user's selection as an object with the following structur
 | `useApifyProxy` | Boolean | Indicates whether Apify Proxy was selected. |
 | `apifyProxyGroups` | String array | Selected Apify Proxy groups. Missing or `null` if Apify Proxy's automatic mode was selected or if proxies aren't used. |
 | `proxyUrls` | String array | Custom proxy URLs. Missing or `null` if custom proxies weren't used. |
+| `apifyProxyCountry` | String | Country code for Apify Proxy IP addresses. Missing if no country was selected. |
 
 For example, a user who selects the residential group of Apify Proxy produces this value:
 
@@ -104,29 +135,6 @@ async def main() -> None:
         )
         proxy_url = await proxy_configuration.new_url() if proxy_configuration else None
 ```
-
-## JSON editor
-
-The `json` editor lets users enter any JSON object. Use it for free-form values, or for objects too deeply nested for the [schema-based editor](#schema-based-editor).
-
-```json title="Free-form object field"
-{
-    "title": "User object",
-    "type": "object",
-    "description": "Enter object representing user",
-    "prefill": {
-        "name": "John Doe",
-        "email": "janedoe@gmail.com"
-    },
-    "editor": "json"
-}
-```
-
-Rendered input:
-
-![Apify Actor input schema user object](../images/input-schema-user.png)
-
-To check what users enter, add a `properties` sub-schema. See [Object fields validation](#object-fields-validation).
 
 ## Schema-based editor
 
