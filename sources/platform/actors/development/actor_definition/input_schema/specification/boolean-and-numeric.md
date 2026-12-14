@@ -1,5 +1,5 @@
 ---
-title: Boolean and numeric Actor input schema types
+title: Boolean and numeric input types
 sidebar_label: Boolean and numeric
 sidebar_position: 2
 description: Define boolean and numeric input fields in an Actor input schema - checkboxes with group captions, integers and numbers with ranges and units.

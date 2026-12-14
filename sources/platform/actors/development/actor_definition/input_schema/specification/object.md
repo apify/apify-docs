@@ -1,5 +1,5 @@
 ---
-title: Object Actor input schema type
+title: Object input type
 sidebar_label: Object
 sidebar_position: 3
 description: Define object input fields in an Actor input schema. Pick the proxy configuration, JSON, schema-based, or hidden editor and validate sub-properties.
