@@ -1,5 +1,6 @@
 ---
-title: Setup
+title: Set up an organization account
+sidebar_label: Setup
 description: Configure your organization account by inviting new members and assigning their roles. Manage team members' access permissions to the organization's resources.
 sidebar_position: 1
 slug: /account/collaboration/organization/setup

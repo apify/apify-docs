@@ -17,7 +17,7 @@ slug: /path/to/page
 
 ### Required fields
 
-- `title` - Sentence case, present tense, as in "Create your first Actor"
+- `title` - Sentence case, present tense, as in "Create your first Actor". The title must make sense on its own, without the sidebar around it: search results, browser tabs, link previews, and `llms.txt` show it with no parent section. Name the product or resource the page is about, as in "Unblocker proxy", "Actor builds", or "Slack integration" rather than "Unblocker", "Builds", or "Slack", and put the short form in `sidebar_label`
 - `description` - 140-160 characters for SEO, clear and actionable. Use action-oriented phrasing, avoid repeating the same keyword, and don't use the word "documentation"
 - `sidebar_position` - Number controlling order in the sidebar. Whole numbers are the norm; use a decimal (2.1) only to slot a page between two existing ones
 - `slug` - URL path starting with `/`, as in `/platform/actors/running`
@@ -27,7 +27,7 @@ Vale ignores frontmatter, so nothing here is checked automatically. The descript
 ### Optional fields
 
 - `category` - Groups the page in navigation, for example `platform` or `build-and-publish`. Match the value used by sibling pages
-- `sidebar_label` - Shorter version of the title for sidebar navigation
+- `sidebar_label` - Shorter version of the title for sidebar navigation, where the parent section already gives the context
 - `pagination` - Set to `true` to show the Previous and Next buttons at the bottom of the page
 - `toc_min_heading_level` - Minimum heading level in the table of contents (default: 2)
 - `toc_max_heading_level` - Maximum heading level in the table of contents (default: 3)

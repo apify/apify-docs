@@ -1,5 +1,6 @@
 ---
-title: Unblocker
+title: Unblocker proxy
+sidebar_label: Unblocker
 description: Bypass anti-bot and anti-captcha systems automatically when scraping, without building or maintaining your own bypass logic for blocked websites.
 sidebar_position: 10.5
 slug: /proxy/unblocker
