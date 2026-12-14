@@ -80,7 +80,6 @@ properties:
     type: [boolean, "null"]
     examples: [true]
     description: Whether the Actor is listed in Apify Store. `null` while the listing is pending.
-      was delisted.
   listedAt:
     type: [string, "null"]
     format: date-time
