@@ -13,7 +13,7 @@ const Card = ({ to, imageUrl, imageUrlDarkTheme, title, desc, smallImage }) => {
             <Link to={to} className={styles['card-link']}>
                 {!imageUrl || (
                     <div className={styles[smallImage ? 'card-image-container-small' : 'card-image-container']}>
-                        <img src={imageUrlDarkTheme && themeIsDark ? imageUrlDarkTheme : imageUrl} />
+                        <img src={imageUrlDarkTheme && themeIsDark ? imageUrlDarkTheme : imageUrl} alt="" />
                     </div>
                 )}
                 <div className={styles['card-body']}>
