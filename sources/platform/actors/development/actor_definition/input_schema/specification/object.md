@@ -8,13 +8,13 @@ slug: /actors/development/actor-definition/input-schema/specification/v1/object
 
 Object fields hold structured data: keys and values that can be nested to any depth. Most object fields are free-form, meaning the Actor accepts any JSON object, for example custom HTTP headers or extra options passed to a library.
 
-The `editor` property controls how the field is rendered in the Actor input UI. The general-purpose choice is the `json` editor, which shows a JSON input field. Other editors render a proxy picker or a form with one input per sub-property, or hide the field.
+Every object field must set the `editor` property, which controls how the field is rendered in the Actor input UI. The general-purpose choice is the `json` editor, which shows a JSON input field. Other editors render a proxy picker or a form with one input per sub-property, or hide the field.
 
 To check the keys and values users enter, add an optional `properties` sub-schema. It validates the sub-properties, whichever editor you choose.
 
 ## Object editors
 
-Choose the editor based on what the object holds:
+The `editor` property is required and has no default value. An input schema with an object field that doesn't set it fails validation. Choose the editor based on what the object holds:
 
 | Editor | Rendered as | Use it for |
 | --- | --- | --- |
@@ -23,11 +23,7 @@ Choose the editor based on what the object holds:
 | [`schemaBased`](#schema-based-editor) | One input field per sub-property | Objects with a known set of sub-properties |
 | [`hidden`](#hidden-editor) | Not rendered | Fields set only through the API or the JSON input |
 
-:::note No default editor
-
-Object fields have no default editor. Every top-level object field must set `editor`, otherwise the input schema fails validation. For a plain JSON input field, set `"editor": "json"`. The property is optional only for object sub-properties defined inside a `properties` sub-schema.
-
-:::
+The only place where you can omit `editor` is an object sub-property defined inside a `properties` sub-schema.
 
 ## Properties
 
@@ -35,7 +31,7 @@ On top of the [fields shared by all input types](./index.md#input-fields), objec
 
 | Property               | Value                                                                                  | Required | Description                                                                                                                                                                                                                      |
 |------------------------|----------------------------------------------------------------------------------------|----------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `editor`               | One of <ul><li>`json`</li><li>`proxy`</li><li>`schemaBased`</li><li>`hidden`</li></ul> | Yes      | UI editor used for input. See [Object editors](#object-editors).                                                                                                                                                                 |
+| `editor`               | One of <ul><li>`json`</li><li>`proxy`</li><li>`schemaBased`</li><li>`hidden`</li></ul> | Yes      | UI editor used for input. There's no default, so always set it. See [Object editors](#object-editors).                                                                                                                           |
 | `maxProperties`        | Integer                                                                                | No       | Maximum number of properties <br/>the object can have.                                                                                                                                                                           |
 | `minProperties`        | Integer                                                                                | No       | Minimum number of properties <br/>the object can have.                                                                                                                                                                           |
 | `nullable`             | Boolean                                                                                | No       | Specifies whether null is <br/>an allowed value.                                                                                                                                                                                 |
