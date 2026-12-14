@@ -17,7 +17,7 @@ slug: /path/to/page
 
 ### Required fields
 
-- `title` - Sentence case, present tense, as in "Create your first Actor". The title must make sense on its own, without the sidebar around it: search results, browser tabs, link previews, and `llms.txt` show it with no parent section. Name the product or resource the page is about, as in "Unblocker proxy", "Actor builds", or "Slack integration" rather than "Unblocker", "Builds", or "Slack", and put the short form in `sidebar_label`
+- `title` - Sentence case, present tense, as in "Create your first Actor". The title must make sense on its own, without the sidebar around it: search results, browser tabs, link previews, and `llms.txt` show it with no parent section. Name the product or resource the page is about, as in "Unblocker proxy", "Actor builds", or "Slack integration" rather than "Unblocker", "Builds", or "Slack", and put the short form in `sidebar_label`. The whole site is about Apify, so that context is given: don't add "Apify" only to make a title standalone, as in "Platform limits" rather than "Apify platform limits". Keep it where it's part of a name, such as "Apify Store" or "Apify Proxy"
 - `description` - 140-160 characters for SEO, clear and actionable. Use action-oriented phrasing, avoid repeating the same keyword, and don't use the word "documentation"
 - `sidebar_position` - Number controlling order in the sidebar. Whole numbers are the norm; use a decimal (2.1) only to slot a page between two existing ones
 - `slug` - URL path starting with `/`, as in `/platform/actors/running`

@@ -1,5 +1,6 @@
 ---
-title: Downloading files
+title: Downloading files with Puppeteer and Playwright
+sidebar_label: Downloading files
 description: Learn how to automatically download and save files to the disk using two of the most popular web automation libraries, Puppeteer and Playwright.
 sidebar_position: 3
 slug: /puppeteer-playwright/common-use-cases/downloading-files

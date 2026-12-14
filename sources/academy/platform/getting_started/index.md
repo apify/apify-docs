@@ -1,5 +1,6 @@
 ---
-title: Getting started
+title: Getting started with the Apify platform
+sidebar_label: Getting started
 description: Get started with the Apify platform by creating an account and learning about Apify Console, which is where all Apify Actors are born!
 sidebar_position: 2
 category: apify platform

@@ -1,5 +1,6 @@
 ---
-title: Social media
+title: Promote your Actor on social media
+sidebar_label: Social media
 description: Leverage social media to connect with users and grow your Actor’s audience. Learn how to showcase features, engage with users, and avoid common pitfalls.
 sidebar_position: 2
 category: build-and-publish
