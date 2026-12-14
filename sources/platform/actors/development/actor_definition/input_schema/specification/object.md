@@ -2,15 +2,46 @@
 title: Object input type
 sidebar_label: Object
 sidebar_position: 3
-description: Define object input fields in an Actor input schema - proxy configuration, free-form JSON, sub-schema validation, and the schema-based editor.
+description: Define object input fields in an Actor input schema. Pick the proxy configuration, JSON, schema-based, or hidden editor and validate sub-properties.
 slug: /actors/development/actor-definition/input-schema/specification/v1/object
 ---
 
-Object fields hold a nested value. The editor decides whether users see a proxy picker, a JSON editor, or one input per sub-property, and an optional sub-schema validates the sub-properties.
+Object fields hold a nested value, such as a proxy configuration or a set of related options. Two things define an object field:
 
-Example of proxy configuration:
+- The `editor` property sets how users enter the value in the Actor input UI. It's required for every object field.
+- The optional `properties` sub-schema validates the sub-properties, whichever editor you choose.
 
-```json
+## Object editors
+
+Choose the editor based on what the object holds:
+
+| Editor | Rendered as | Use it for |
+| --- | --- | --- |
+| [`proxy`](#proxy-configuration-editor) | Proxy picker with Apify Proxy groups and custom proxy URLs | Letting users choose which proxies the Actor uses |
+| [`json`](#json-editor) | JSON editor with syntax highlighting | Free-form objects and objects with deeper nesting |
+| [`schemaBased`](#schema-based-editor) | One input field per sub-property | Objects with a known set of sub-properties |
+| [`hidden`](#hidden-editor) | Not rendered | Fields set only through the API or the JSON input |
+
+## Properties
+
+On top of the [fields shared by all input types](./index.md#input-fields), object fields support these properties:
+
+| Property               | Value                                                                                  | Required | Description                                                                                                                                                                                                                      |
+|------------------------|----------------------------------------------------------------------------------------|----------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `editor`               | One of <ul><li>`json`</li><li>`proxy`</li><li>`schemaBased`</li><li>`hidden`</li></ul> | Yes      | UI editor used for input. See [Object editors](#object-editors).                                                                                                                                                                 |
+| `maxProperties`        | Integer                                                                                | No       | Maximum number of properties <br/>the object can have.                                                                                                                                                                           |
+| `minProperties`        | Integer                                                                                | No       | Minimum number of properties <br/>the object can have.                                                                                                                                                                           |
+| `nullable`             | Boolean                                                                                | No       | Specifies whether null is <br/>an allowed value.                                                                                                                                                                                 |
+| `isSecret`             | Boolean                                                                                | No       | Specifies whether the input field will be stored encrypted. Only available with `json` and `hidden` editors.                                                                                                                     |
+| `properties`           | Object                                                                                 | No       | Defines the sub-schema properties for the object used for validation and UI rendering (`schemaBased` editor). See [Object fields validation](#object-fields-validation).                                                         |
+| `additionalProperties` | Boolean                                                                                | No       | Controls if sub-properties not listed in `properties` are allowed. Defaults to `true`. Set to `false` to make requests with extra properties fail.                                                                               |
+| `required`             | String array                                                                           | No       | An array of sub-properties keys that are required. <br />Note: This applies only if the object field itself is present. If the object field is optional and not included in the input, its required subfields are not validated. |
+
+## Proxy configuration editor
+
+The `proxy` editor lets users choose the proxies your Actor uses. Users can select [Apify Proxy](/proxy) in automatic mode, pick specific proxy groups, or enter their own proxy URLs.
+
+```json title="Proxy configuration field"
 {
     "title": "Proxy configuration",
     "type": "object",
@@ -24,27 +55,61 @@ Rendered input:
 
 ![Apify Actor input schema proxy](../images/input-schema-proxy.png)
 
-The object where the proxy configuration is stored has the following structure:
+### Proxy configuration value
 
-```json5
+The Actor receives the user's selection as an object with the following structure:
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `useApifyProxy` | Boolean | Indicates whether Apify Proxy was selected. |
+| `apifyProxyGroups` | String array | Selected Apify Proxy groups. Missing or `null` if Apify Proxy's automatic mode was selected or if proxies aren't used. |
+| `proxyUrls` | String array | Custom proxy URLs. Missing or `null` if custom proxies weren't used. |
+
+For example, a user who selects the residential group of Apify Proxy produces this value:
+
+```json
 {
-    // Indicates whether Apify Proxy was selected.
-    "useApifyProxy": Boolean,
-
-    // Array of Apify Proxy groups. Is missing or null if
-    // Apify Proxy's automatic mode was selected
-    // or if proxies are not used.
-    "apifyProxyGroups": String[],
-
-    // Array of custom proxy URLs.
-    // Is missing or null if custom proxies were not used.
-    "proxyUrls": String[],
+    "useApifyProxy": true,
+    "apifyProxyGroups": ["RESIDENTIAL"]
 }
 ```
 
-Example of a black box object:
+Use the same structure for the field's `prefill` and `default` values.
 
-```json
+### Use the proxy configuration in your Actor
+
+Pass the value to the Apify SDK, which turns it into a proxy configuration you can use directly or hand over to a Crawlee crawler. The examples assume the field's key in the input schema is `proxyConfiguration`.
+
+```js title="JavaScript"
+import { Actor } from 'apify';
+
+await Actor.init();
+
+const { proxyConfiguration: proxyInput } = await Actor.getInput();
+const proxyConfiguration = await Actor.createProxyConfiguration(proxyInput);
+const proxyUrl = await proxyConfiguration?.newUrl();
+
+await Actor.exit();
+```
+
+```python title="Python"
+from apify import Actor
+
+
+async def main() -> None:
+    async with Actor:
+        actor_input = await Actor.get_input() or {}
+        proxy_configuration = await Actor.create_proxy_configuration(
+            actor_proxy_input=actor_input.get('proxyConfiguration'),
+        )
+        proxy_url = await proxy_configuration.new_url() if proxy_configuration else None
+```
+
+## JSON editor
+
+The `json` editor lets users enter any JSON object. Use it for free-form values, or for objects too deeply nested for the [schema-based editor](#schema-based-editor).
+
+```json title="Free-form object field"
 {
     "title": "User object",
     "type": "object",
@@ -61,18 +126,76 @@ Rendered input:
 
 ![Apify Actor input schema user object](../images/input-schema-user.png)
 
-Properties:
+To check what users enter, add a `properties` sub-schema. See [Object fields validation](#object-fields-validation).
 
-| Property               | Value                                                                                  | Required | Description                                                                                                                                                                                                                      |
-|------------------------|----------------------------------------------------------------------------------------|----------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `editor`               | One of <ul><li>`json`</li><li>`proxy`</li><li>`schemaBased`</li><li>`hidden`</li></ul> | Yes      | UI editor used for input.                                                                                                                                                                                                        |
-| `maxProperties`        | Integer                                                                                | No       | Maximum number of properties <br/>the object can have.                                                                                                                                                                           |
-| `minProperties`        | Integer                                                                                | No       | Minimum number of properties <br/>the object can have.                                                                                                                                                                           |
-| `nullable`             | Boolean                                                                                | No       | Specifies whether null is <br/>an allowed value.                                                                                                                                                                                 |
-| `isSecret`             | Boolean                                                                                | No       | Specifies whether the input field will be stored encrypted. Only available with `json` and `hidden` editors.                                                                                                                     |
-| `properties`           | Object                                                                                 | No       | Defines the sub-schema properties for the object used for validation and UI rendering (`schemaBased` editor). See more info below.                                                                                               |
-| `additionalProperties` | Boolean                                                                                | No       | Controls if sub-properties not listed in `properties` are allowed. Defaults to `true`. Set to `false` to make requests with extra properties fail.                                                                               |
-| `required`             | String array                                                                           | No       | An array of sub-properties keys that are required. <br />Note: This applies only if the object field itself is present. If the object field is optional and not included in the input, its required subfields are not validated. |
+## Schema-based editor
+
+The `schemaBased` editor renders a separate input field for each sub-property, so users don't have to write JSON. It requires a `properties` sub-schema, and each sub-property is rendered based on its type and, optionally, its own `editor` field.
+
+The same editor is available for arrays of objects. See [Array](./array.md).
+
+```json title="Example of an object property with sub-schema properties using schemaBased editor"
+{
+    "title": "Configuration",
+    "type": "object",
+    "description": "Advanced configuration options",
+    "editor": "schemaBased",
+    "properties": {
+        "locale": {
+            "title": "Locale",
+            "type": "string",
+            "description": "Locale identifier.",
+            "pattern": "^[a-z]{2,3}-[A-Z]{2}$",
+            "editor": "textfield"
+        },
+        "timeout": {
+            "title": "Timeout",
+            "type": "integer",
+            "description": "Request timeout in seconds",
+            "minimum": 1,
+            "maximum": 300,
+            "editor": "number"
+        },
+        "debugMode": {
+            "title": "Debug Mode",
+            "type": "boolean",
+            "description": "Enable verbose logging during scraping",
+            "editor": "checkbox"
+        }
+    },
+    "required": ["locale", "timeout"],
+    "additionalProperties": false
+}
+```
+
+Rendered input:
+
+![Apify Actor input schema with sub-schema editor](../images/sub-schema-ui.png)
+
+Each sub-property is rendered with its own input field according to its type and `editor` configuration:
+
+- The `locale` property is rendered as a text field.
+- The `timeout` property is rendered as a numeric input with validation limits.
+- The `debugMode` property is rendered as a checkbox toggle.
+
+### Schema-based editor limitations
+
+The `schemaBased` editor supports only top-level sub-properties (level 1 nesting).
+While deeper nested properties can still define sub-schemas for validation, they cannot use the `schemaBased` editor for rendering.
+For example, if the Configuration object above included a property that was itself an object with its own sub-properties, those deeper levels would need to use a different editor, such as `json`.
+
+## Hidden editor
+
+The `hidden` editor keeps the field out of the Actor input UI. The field stays part of the input schema, so you can still set it through the API or the JSON input, and any `properties` sub-schema still validates it.
+
+```json title="Hidden object field"
+{
+    "title": "Internal options",
+    "type": "object",
+    "description": "Options set by integrations through the API.",
+    "editor": "hidden"
+}
+```
 
 ## Object fields validation
 
@@ -120,6 +243,7 @@ Object sub-properties can define their own sub-schemas recursively with no nesti
 ```
 
 Rendered input:
+
 ![Apify Actor input schema with sub-schema](../images/sub-schema-json.png)
 
 In this example, the object has validation rules for its properties:
@@ -132,7 +256,7 @@ In this example, the object has validation rules for its properties:
 
 ### Handling default and prefill values for object sub-properties
 
-When defining object with sub-properties, it's possible to set `default` and `prefill` values in two ways:
+When defining an object with sub-properties, it's possible to set `default` and `prefill` values in two ways:
 
 1. _At the parent object level_: You can provide a complete object as the `default` or `prefill` value, which will set values for all sub-properties at once.
 2. _At the individual sub-property level_: You can specify `default` or `prefill` values for each sub-property separately within the `properties` definition.
@@ -172,62 +296,3 @@ For example, in the input schema like this:
 ```
 
 The `timeout` sub-property will have a default value of `60` (from the parent object), while the `locale` sub-property will have a default value of `"en-US"` (from its own definition).
-
-## Schema-based editor
-
-Object with sub-schema defined can use the `schemaBased` editor, which provides a user-friendly interface for editing each property individually.
-It renders all properties based on their type (and `editor` field), providing a user-friendly interface for complex objects.
-This feature works for objects (and arrays of objects), enabling each property to have its own input field in the UI.
-
-Objects with a defined sub-schema can use the `schemaBased` editor, which provides a user-friendly interface for editing each property individually.
-It renders all properties based on their type (and optionally the `editor` field), making it ideal for visually managing complex object structures.
-This editor supports both single objects and arrays of objects (see [Array](./array.md)), allowing each property to be represented with an appropriate input field in the UI.
-
-```json title="Example of an object property with sub-schema properties using schemaBased editor"
-{
-    "title": "Configuration",
-    "type": "object",
-    "description": "Advanced configuration options",
-    "editor": "schemaBased",
-    "properties": {
-        "locale": {
-            "title": "Locale",
-            "type": "string",
-            "description": "Locale identifier.",
-            "pattern": "^[a-z]{2,3}-[A-Z]{2}$",
-            "editor": "textfield"
-        },
-        "timeout": {
-            "title": "Timeout",
-            "type": "integer",
-            "description": "Request timeout in seconds",
-            "minimum": 1,
-            "maximum": 300,
-            "editor": "number"
-        },
-        "debugMode": {
-            "title": "Debug Mode",
-            "type": "boolean",
-            "description": "Enable verbose logging during scraping",
-            "editor": "checkbox"
-        }
-    },
-    "required": ["locale", "timeout"],
-    "additionalProperties": false
-}
-```
-
-Rendered input:
-![Apify Actor input schema with sub-schema editor](../images/sub-schema-ui.png)
-
-Each sub-property is rendered with its own input field according to its type and `editor` configuration:
-
-- The `locale` property is rendered as a text field.
-- The `timeout` property is rendered as a numeric input with validation limits.
-- The `debugMode` property is rendered as a checkbox toggle.
-
-### Limitations
-
-The `schemaBased` editor supports only **top-level sub-properties** (level 1 nesting).
-While deeper nested properties can still define sub-schemas for validation, they cannot use the `schemaBased` editor for rendering.
-For example, if the Configuration object above included a property that was itself an object with its own sub-properties, those deeper levels would need to use a different editor, such as `json`.
