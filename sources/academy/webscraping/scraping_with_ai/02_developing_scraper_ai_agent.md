@@ -191,11 +191,11 @@ to https://warehouse-theme-metal.myshopify.com/collections/sales
 
 After we submit the prompt, the agent will start reading the code, planning, and working on completing the task. Before it runs commands, it may ask us to approve them, and we'll let them run.
 
-When done, it'll print a summary of its work and we'll be able to review all changes made.
+When done, it'll print a summary of its work. Below it, the agent panel lists the changed files with **Undo All**, **Keep All**, and **Review** buttons. **Review** opens the changes side by side, so we can keep or undo each of them separately.
 
 ![Grok Build desktop app asking for a review of the agent's changes](images/grok-build-review.webp)
 
-We'll approve all changes and go to the command line to check whether the Actor now works as expected:
+We'll click **Keep All** and go to the command line to check whether the Actor now works as expected:
 
 ```text
 apify run
@@ -235,7 +235,7 @@ After:
 158.00
 ```
 
-When the agent is done, we'll approve the changes and verify in the command line that the Actor runs locally:
+When the agent is done, we'll keep the changes and verify in the command line that the Actor runs locally:
 
 ```text
 apify run
@@ -247,7 +247,7 @@ It runs, that's nice! But looking at the output, we can't really verify what exa
 I want the scraper to log each item before it's saved.
 ```
 
-We'll approve all changes and go to the command line again:
+We'll keep all changes and go to the command line again:
 
 ```text
 apify run
@@ -267,9 +267,9 @@ INFO  CheerioCrawler: Saving dataset item {"name":"Sony PS-HX500 Hi-Res USB Turn
 
 Now let's push the changes back to Apify, so that our scheduled scraping happening on the platform can benefit from the improvements we've made locally on our computer.
 
-:::tip Approving faster
+:::tip Approving commands
 
-To accept all of the agent's changes at once, press <kbd>Cmd+Return</kbd> on macOS or <kbd>Ctrl+Enter</kbd> on Windows and Linux. If you grow tired of approving commands, see [Run Modes](https://docs.grok.com/build/agents-window/agent/security/run-modes) in the Grok Build docs to choose which commands the agent can run without asking.
+If the agent keeps asking you to approve commands and you grow tired of it, see [Run Modes](https://docs.grok.com/build/agents-window/agent/security/run-modes) in the Grok Build docs to choose which commands it can run without asking.
 
 :::
 

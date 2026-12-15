@@ -25,7 +25,7 @@ It's good practice to have a README file in every software project. It's a plain
 
 The file is just text, but people use special characters to format it. A popular convention for that is Markdown, and when a README uses it, the file is usually called `README.md`.
 
-If we look at our files in Grok Build, we'll see the Apify template already includes a `README.md`. After opening it, we'll see something like this:
+If we look at our files in Grok Build, we'll see the Apify template already includes a `README.md`. Grok Build opens it rendered, the way it would look on a website. To see the plain text behind it, let's switch from **Preview** to **Markdown** in the upper right corner of the editor. We'll see something like this:
 
 ```md
 # JavaScript Crawlee & CheerioCrawler Actor Template
@@ -43,9 +43,7 @@ Many sections follow, covering how the project works, how to develop it, how to 
 
 Notice that headings start with one or more `#` characters. We also get bullet points, links, and code blocks. That's Markdown.
 
-Grok Build understands Markdown, so it improves readability by coloring the formatted parts (this is called syntax highlighting). The **Preview** button shows how your Markdown will look once rendered.
-
-{/* TODO verify: "Preview" button label for Markdown files in the Grok Build desktop app */}
+Grok Build understands Markdown, so it improves readability by coloring the formatted parts (this is called syntax highlighting). Switching back to **Preview** shows how the Markdown looks once rendered.
 
 :::tip README and Markdown basics
 
@@ -127,7 +125,7 @@ Ensure all behavior documented in README is correctly implemented.
 
 We'll likely need to approve some commands, because the agent may fetch the Warehouse store page and run local tools.
 
-When it's done, it'll print a summary and we'll review the changes. Then we'll approve them and run this command to check whether the Actor now scrapes vendor name too:
+When it's done, it'll print a summary and we'll review the changes. Then we'll keep them and run this command to check whether the Actor now scrapes vendor name too:
 
 ```text
 apify run
