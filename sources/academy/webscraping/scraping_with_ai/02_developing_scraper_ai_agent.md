@@ -154,22 +154,11 @@ The Grok Build desktop app (formerly Cursor) is an IDE for browsing code, simila
 :::info Why Grok Build
 
 We use Grok Build in this course because it's one of the mainstream AI-first IDEs and it offers a free plan. If you're willing to pay, any IDE with an AI agent would fare the same, be it GitHub Copilot in VS Code, Claude Code, or OpenAI Codex.
-
-{/* TODO verify: Grok Build desktop app still offers a free plan after the rename */}
-
 :::
 
-Using Grok Build's AI features requires an account, so let's create one. In the browser, let's open the [Sign Up page](https://authenticator.cursor.sh/sign-up) and we'll create a new account in one of the standard ways. When asked to start a subscription, we'll select **Skip for now** to stay on the free plan.
+Using Grok Build's AI features requires a Grok account. The Free plan is enough for this course, so if we don't have an account yet, let's create one at [grok.com](https://grok.com/). Then we'll [download the app](https://grok.com/product/download#build) and get it installed.
 
-{/* TODO verify: Grok Build sign-up URL (still authenticator.cursor.sh?) and the "Skip for now" label */}
-
-Similarly, when asked to connect GitHub, we'll choose **Maybe later**. Once we're all set, let's [download the app](https://cursor.com/download) and get it installed.
-
-{/* TODO verify: "Maybe later" label and the Grok Build desktop app download URL (still cursor.com/download?) */}
-
-When we open the app for the first time, it requires a login. We'll click **Log In**, which will send us back to the browser. By choosing **Yes, Log In** we'll confirm that the app can use our account, then get back to the app. Let's click on **Open project** and select the folder with our Actor.
-
-{/* TODO verify: "Log In", "Yes, Log In", and "Open project" labels in the Grok Build desktop app */}
+When we open the app for the first time, it asks us to sign in with our account. Once we're signed in, let's click **File** → **Open Folder** and select the folder with our Actor.
 
 :::tip Locating the Actor folder
 
@@ -194,9 +183,7 @@ Change the default input URL of the Actor
 to https://warehouse-theme-metal.myshopify.com/collections/sales
 ```
 
-After we submit the prompt, the agent will start reading the code, planning, and working on completing the task. Before it runs commands, it'll ask us to approve them. The agent panel shows the command with **Run** and **Skip** buttons, and we'll select **Run**.
-
-{/* TODO verify: "Run" and "Skip" labels on the command approval prompt in the Grok Build desktop app */}
+After we submit the prompt, the agent will start reading the code, planning, and working on completing the task. Before it runs commands, it may ask us to approve them, and we'll let them run.
 
 When done, it'll print a summary of its work and we'll be able to review all changes made.
 
@@ -274,11 +261,9 @@ INFO  CheerioCrawler: Saving dataset item {"name":"Sony PS-HX500 Hi-Res USB Turn
 
 Now let's push the changes back to Apify, so that our scheduled scraping happening on the platform can benefit from the improvements we've made locally on our computer.
 
-:::tip Automatically approving changes
+:::tip Approving faster
 
-If you'll grow tired of approvals, you can enable _auto-keep_. Go to **Cursor** → **Settings…** → **Cursor Settings** → **Agents** → **Applying Changes** and turn off **Inline Diffs**. The app may still show the Cursor name in its menus.
-
-{/* TODO verify: settings path and "Inline Diffs" label in the Grok Build desktop app */}
+To accept all of the agent's changes at once, press <kbd>Cmd+Return</kbd> on macOS or <kbd>Ctrl+Enter</kbd> on Windows and Linux. If you grow tired of approving commands, see [Run Modes](https://docs.grok.com/build/agents-window/agent/security/run-modes) in the Grok Build docs to choose which commands the agent can run without asking.
 
 :::
 
