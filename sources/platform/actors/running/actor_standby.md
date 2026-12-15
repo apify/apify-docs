@@ -45,7 +45,7 @@ Server Actors behave as standard HTTP servers. Use any [HTTP request method](htt
 
 ### Request IDs
 
-The platform gives every request a unique ID and returns it in the `X-Actor-Request-ID` response header. Error responses from the platform also include it as `requestId` in the JSON body. If a request doesn't behave as you expect, share its ID with the Actor's developer or with Apify support. It can help them debug the problem.
+The platform assigns each request a unique ID and returns it in the `X-Actor-Request-ID` response header. Error responses from the platform also include it as `requestId` in the JSON body. When you report a problem with a request to the Actor's developer or to Apify support, include its request ID.
 
 ## Authenticate requests
 
