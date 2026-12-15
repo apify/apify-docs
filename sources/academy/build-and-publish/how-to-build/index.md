@@ -76,12 +76,11 @@ This should help you navigate through the options and choose the right scraper b
 
 </details>
 
-
 📚 Resources:
 
 - How to use [Web Scraper](https://www.youtube.com/watch?v=5kcaHAuGxmY) to scrape any website
 - How to use [Beautiful Soup](https://www.youtube.com/watch?v=1KqLLuIW6MA) to scrape the web
-- Learn about our $1/month [Creator plan](https://apify.com/pricing/creator-plan) that encourages devs to build Actors based on universal scrapers
+- Learn about our $1/month [Creator plan](https://apify.com/pricing/creator-plan) for building and testing Actors
 
 ## Web scraping code templates
 
@@ -143,7 +142,7 @@ You can also take advantage of the Apify platform's features without having to m
 
 ### Integrating Scrapy spiders
 
-The Apify platform fully supports Scrapy spiders. By [deploying your existing Scrapy code to Apify](https://apify.com/run-scrapy-in-cloud), you can take advantage of features like scheduling, monitoring, scaling, and API access, all without needing to modify your original spider. This process is made easy with the [Apify CLI](https://docs.apify.com/cli/), which allows you to convert your Scrapy spider into an Apify Actor with just a few commands. Once deployed, your spider can run in the cloud, offering a reliable and scalable solution for your web scraping needs.
+The Apify platform fully supports Scrapy spiders. By [deploying your existing Scrapy code to Apify](/cli/docs/integrating-scrapy), you can take advantage of features like scheduling, monitoring, scaling, and API access, all without needing to modify your original spider. This process is made easy with the [Apify CLI](https://docs.apify.com/cli/), which allows you to convert your Scrapy spider into an Apify Actor with just a few commands. Once deployed, your spider can run in the cloud, offering a reliable and scalable solution for your web scraping needs.
 
 Additionally, you can monetize your spiders by [publishing them as Actors](https://apify.com/partners/actor-developers) on Apify Store, potentially earning passive income from your work while benefiting from the platform’s extensive features.
 
@@ -162,7 +161,6 @@ To use SuperScraper API, you can deploy it with an Apify API token and access it
 ## General resources
 
 - Creating your Actor: [Actor sources](https://docs.apify.com/academy/getting-started/creating-actors)
-- Use it, build it, or hire experts? [Choose how to get your data](/get-started#choose-how-to-get-your-data)
 - How to programmatically retrieve data with the [Apify API](https://www.youtube.com/watch?v=ViYYDHSBAKM&t=0s)
 - Improved way to [build your scrapers from a Git repo](https://www.youtube.com/watch?v=8QJetr-BYdQ)
 - Webinar on [how to build and monetize Actors](https://www.youtube.com/watch?v=4nxStxC1BJM) on Apify Store

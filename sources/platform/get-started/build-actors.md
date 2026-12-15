@@ -45,9 +45,10 @@ Deployment turns your source code into a build - a Docker image the platform can
 
 ## Publish to Store
 
-Publishing makes your Actor available to everyone browsing Apify Store. A good public Actor is more than working code. It needs a clear input schema, a README that explains what it does and how to use it, and reliable runs that strangers can depend on. The publishing guide covers all of it.
+To make your Actor available in Apify Store, you need to publish it and pass the listing requirements. A good public Actor is more than working code. It needs a clear input schema, a README that explains what it does and how to use it, and reliable runs that strangers can depend on.
 
-- [Publish your Actor](/actors/publishing) in Apify Store.
+- [Publish your Actor](/actors/publishing).
+- [Get your Actor listed](/actors/publishing/listing) in Apify Store.
 - Call your Actors from your own code with the [API](/api/v2) or the [API clients](/academy/getting-started/apify-client).
 
 ## Monetize your Actor

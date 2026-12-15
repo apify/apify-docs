@@ -8,7 +8,11 @@ slug: /build-and-publish/actor-ideas/actor-validation
 
 Before investing time into building an Actor, validate that people actually need it. This guide shows you how to assess market demand using free tools and research techniques.
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/00PA7a548W0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+:::tip Validate your idea with an AI agent
+
+The [Apify Actor idea validator](https://github.com/apify/awesome-skills/blob/main/skills/apify-actor-idea-validator/SKILL.md) skill checks search demand, target site traffic, and competing Actors in Apify Store. It then recommends whether to build the Actor.
+
+:::
 
 ## Assess your motivation
 
@@ -144,11 +148,11 @@ Review competitor issues tabs closely. High-quality READMEs with examples and cl
 
 ### Assess market saturation
 
-- 10-30 Actors: healthy competition (market validated, you need differentiation)
-- 50+ Actors: saturated (need obvious gaps)
-- 1-5 Actors: blue ocean or unproven demand (validate carefully)
+- 1-5 Actors: open opportunity or unproven demand
+- 10-30 Actors: validated market (build only if you bring something the existing Actors don't)
+- 50+ Actors: saturated (a new Actor needs a clear, specific gap to be worth building)
 
-If the market has 50+ Actors with strong leaders (Apify-maintained with 50,000+ users) and you can't articulate clear differentiation, pivot. If you spot feature gaps or underserved niches, continue.
+If you can't name what your Actor does that the existing ones don't, pivot. If you spot feature gaps or underserved niches, continue.
 
 ## Scan the broader market
 
@@ -156,7 +160,7 @@ Do a general Google search for tools or services that solve your problem. Your c
 
 Note direct competitors: How do they price it? What audience do they target? Are users satisfied or complaining? This validates that people pay for the service and reveals gaps you can fill.
 
-Understanding the competition helps you refine your unique value - whether that's lower cost, better features, or targeting an underserved niche.
+Understanding the competition helps you define your unique value: features, data, or a niche that existing tools don't cover.
 
 No existing solutions? Ask why. You might have found an untapped need, or it's a red flag (too difficult to implement, or the target website aggressively blocks scraping). Use your judgment.
 

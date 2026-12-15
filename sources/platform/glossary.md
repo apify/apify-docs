@@ -27,7 +27,7 @@ An [Actor task](/actors/running/tasks) is a saved, reusable input configuration 
 
 ## API token
 
-An [API token](/integrations/api) is a secret key tied to your Apify account that authenticates requests to the [Apify API](/api/v2), the [Apify CLI](/cli), the client libraries, and integrations. It carries your account's permissions, or a [limited subset](/integrations/api#limited-permissions) of them.
+An [API token](/account/api-tokens) is a secret key tied to your Apify account that authenticates requests to the [Apify API](/api/v2), the [Apify CLI](/cli), the client libraries, and integrations. It carries your account's permissions, or a [limited subset](/account/api-tokens/limited-permissions) of them.
 
 ## Apify AGI
 
@@ -35,7 +35,7 @@ An [API token](/integrations/api) is a secret key tied to your Apify account tha
 
 ## Apify AI
 
-[Apify AI](/account/apify-ai) is a conversational interface inside Apify Console for finding and running Actors in natural language, instead of keyword search. It runs on the same search and execution backend as [Apify Store](https://apify.com/store) search and the [Apify MCP server](/mcp).
+[Apify AI](/account/apify-ai) is a chat agent inside Apify Console. You describe a job in natural language, and Apify AI finds and runs Actors, works with the results, and manages your tasks and schedules. It runs on the same search and execution backend as [Apify Store](https://apify.com/store) search and the [Apify MCP server](/mcp).
 
 ## Apify API
 
@@ -55,7 +55,7 @@ The [Apify MCP Proxy](/integrations/mcp-connectors) is the component of the Apif
 
 ## Apify MCP server
 
-The [Apify MCP server](/mcp) is the server that exposes Actors as tools over the Model Context Protocol, so AI assistants and agents can discover and run them. Clients such as Claude, ChatGPT, and Cursor connect to it and call Actors as part of a conversation, without custom integration code.
+The [Apify MCP server](/mcp) is the server that exposes Actors as tools over the Model Context Protocol, so AI assistants and agents can discover and run them. Clients such as Claude, ChatGPT, and Grok Build (formerly Cursor) connect to it and call Actors as part of a conversation, without custom integration code.
 
 ## Apify Proxy
 
@@ -148,6 +148,10 @@ A [schedule](/actors/running/schedules) is a cron-based trigger that runs an Act
 ## Server Actors
 
 [Server Actors](/actors/running/server-actors), formerly Actor Standby mode, run an HTTP server that stays ready in the background and responds to requests in real time, without a cold start on each call. Use them for Actors that serve as live endpoints rather than batch jobs.
+
+## Session
+
+A [session](/proxy#sessions) in [Apify Proxy](#apify-proxy) keeps your requests on one IP address. You set it with the `session` parameter in the proxy username. Requests with the same session ID go through the same IP address until the session expires or that address becomes unavailable. [Datacenter](#datacenter-proxy) and [residential](#residential-proxy) proxies support sessions, but [Google SERP](#google-serp-proxy) proxies don't.
 
 ## Webhook
 

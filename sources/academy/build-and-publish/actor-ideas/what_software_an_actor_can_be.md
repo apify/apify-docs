@@ -81,10 +81,8 @@ or the following list:
 - https://github.com/BuilderIO/gpt-crawler
 - https://github.com/errata-ai/vale
 - https://github.com/scrapybara/scrapybara-demos
-- https://github.com/David-patrick-chuks/Riona-AI-Agent
 - https://github.com/projectdiscovery/katana
 - https://github.com/exa-labs/company-researcher
-- https://github.com/Janix-ai/mcp-validator
 - https://github.com/JoshuaC215/agent-service-toolkit
 - https://github.com/dequelabs/axe-core
 - https://github.com/janreges/siteone-crawler
@@ -173,13 +171,6 @@ The [Actor ideas](https://apify.com/ideas) page is where you can find inspiratio
     1. To claim an idea, ensure your Actor is functional, README contains relevant information, and your Actor closely aligns with the original idea. -->
 
 1. _Monitor and optimize_: Track your Actor's performance and user feedback. Make improvements to keep your Actor current.
-
-<!-- #### Multiple developers for one idea
-
-Apify Store can host multiple Actors with similar functions. However, the "first come, first served" rule applies - the first developer to claim an idea receives the **Completed** tag and a link from the Actor ideas page.
-
-Competition motivates developers to improve the code. You can still build the Actor, but differentiate with a unique set of features. -->
-
 
 ### Submit your own ideas
 

@@ -30,7 +30,7 @@ The methods on this page are complementary. Start with the [AI coding assistant 
 <TabItem value="prompt" label="Start with a prompt">
 
 1. Create a directory: `mkdir my-new-actor`.
-1. Open the directory in _Cursor_, _Claude Code_, _VS Code with GitHub Copilot_, etc. Using Claude Code on the web? See the setup note below first.
+1. Open the directory in _Grok Build_ (formerly Cursor), _Claude Code_, _VS Code with GitHub Copilot_, etc. Using Claude Code on the web? See the setup note below first.
 1. Copy the [AI coding assistant prompt](#ai-coding-assistant-instructions) and paste it into your AI coding assistant.
 1. Run it, and develop your first Actor with the help of AI.
 
@@ -39,7 +39,7 @@ The methods on this page are complementary. Start with the [AI coding assistant 
 
 1. [Install the Apify CLI](/cli/docs/installation) if you haven't already.
 1. Run `apify create` to initialize an Actor from a [template](https://apify.com/templates) (includes AGENTS.md).
-1. Open the project in _Cursor_, _Claude Code_, _VS Code with GitHub Copilot_, etc. Using Claude Code on the web? See the setup note below first.
+1. Open the project in _Grok Build_ (formerly Cursor), _Claude Code_, _VS Code with GitHub Copilot_, etc. Using Claude Code on the web? See the setup note below first.
 1. Start developing - your AI coding assistant automatically picks up context from AGENTS.md.
 
 </TabItem>
@@ -49,7 +49,7 @@ The methods on this page are complementary. Start with the [AI coding assistant 
 
 ## AI coding assistant instructions
 
-Use the following prompt in your AI coding assistant such as [Cursor](https://cursor.com/), [Claude Code](https://claude.com/product/claude-code), or [GitHub Copilot](https://github.com/features/copilot):
+Use the following prompt in your AI coding assistant such as [Grok Build](https://docs.grok.com/build/overview) (formerly Cursor), [Claude Code](https://claude.com/product/claude-code), or [GitHub Copilot](https://github.com/features/copilot):
 
 <PromptBlock prompt={AGENTS_PROMPT} collapsed />
 
@@ -69,7 +69,7 @@ The command above will guide you through Apify Actor initialization, where you s
 
 ## Use Agent Skills
 
-[Agent Skills](https://github.com/apify/agent-skills) are official Apify skills for Actor development, web scraping, data extraction, automation, etc. They work with Claude Code, Cursor, Codex, Gemini CLI, and other AI coding assistants.
+[Agent Skills](https://github.com/apify/agent-skills) are official Apify skills for Actor development, web scraping, data extraction, automation, etc. They work with Claude Code, Grok Build (formerly Cursor), Codex, Gemini CLI, and other AI coding assistants.
 
 Install Agent Skills in your project directory:
 
@@ -90,9 +90,9 @@ We have prepared the [Apify MCP server configuration](https://mcp.apify.com/), w
 :::
 
 <Tabs>
-<TabItem value="cursor" label="Cursor">
+<TabItem value="cursor" label="Grok Build desktop app">
 
-To add Apify MCP server to Cursor manually:
+To add Apify MCP server to the Grok Build desktop app (formerly Cursor) manually:
 
 1. Create or open the `.cursor/mcp.json` file.
 1. Add the following to the configuration file:

@@ -17,3 +17,19 @@ https://trust.apify.com/
 https?:\/\/(www\.)?soundcloud\.com\/.*
 https?:\/\/(www\.)?fandom\.com\/.*
 https?:\/\/(www\.)?remax\.com\.tr\/.*
+https?:\/\/(www\.)?x\.com\/.*
+https?:\/\/([a-z0-9-]+\.)?medium\.com\/.*
+https?:\/\/javascript\.plainenglish\.io\/.*
+https?:\/\/(www\.)?make\.com\/.*
+https?:\/\/(www\.)?stackoverflow\.com\/.*
+https?:\/\/[a-z0-9-]+\.stackexchange\.com\/.*
+https?:\/\/(www\.)?reddit\.com\/.*
+https?:\/\/(www\.)?quora\.com\/.*
+https?:\/\/(www\.)?producthunt\.com\/.*
+https?:\/\/(www\.)?udemy\.com\/.*
+https?:\/\/(www\.)?guru99\.com\/.*
+https?:\/\/(www\.)?snowflake\.com\/.*
+https?:\/\/claude\.ai\/.*
+https?:\/\/lovable\.dev\/.*
+# Reachable only through Apify Proxy
+http:\/\/proxy\.apify\.com\/.*

@@ -42,7 +42,7 @@ In the **Session** section, you can adjust the session configuration. You can mo
 
 ## API & Integrations
 
-The **API & Integrations** tab provides essential tools for accessing the Apify platform programmatically. Here, you can manage your **API tokens**, which are necessary for using the [Apify API](https://docs.apify.com/api/v2). Apify Console shows a token's value only once, right after you create or rotate it, so copy it and store it somewhere safe. For details, see [Create an API token](/integrations/api#create-api-token). The tab also shows **third-party apps and services** connected to your account, **account-level integrations**, and **Actor OAuth accounts**. For detailed guidance on utilizing these integrations, refer to the [Integrations documentation](https://docs.apify.com/integrations).
+The **API & Integrations** tab provides essential tools for accessing the Apify platform programmatically. Here, you can manage your **API tokens**, which are necessary for using the [Apify API](https://docs.apify.com/api/v2). Apify Console shows a token's value only once, right after you create or rotate it, so copy it and store it somewhere safe. For details, see [Create an API token](/account/api-tokens#create-api-token). The tab also shows **third-party apps and services** connected to your account, **account-level integrations**, and **Actor OAuth accounts**. For detailed guidance on utilizing these integrations, refer to the [Integrations documentation](https://docs.apify.com/integrations).
 
 ### MCP connectors
 
@@ -104,7 +104,7 @@ Click **Delete** on the connector card. The connector is removed immediately and
 
 ## Organizations
 
-The **Organizations** tab is where you can view your accounts' current organizations, create new organizations, or convert your user account into an organization account. For more information on how to set up an organization, check out this [article](https://help.apify.com/en/articles/8698948-how-to-set-up-an-organization-account).
+The **Organizations** tab is where you can view your accounts' current organizations, create new organizations, or convert your user account into an organization account. For more information on how to set up an organization, see [Organization account](/account/collaboration/organization).
 
 ## Notifications
 
