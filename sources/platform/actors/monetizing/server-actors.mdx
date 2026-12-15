@@ -50,7 +50,7 @@ Follow these rules when you charge:
 
 If the request ID is missing, has expired, or belongs to another Actor or pool, the endpoint returns a `400` error and charges nothing.
 
-The request ID isn't a secret. The caller gets it in the `X-Actor-Request-ID` response header, and you can log it. Knowing the ID isn't enough to charge for the request: the endpoint accepts a charge only from the run that the request belongs to, authenticated with that run's `APIFY_TOKEN`, and only while the request is open.
+The request ID isn't a secret, so you can log it. The caller gets the same ID in the `X-Actor-Request-ID` response header.
 
 The Apify SDKs support request IDs from version 3.8.0 in JavaScript and 4.3.0 in Python. Pass the ID to `Actor.charge()`. The example below charges one `result` event for each request:
 
