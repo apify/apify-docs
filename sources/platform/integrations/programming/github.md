@@ -5,8 +5,6 @@ sidebar_label: GitHub
 slug: /integrations/github
 ---
 
-import { GetApiTokenHint } from '@site/src/components/ApiToken';
-
 With the Apify integration for [GitHub](https://github.com/), you can create an Actor from a public or private repository, rebuild it automatically on every push, and trigger workflows in your repo when an Actor run fails, succeeds, or times out.
 
 To run automated tests and multi-branch builds with GitHub Actions, see [Continuous integration for Actors](/actors/development/deployment/continuous-integration).
@@ -81,12 +79,19 @@ In such situation, to build your Actor automatically on every push, manually add
     https://api.apify.com/v2/actors/YOUR-ACTOR-NAME/builds?token=<YOUR_API_TOKEN>&version=0.0&tag=latest&waitForFinish=60
     ```
 
-1. Replace the `<YOUR_API_TOKEN>` placeholder in the URL with an API token. <GetApiTokenHint />
+1. Create a dedicated [scoped API token](/account/api-tokens/limited-permissions#create-a-scoped-token) for the webhook. Turn on **Limit token permissions**, add the Actor under **Resource-specific permissions**, and select the **Build** permission. Apify Console also selects **Read**, which **Build** requires. In **Expiration**, choose how long the webhook should work. With the default of 90 days, builds stop when the token [expires](/account/api-tokens#expiration).
+1. Replace the `<YOUR_API_TOKEN>` placeholder in the URL with the scoped token.
 1. In your GitHub repository, go to **Settings > Webhooks > Add webhook**.
 1. Paste the endpoint URL into **Payload URL** and set **Content type** to `application/json`.
 1. Save your changes.
 
 Every push to the repository now triggers a build of the linked Actor version.
+
+:::caution Use a scoped token
+
+The token is part of the payload URL, so repository admins can see it in the webhook settings, and GitHub keeps it in the delivery history. Don't use a token with full access to your account here, and delete the token when you no longer need the webhook.
+
+:::
 
 For automated tests and multi-branch workflows, such as separate `latest` and `beta` tags, see [Continuous integration for Actors](/actors/development/deployment/continuous-integration).
 
