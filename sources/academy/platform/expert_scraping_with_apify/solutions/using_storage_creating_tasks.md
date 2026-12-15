@@ -1,5 +1,5 @@
 ---
-title: Using storage & creating tasks
+title: "Solution: Using storage & creating tasks"
 description: Get quiz answers and explanations for the lesson about using storage and creating tasks on the Apify platform.
 sidebar_position: 3
 sidebar_label: III - Using storage & creating tasks

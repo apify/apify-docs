@@ -1,5 +1,5 @@
 ---
-title: Using the Apify API & JavaScript client
+title: "Solution: Using the Apify API & JavaScript client"
 description: Learn how to interact with the Apify API directly through the well-documented RESTful routes, or by using the proprietary Apify JavaScript client.
 sidebar_position: 4
 sidebar_label: IV - Using the Apify API & JavaScript client

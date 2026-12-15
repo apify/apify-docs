@@ -1,5 +1,5 @@
 ---
-title: String input type
+title: String Actor input schema type
 sidebar_label: String
 sidebar_position: 1
 description: Define string input fields in an Actor input schema - text and code editors, select with fixed or suggested values, date pickers, and file upload.

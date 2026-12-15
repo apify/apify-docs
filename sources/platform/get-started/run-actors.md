@@ -1,5 +1,5 @@
 ---
-title: Run Actors
+title: Run Actors from Apify Store
 sidebar_label: Run Actors
 sidebar_position: 1
 slug: /get-started/run-actors

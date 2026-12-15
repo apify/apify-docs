@@ -1,5 +1,6 @@
 ---
-title: Video tutorials
+title: Promote your Actor with video tutorials
+sidebar_label: Video tutorials
 description: Use video tutorials to demonstrate features, offer tutorials, and connect with users in real time, building trust and driving interest in your tools.
 sidebar_position: 6
 category: build-and-publish

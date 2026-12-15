@@ -1,5 +1,6 @@
 ---
-title: General resource access
+title: General resource access setting
+sidebar_label: General resource access
 description: Control how Apify resources are shared. Set default access to open ID-based access or restricted, and manage link sharing and pre-signed URLs.
 sidebar_position: 1
 category: platform

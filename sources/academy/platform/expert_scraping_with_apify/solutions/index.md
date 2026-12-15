@@ -1,5 +1,6 @@
 ---
-title: Solutions
+title: Solutions for the Expert scraping with Apify course
+sidebar_label: Solutions
 description: View all of the solutions for all of the activities and tasks of this course. Please try to complete each task on your own before reading the solution!
 sidebar_position: 6.7
 slug: /expert-scraping-with-apify/solutions

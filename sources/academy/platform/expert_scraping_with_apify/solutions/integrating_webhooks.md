@@ -1,5 +1,5 @@
 ---
-title: Integrating webhooks
+title: "Solution: Integrating webhooks"
 description: Learn how to integrate webhooks into your Actors. Webhooks are a super powerful tool, and can be used to do almost anything!
 sidebar_position: 1
 sidebar_label: I - Integrating webhooks

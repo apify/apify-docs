@@ -1,5 +1,6 @@
 ---
-title: Parasite SEO
+title: Promote your Actor with parasite SEO
+sidebar_label: Parasite SEO
 description: Explore parasite SEO, a unique strategy that leverages third-party sites to boost rankings and drive traffic to your tools.
 sidebar_position: 3
 category: build-and-publish

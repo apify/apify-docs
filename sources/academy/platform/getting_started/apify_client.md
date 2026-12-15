@@ -1,5 +1,6 @@
 ---
-title: Apify client
+title: Using the Apify API client
+sidebar_label: Apify client
 description: Interact with the Apify API in your code by using the apify-client package, which is available for both JavaScript and Python.
 sidebar_position: 5
 slug: /getting-started/apify-client

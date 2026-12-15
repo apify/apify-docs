@@ -1,5 +1,6 @@
 ---
-title: Using proxies
+title: Using proxies in your scrapers
+sidebar_label: Using proxies
 description: Learn how to use proxies in your scrapers, rotate them automatically with Crawlee, check which proxy served each request, and switch to Apify Proxy.
 sidebar_position: 2
 slug: /anti-scraping/mitigation/using-proxies
