@@ -43,6 +43,10 @@ If you use an Actor built by someone else, its README describes how to pass the 
 
 Server Actors behave as standard HTTP servers. Use any [HTTP request method](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods), such as GET, POST, PUT, or DELETE, and pass the input in the [query string](https://en.wikipedia.org/wiki/Query_string) or the [request body](https://developer.mozilla.org/en-US/docs/Web/HTTP/Messages#body).
 
+### Request IDs
+
+The platform gives every request a unique ID and returns it in the `X-Actor-Request-ID` response header. Error responses from the platform also include it as `requestId` in the JSON body. If a request doesn't behave as you expect, share its ID with the Actor's developer or with Apify support. It can help them debug the problem.
+
 ## Authenticate requests
 
 Authenticate requests to Server Actors the same way as [requests to the Apify API](../../integrations/programming/api.md). Provide your [API token](../../account/settings/api-tokens/index.md) in one of two ways:

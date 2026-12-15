@@ -294,6 +294,12 @@ What the run knows about the user depends on the tenancy:
 - In a single-tenant Server Actor, the run belongs to the user, and so do `APIFY_TOKEN`, `APIFY_USER_ID`, and the storages that the run creates.
 - In a multi-tenant Server Actor, the run belongs to you and serves many users. `APIFY_TOKEN`, `APIFY_USER_ID`, and the storages that the run creates belong to you. The `X-Apify-User-ID` header is the only way to tell users apart, so use it to keep each user's data separate.
 
+## Identify the request
+
+Every request to your Actor carries an `X-Actor-Request-ID` header with a unique ID that the platform generates. The caller gets the same ID in the `X-Actor-Request-ID` response header. Consider logging it with each request, so you can find a request when a user reports a problem with it.
+
+In a multi-tenant Server Actor, you also pass this ID when you charge for the request. For details, see [Charge for a request](/actors/monetize/server-actors#charge-for-a-request).
+
 ## Monetize Server Actors
 
 How you monetize a Server Actor depends on its tenancy:
