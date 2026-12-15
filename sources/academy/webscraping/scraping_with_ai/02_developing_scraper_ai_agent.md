@@ -156,7 +156,7 @@ The Grok Build desktop app (formerly Cursor) is an IDE for browsing code, simila
 We use Grok Build in this course because it's one of the mainstream AI-first IDEs and it offers a free plan. If you're willing to pay, any IDE with an AI agent would fare the same, be it GitHub Copilot in VS Code, Claude Code, or OpenAI Codex.
 :::
 
-Using Grok Build's AI features requires a Grok account. The Free plan is enough for this course, so if we don't have an account yet, let's create one at [grok.com](https://grok.com/). Then we'll [download the app](https://grok.com/product/download#build) and get it installed.
+Using Grok Build's AI features requires a Grok account. The Free plan is enough for this course, so if we don't have an account yet, let's open the [Sign Up page](https://authenticator.cursor.sh/sign-up) and create one. Then we'll [download the app](https://grok.com/product/download#build) and get it installed.
 
 When we open the app for the first time, it asks us to sign in with our account. Once we're signed in, let's click **File** → **Open Folder** and select the folder with our Actor.
 
