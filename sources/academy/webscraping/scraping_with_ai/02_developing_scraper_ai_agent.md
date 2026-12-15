@@ -267,9 +267,11 @@ INFO  CheerioCrawler: Saving dataset item {"name":"Sony PS-HX500 Hi-Res USB Turn
 
 Now let's push the changes back to Apify, so that our scheduled scraping happening on the platform can benefit from the improvements we've made locally on our computer.
 
-:::tip Approving commands
+:::tip Approving faster
 
-If the agent keeps asking you to approve commands and you grow tired of it, see [Run Modes](https://docs.grok.com/build/agents-window/agent/security/run-modes) in the Grok Build docs to choose which commands it can run without asking.
+If you grow tired of keeping changes one run after another, you can enable _auto-keep_. Open **Settings** with the gear icon in the upper right corner, go to **Agents** → **Applying Changes**, and turn off **Inline Diffs**. The app may also offer this to you on its own as Auto Keep. Turning **Inline Diffs** back on brings the **Undo All**, **Keep All**, and **Review** buttons back.
+
+If the agent keeps asking you to approve commands, see [Run Modes](https://docs.grok.com/build/agents-window/agent/security/run-modes) in the Grok Build docs to choose which commands it can run without asking.
 
 :::
 
