@@ -162,7 +162,7 @@ When we open the app for the first time, it asks us to log in, which opens a pag
 
 :::note Two windows
 
-From now on, Grok Build reopens both windows whenever we start it, with the chat view on top. Throughout the course, we'll work in the code editor window, so switch to it if it's hidden behind the chat view.
+Throughout the course, we'll work in the code editor window. Grok Build reopens all windows that were open when we quit it, so let's close the chat view window. Then the app starts with just the code editor next time.
 
 :::
 
