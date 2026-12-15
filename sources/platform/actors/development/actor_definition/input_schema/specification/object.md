@@ -105,7 +105,12 @@ Use the same structure for the field's `prefill` and `default` values.
 
 ### Use the proxy configuration in your Actor
 
-Pass the value to the Apify SDK, which turns it into a proxy configuration you can use directly or hand over to a Crawlee crawler. The examples assume the field's key in the input schema is `proxyConfiguration`.
+The Apify SDK supports this format natively, so you don't need to parse the value yourself. Pass it to the SDK, which turns it into a proxy configuration you can use directly or hand over to a Crawlee crawler:
+
+- In JavaScript, pass the value to [`Actor.createProxyConfiguration()`](/sdk/js/reference/class/Actor#createProxyConfiguration).
+- In Python, pass the value as the `actor_proxy_input` argument of [`Actor.create_proxy_configuration()`](/sdk/python/reference/class/Actor#create_proxy_configuration).
+
+The examples assume the field's key in the input schema is `proxyConfiguration`.
 
 ```js title="JavaScript"
 import { Actor } from 'apify';
