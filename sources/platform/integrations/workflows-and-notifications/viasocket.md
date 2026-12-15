@@ -3,6 +3,7 @@ title: viaSocket integration
 description: Learn how to connect Apify with viaSocket, configure triggers, authenticate with API tokens, and build automation workflows across your apps.
 sidebar_label: viaSocket
 slug: /integrations/viasocket
+last_review: 2026-12-02
 ---
 
 import ThirdPartyDisclaimer from '@site/sources/\_partials/\_third-party-integration.mdx';

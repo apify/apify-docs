@@ -9,7 +9,7 @@ toc_min_heading_level: 2
 import ThirdPartyDisclaimer from '@site/sources/_partials/_third-party-integration.mdx';
 import { CreateApiTokenLink } from '@site/src/components/ApiToken';
 
-[OpenClaw](https://openclaw.ai/) is an open-source AI agent orchestration platform that enables you to build, deploy, and manage autonomous AI agents. The Apify plugin for OpenClaw gives your agents access to thousands of pre-built Actors for web scraping, data extraction, and automation through a single `apify` tool.
+[OpenClaw](https://openclaw.ai) is an open-source, self-hosted gateway that connects chat apps such as Slack, Discord, and WhatsApp to AI agents. The Apify plugin for OpenClaw gives your agents access to thousands of pre-built Actors for web scraping, data extraction, and automation through a single `apify` tool.
 
 For more details about OpenClaw, refer to the [official documentation](https://docs.openclaw.ai/).
 
@@ -35,8 +35,7 @@ Before integrating Apify with OpenClaw, you'll need:
 
 - _An Apify account_ - If you don't have one, [sign up here](https://console.apify.com/sign-up).
 - _Apify API token_ - <CreateApiTokenLink />
-- _OpenClaw_ - Version 2026.1.0 or later. Install from the [OpenClaw website](https://openclaw.ai/).
-- _Node.js 22+_ - Required to run the plugin. Install from [nodejs.org](https://nodejs.org/en/download/).
+- _OpenClaw_ - Version 2026.5.18 or later. Install from the [OpenClaw website](https://openclaw.ai/).
 
 ## Set up the Apify plugin
 
@@ -48,13 +47,13 @@ Setting up the plugin involves three steps:
 
 ### Install the plugin
 
-Use the OpenClaw CLI to install the Apify plugin from the plugin registry:
+Use the OpenClaw CLI to install the Apify plugin:
 
 ```bash
 openclaw plugins install @apify/apify-openclaw-plugin
 ```
 
-This downloads the plugin and registers it with your OpenClaw installation.
+This downloads the plugin and registers it with your OpenClaw installation. OpenClaw 2026.11.5 and later install it from ClawHub, OpenClaw's plugin registry. Earlier versions install it from npm. To install from npm on any version, use `openclaw plugins install npm:@apify/apify-openclaw-plugin`.
 
 ### Configure with interactive setup (recommended)
 
@@ -64,7 +63,7 @@ Run the setup wizard to configure your API key:
 openclaw apify setup
 ```
 
-The wizard prompts you for your Apify API token, verifies the connection, and writes the configuration to your OpenClaw config file.
+The wizard prompts you for your Apify API token, verifies the connection, and writes the configuration to your OpenClaw config file. It enables the plugin, adds it to `plugins.allow`, and adds `group:plugins` to `tools.alsoAllow`.
 
 After setup, restart the gateway to load the plugin:
 
@@ -74,7 +73,7 @@ openclaw gateway restart
 
 ### Configure manually
 
-If you prefer to skip the wizard, add the plugin configuration directly to your `~/.openclaw/config.json`:
+If you prefer to skip the wizard, add the plugin configuration directly to your `~/.openclaw/openclaw.json`:
 
 ```json
 {
@@ -94,6 +93,13 @@ If you prefer to skip the wizard, add the plugin configuration directly to your 
 }
 ```
 
+The key under `plugins.entries` is the plugin ID, which depends on where you installed the plugin from:
+
+- _ClawHub_ - `apify`
+- _npm_ - `apify-openclaw-plugin`
+
+The setup wizard uses the correct ID automatically.
+
 Then restart the gateway:
 
 ```bash
@@ -102,7 +108,7 @@ openclaw gateway restart
 
 :::caution Tool allowlisting required
 
-The `apify` tool must be listed in `tools.alsoAllow` in your config, or you can use `"group:plugins"` to allow all plugin tools. Without this, the tool won't be available to your agents.
+The `apify` tool must be listed in `tools.alsoAllow` in your config, or you can use `"group:plugins"` to allow all plugin tools. Without this, the tool won't be available to your agents. If your config already uses `tools.allow`, add the tool there instead, because OpenClaw rejects `allow` and `alsoAllow` in the same scope.
 
 :::
 
@@ -156,10 +162,11 @@ Actor execution time varies depending on the task complexity. Check Actor run st
 
 | Option | Type | Default | Description |
 | ------ | ---- | ------- | ----------- |
+| `enabled` | boolean | `true` when an API token is set | Enable or disable the plugin |
 | `apiKey` | string | `APIFY_API_KEY` env var | Your Apify API token |
 | `baseUrl` | string | `https://api.apify.com` | Apify API base URL |
-| `maxResults` | number | `20` | Maximum items to return per dataset (1-1000) |
-| `enabledTools` | string[] | `[]` (all enabled) | Restrict which tool actions are available |
+| `maxResults` | number | `20` | Default maximum results per Actor run (1-1000). The `collect` action ignores this option and returns all dataset items, truncated to 50,000 characters per run |
+| `enabledTools` | string[] | `[]` (all enabled) | Which tools to register. The only tool is `apify` |
 
 ## Troubleshooting
 
@@ -171,7 +178,8 @@ Actor execution time varies depending on the task complexity. Check Actor run st
 ### Tool not available to agents
 
 - _Check allowlisting_ - Ensure `"apify"` is in the `tools.alsoAllow` array in your OpenClaw config, or use `"group:plugins"` to allow all plugin tools.
-- _Restart the gateway_ - Config changes don't take effect until you run `openclaw gateway restart`.
+- _Check the plugin ID_ - The key under `plugins.entries` must match the plugin ID: `apify` for a ClawHub install, `apify-openclaw-plugin` for an npm install. Run `openclaw apify setup` to write the config with the correct ID.
+- _Restart the gateway_ - The gateway reloads config changes automatically and restarts itself when needed. If the tool still doesn't appear, run `openclaw gateway restart`.
 
 ### Actor run failures
 

@@ -3,6 +3,7 @@ title: 🤖🚀 CrewAI integration
 sidebar_label: CrewAI
 description: Learn how to integrate Apify Actors with CrewAI to equip multi-agent AI crews with real-time web scraping and data extraction capabilities now.
 slug: /integrations/crewai
+last_review: 2026-12-02
 ---
 
 import ThirdPartyDisclaimer from '@site/sources/_partials/_third-party-integration.mdx';
