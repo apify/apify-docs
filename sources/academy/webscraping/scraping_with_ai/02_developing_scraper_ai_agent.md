@@ -158,7 +158,7 @@ We use Grok Build in this course because it's one of the mainstream AI-first IDE
 
 Let's [download the app](https://grok.com/product/download#build) and get it installed. Using Grok Build's AI features requires an account, and the Free plan is enough for this course.
 
-When we open the app for the first time, it asks us to log in, which opens a page in our browser. If we already have an account, we'll log in with one of the offered options. If we don't, we'll choose **Sign up** at the bottom of the page and create one. Once we're logged in, let's get back to the app, click **File** → **Open Folder**, and select the folder with our Actor.
+When we open the app for the first time, it asks us to log in, which opens a page in our browser. If we already have an account, we'll log in with one of the offered options. If we don't, we'll choose **Sign up** at the bottom of the page and create one. Once we're logged in, we'll get back to the app. It starts in a chat view, but we want to see our files too, so we'll click **IDE ↗** in the top right corner. That opens the app's code editor in a new window. There, let's click **Open project** and select the folder with our Actor.
 
 :::tip Locating the Actor folder
 
