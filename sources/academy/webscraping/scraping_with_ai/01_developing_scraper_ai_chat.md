@@ -45,7 +45,7 @@ Once we have an active account, we can start working on our scraper. Using the p
 
 ## Creating a new Actor
 
-After logging in, we land on a page called **Apify Store**. Apify serves as both infrastructure where we can privately deploy and run our own scrapers, and as a marketplace where anyone can offer ready-made scrapers for others to use. But let's hold off on exploring Apify Store for now. We'll navigate to **My Actors** under **Development** in the left sidebar.
+After logging in, we land on a page called **Apify Store**. Apify serves as both infrastructure where we can privately deploy and run our own scrapers, and as a marketplace where anyone can offer ready-made scrapers for others to use. But let's hold off on exploring Apify Store for now. We'll navigate to **My Actors** under **Development** in the main navigation.
 
 Your phone runs apps, Apify runs Actors. If we want Apify to run something for us, it must be wrapped in the Actor structure. Conveniently, the platform provides ready-made templates we can use. In **My Actors**, we'll click **Use template**.
 
