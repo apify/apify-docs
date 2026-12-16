@@ -298,7 +298,7 @@ Success: Actor was deployed to Apify cloud and built there.
 
 We'll follow the link to our browser and in the Apify interface, we'll click the **Start** button. Soon we should see items popping up in the **Output** section. For a full overview, let's switch to **All fields** again:
 
-![Modified Apify output](images/apify-output-modified.webp)
+![All fields view of the modified scraper output with prices saved as numbers](images/apify-output-modified.svg)
 
 We've done it, the prices save as numbers!
 
