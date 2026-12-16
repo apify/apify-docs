@@ -70,7 +70,7 @@ Note the two parts of the regular expression `[^\/<]` containing the `<` symbol.
 
 If you're scraping sitemaps (or anything else, really), [Crawlee](https://crawlee.dev) is perfect for the job.
 
-First, let's add the beer URLs from the sitemap to the [`RequestList`](https://crawlee.dev/api/core/class/RequestList) using our regular expression to match only the (craft!!) beer URLs and not pages of breweries, contact page, etc.
+First, let's add the beer URLs from the sitemap to the [`RequestList`](https://crawlee.dev/js/api/core/class/RequestList) using our regular expression to match only the (craft!!) beer URLs and not pages of breweries, contact page, etc.
 
 ```js
 const requestList = await RequestList.open(null, [{
@@ -79,7 +79,7 @@ const requestList = await RequestList.open(null, [{
 }]);
 ```
 
-Now, let's use [`PuppeteerCrawler`](https://crawlee.dev/api/puppeteer-crawler/class/PuppeteerCrawler) to scrape the created `RequestList` with [Puppeteer](https://pptr.dev/) and push it to the final dataset.
+Now, let's use [`PuppeteerCrawler`](https://crawlee.dev/js/api/puppeteer-crawler/class/PuppeteerCrawler) to scrape the created `RequestList` with [Puppeteer](https://pptr.dev/) and push it to the final dataset.
 
 ```js
 const crawler = new PuppeteerCrawler({

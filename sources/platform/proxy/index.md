@@ -105,7 +105,7 @@ For more examples connecting to Apify Proxy from the SDKs and other libraries:
 * [Unblocker](./unblocker.md#connect-to-unblocker)
 * [Apify SDK JavaScript](/sdk/js/docs/guides/proxy-management)
 * [Apify SDK Python](/sdk/python/docs/concepts/proxy-management)
-* [Crawlee](https://crawlee.dev/docs/guides/proxy-management)
+* [Crawlee](https://crawlee.dev/js/docs/guides/proxy-management)
 
 ## Connection settings
 
@@ -239,7 +239,7 @@ Sessions allow you to use the same IP address for multiple connections. When you
 
 To set a new session, pass the `session` parameter in your [username](#username-parameters) field when connecting to a proxy. This will serve as the session's ID and an IP address will be assigned to it. To [use that IP address in other requests](/proxy/datacenter-proxy#connect-to-datacenter-proxies), pass that same session ID in the username field.
 
-We recommend the [SessionPool](https://crawlee.dev/api/core/class/SessionPool) abstraction for managing sessions. The created session will then store information such as cookies and can be used to generate [browser fingerprints](/academy/anti-scraping/mitigation/generating-fingerprints). You can also assign custom user data such as authorization tokens and specific headers.
+We recommend the [SessionPool](https://crawlee.dev/js/api/core/class/SessionPool) abstraction for managing sessions. The created session will then store information such as cookies and can be used to generate [browser fingerprints](/academy/anti-scraping/mitigation/generating-fingerprints). You can also assign custom user data such as authorization tokens and specific headers.
 Sessions are available for [datacenter](./datacenter_proxy.md) and [residential](./residential_proxy.md#session-persistence) proxies. For datacenter proxies, a session persists for **26 hours**. For residential proxies, it persists for around **30 minutes**. Google SERP proxies do not support sessions.
 
 ## Proxy groups
