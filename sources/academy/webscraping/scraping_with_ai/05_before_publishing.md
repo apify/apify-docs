@@ -38,7 +38,7 @@ Then read https://docs.apify.com/actors/publishing/actor-readme
 and draft a new README focused on users.
 ```
 
-After a short wait, we'll have a new README ready. To make it easier to read, let's switch it to **Preview**, the same way as in the [lesson about docs-driven prompting](/academy/scraping-with-ai/docs-driven-prompting). You should see a preview of how the document would look on Apify Store, GitHub, or another service.
+After a short wait, we'll have a new README ready. Let's open `README.md`, and Grok Build will show it rendered, the same way as in the [lesson about docs-driven prompting](/academy/scraping-with-ai/docs-driven-prompting). You should see a preview of how the document would look on Apify Store, GitHub, or another service.
 
 Each AI agent run is different, but the result will probably include sections similar to these:
 
