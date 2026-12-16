@@ -265,7 +265,7 @@ INFO  CheerioCrawler: Saving dataset item {"name":"Sony PS-HX500 Hi-Res USB Turn
 
 Now let's push the changes back to Apify, so that our scheduled scraping happening on the platform can benefit from the improvements we've made locally on our computer.
 
-:::tip Approving faster
+:::tip Approving less often
 
 If you grow tired of keeping changes one run after another, you can enable _auto-keep_. Open **Settings** with the gear icon, go to **Agents** → **Applying Changes**, and turn off **Inline Diffs**. The app may also offer this to you on its own as Auto Keep. Turning **Inline Diffs** back on brings the **Undo All**, **Keep All**, and **Review** buttons back.
 
