@@ -248,7 +248,7 @@ Your AI can search Apify Store for relevant Actors using the `search-actors` too
 
 The MCP server tells your AI what an Actor returns before the Actor runs. The output schema is the `fields` definition from the [dataset schema](/storage/dataset-schema) that the Actor declares for its default dataset. The server never derives a schema from the results of past runs, so an Actor that declares no `fields` has no output schema.
 
-Don't confuse it with the [Actor output schema](/actors/development/actor-definition/output-schema) (`output` in `actor.json`). The server doesn't use that schema to describe an Actor, but once a run starts, the run tools return the links it defines in the run's `output` object.
+This is different from the [Actor output schema](/actors/development/actor-definition/output-schema) (`output` in `actor.json`), which the server doesn't use to describe an Actor. After a run starts, tools such as `call-actor` return the result links it defines.
 
 The output schema is available in two places, on both the hosted server and the local stdio server:
 

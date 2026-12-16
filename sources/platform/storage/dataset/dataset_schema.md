@@ -304,7 +304,7 @@ When AI agents interact with Actors through the MCP server or API, they rely on 
 
 Without this metadata, agents must infer field meanings from names alone, which leads to errors.
 
-The [Apify MCP server](/mcp#actor-output-schemas) takes an Actor's output schema only from `fields`, not from the [Actor output schema](/actors/development/actor-definition/output-schema) (`output` in `actor.json`). Agents see your `fields` in two places:
+The [Apify MCP server](/mcp#actor-output-schemas) builds the output schema it shows agents only from `fields`, not from the [Actor output schema](/actors/development/actor-definition/output-schema) (`output` in `actor.json`). Agents see your `fields` in two places:
 
 - The `fetch-actor-details` tool returns your `fields` definition, including every `description` and example, when the agent asks for the output schema by setting `outputSchema` to `true` in the `output` parameter. The tool leaves it out by default.
 - When a user adds your Actor as a tool, the tool lists your field names and types.

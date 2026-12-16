@@ -16,7 +16,7 @@ To [publish your Actor](/actors/publishing/publish), an output schema is require
 - User experience. Clear output definitions help users understand what data they will receive before running an Actor.
 - API consumers. The output schema appears in the `GET Run` API response, enabling programmatic discovery of Actor outputs.
 
-Before a run, the MCP server describes an Actor's results from the [dataset schema `fields`](/storage/dataset-schema#fields), not from the output schema. If your Actor stores results in a dataset, define `fields` too.
+Before a run, the MCP server tells agents what an Actor returns using the [dataset schema `fields`](/storage/dataset-schema#fields), not the output schema. If your Actor stores results in a dataset, define `fields` too.
 
 :::tip Define output schema
 
