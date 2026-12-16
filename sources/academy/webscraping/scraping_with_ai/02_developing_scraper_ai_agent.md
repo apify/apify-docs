@@ -163,7 +163,9 @@ When we open the app for the first time, it asks us to log in, which opens a pag
 
 ![Grok Build chat view with the IDE button highlighted](images/grok-build-ide-button.webp)
 
-That opens the app's code editor in a new window. There, let's click **Open project** and select the folder with our Actor. Throughout the course, we'll work in this code editor window. Grok Build reopens all windows that were open when we quit it, so let's close the chat view window, and the app will start with just the code editor next time.
+That opens the app's code editor in a new window. There, let's click **Open project** and select the folder with our Actor.
+
+Throughout the course, we'll work in this code editor window. Grok Build reopens all windows that were open when we quit it, so let's close the chat view window, and the app will start with just the code editor next time.
 
 :::tip Locating the Actor folder
 
