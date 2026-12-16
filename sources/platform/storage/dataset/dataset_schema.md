@@ -13,7 +13,7 @@ The dataset schema defines the structure and presentation of data produced by an
 A dataset schema has two components:
 
 - `views` _(required)_ - Display configurations for how data appears in the Output tab. Each view can show different fields, ordering, and formatting.
-- `fields` _(optional)_ - JSON Schema describing each dataset item. Enables validation and provides metadata for AI agents.
+- `fields` _(optional, recommended)_ - JSON Schema describing each dataset item. Enables [validation](/storage/dataset-schema/validation) and tells AI agents what your Actor returns. The [Apify MCP server](/mcp#actor-output-schemas) gets an Actor's output fields only from `fields`.
 
 ```json title=".actor/dataset_schema.json"
 {
@@ -50,7 +50,13 @@ Place the dataset schema in the `.actor` folder in your Actor's root directory. 
     "storages": {
         "dataset": {
             "actorSpecification": 1,
-            "fields": {},
+            "fields": {
+                "type": "object",
+                "properties": {
+                    "title": { "type": "string" },
+                    "price": { "type": "number" }
+                }
+            },
             "views": {
                 "overview": {
                     "title": "Overview",
@@ -80,7 +86,13 @@ Place the dataset schema in the `.actor` folder in your Actor's root directory. 
 ```json title=".actor/dataset_schema.json"
 {
     "actorSpecification": 1,
-    "fields": {},
+    "fields": {
+        "type": "object",
+        "properties": {
+            "title": { "type": "string" },
+            "price": { "type": "number" }
+        }
+    },
     "views": {
         "overview": {
             "title": "Overview",
@@ -292,7 +304,7 @@ When AI agents interact with Actors through the MCP server or API, they rely on 
 
 Without this metadata, agents must infer field meanings from names alone, which leads to errors.
 
-The [Apify MCP server](/mcp#actor-output-schemas) takes an Actor's output schema from `fields` and from nowhere else:
+The [Apify MCP server](/mcp#actor-output-schemas) takes an Actor's output schema from `fields` and from nowhere else. It doesn't read the [Actor output schema](/actors/development/actor-definition/output-schema) (`output` in `actor.json`). Agents see your `fields` in two places:
 
 - The `fetch-actor-details` tool returns your `fields` definition, including every `description` and example, when the agent asks for the output schema by setting `outputSchema` to `true` in the `output` parameter. The tool leaves it out by default.
 - When a user adds your Actor as a tool, the tool lists your field names and types.

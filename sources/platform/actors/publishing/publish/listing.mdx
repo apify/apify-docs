@@ -23,6 +23,12 @@ To get listed in Apify Store, your Actor must pass all the following checks:
 
 Apify runs the listing checks after you publish your Actor. The checks also run regularly for your already listed Actors.
 
+:::tip Describe your output for AI agents
+
+The output schema check doesn't look at your [dataset schema](/storage/dataset-schema#fields). If your Actor stores results in a dataset, define `fields` in the dataset schema too. Without them, AI agents using the [Apify MCP server](/mcp#actor-output-schemas) can't see what your Actor returns before they run it.
+
+:::
+
 ### View and fix failed checks
 
 To view the checks your Actor failed:

@@ -156,6 +156,34 @@ const results = {
 };
 ```
 
+## Describe the fields {#fields}
+
+Views control how results look in the Output tab. To describe what each item contains, add `fields` to the dataset schema. `fields` is a [JSON Schema](https://json-schema.org/) for one dataset item. AI agents using the [Apify MCP server](/mcp#actor-output-schemas) read it to learn what your Actor returns before they run it.
+
+For the Zappos Scraper, add `fields` next to `views`. Give each field a `description` and, where the format isn't obvious, an `example`. The following snippet shows five of the eight fields:
+
+```json
+{
+    "actorSpecification": 1,
+    "title": "Zappos.com Dataset",
+    "fields": {
+        "type": "object",
+        "properties": {
+            "name": { "type": "string", "description": "Product name." },
+            "brand": { "type": "string", "description": "Brand of the product." },
+            "price": {
+                "type": "string",
+                "description": "Price as shown on the product page, including the currency symbol.",
+                "example": "$89.95"
+            },
+            "inStock": { "type": "boolean", "description": "Whether the product is in stock." },
+            "url": { "type": "string", "description": "URL of the product page." }
+        }
+    },
+    "views": { /* views from the previous example */ }
+}
+```
+
 ## Final result {#final-result}
 
 Great! Now that everything is set up, it's time to run the Actor and admire your Actor's brand new output tab.

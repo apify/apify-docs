@@ -12,9 +12,10 @@ The Actor output schema builds upon the schemas for the [dataset](/storage/datas
 
 To [publish your Actor](/actors/publishing/publish), an output schema is required. It's also essential for:
 
-- AI agent integration. When agents use Actors through the MCP server or API, they need to know what results to expect. Without output schema, agents cannot effectively chain Actors or process results.
 - User experience. Clear output definitions help users understand what data they will receive before running an Actor.
 - API consumers. The output schema appears in the `GET Run` API response, enabling programmatic discovery of Actor outputs.
+
+The [Apify MCP server](/mcp#actor-output-schemas) doesn't read the output schema. It tells AI agents what an Actor returns using the `fields` from the Actor's [dataset schema](/storage/dataset-schema#fields). If your Actor stores results in a dataset, define `fields` as well. Otherwise, agents don't know which fields they get until the Actor runs.
 
 :::tip Define output schema
 
@@ -268,7 +269,7 @@ The output schema defines *where* data is stored and how to access it. The [data
 - Output schema: Declares that results are in the default dataset
 - Dataset schema: Describes each field with `title`, `description`, and `example`
 
-This combination gives AI agents complete information about your Actor's output structure.
+AI agents using the [Apify MCP server](/mcp#actor-output-schemas) see only the dataset schema `fields`, so define them to tell agents what your Actor returns.
 
 :::
 
@@ -408,7 +409,7 @@ This example shows a complete output schema for a web crawler Actor with multipl
 }
 ```
 
-Each output includes a `description` explaining what the data contains. This metadata helps AI agents understand the Actor's capabilities and select the appropriate output for their needs.
+Each output includes a `description` explaining what the data contains. This metadata helps users and API clients select the output they need.
 
 ### Actor with no output
 
