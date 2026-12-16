@@ -43,7 +43,7 @@ Many sections follow, covering how the project works, how to develop it, how to 
 
 Notice that headings start with one or more `#` characters. We also get bullet points, links, and code blocks. That's Markdown.
 
-Grok Build understands Markdown, so it improves readability by coloring the formatted parts (this is called syntax highlighting). Switching back to **Preview** shows how the Markdown looks once rendered.
+Grok Build understands Markdown, so it improves readability by coloring the formatted parts (this is called syntax highlighting).
 
 :::tip README and Markdown basics
 
