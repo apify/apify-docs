@@ -154,6 +154,7 @@ The Grok Build desktop app (formerly Cursor) is an IDE for browsing code, simila
 :::info Why Grok Build
 
 We use Grok Build in this course because it's one of the mainstream AI-first IDEs and it offers a free plan. If you're willing to pay, any IDE with an AI agent would fare the same, be it GitHub Copilot in VS Code, Claude Code, or OpenAI Codex.
+
 :::
 
 Let's [download the app](https://grok.com/product/download#build) and get it installed. Using Grok Build's AI features requires an account, and the Free plan is enough for this course.
