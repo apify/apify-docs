@@ -268,7 +268,7 @@ Now let's push the changes back to Apify, so that our scheduled scraping happeni
 
 :::tip Approving less often
 
-If you grow tired of keeping changes one run after another, you can let Grok Build keep them automatically by turning off **Inline Diffs** in its settings. Turning it back on brings the **Undo All**, **Keep All**, and **Review** buttons back.
+If you grow tired of keeping changes one run after another, you can let Grok Build keep them automatically by turning off **Inline Diffs** in its settings. Turning it on again brings the **Undo All**, **Keep All**, and **Review** buttons back.
 
 If the agent keeps asking you to approve commands, the [Run Modes](https://docs.grok.com/build/agents-window/agent/security/run-modes) page in the Grok Build docs explains how to choose which commands it can run without asking.
 
