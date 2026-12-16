@@ -75,13 +75,13 @@ const crawler = new CheerioCrawler({
 await crawler.run([{ url: 'https://warehouse-theme-metal.myshopify.com/products/jbl-flip-4-waterproof-portable-bluetooth-speaker' }]);
 ```
 
+Products on sale show two prices, the sale price and the original one, and both have the `price` class. Cheerio's `find()` returns both, so we use `first()` to keep the sale price, and `contents().last()` to skip the visually hidden `Sale price` label.
+
 :::info The map() function
 
 Here, we are using the [`Array.prototype.map()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map) function to loop through all of the product elements and save them into an array we call `results` all at the same time.
 
 :::
-
-Products on sale show two prices, the sale price and the original one, and both have the `price` class. Cheerio's `find()` returns both, so we use `first()` to keep the sale price, and `contents().last()` to skip the visually hidden `Sale price` label.
 
 After running our scraper, you might expect a list of products, but the console shows this instead:
 
@@ -119,7 +119,7 @@ The browser fetches the recommendations with a separate request after it gets th
 
 We could make the scraper pause for a few seconds before reading the page, but a fixed delay is either longer than needed, or too short when the page is slow.
 
-It's more reliable to wait for the exact element we need. When we pass a selector to `parseWithCheerio()`, it first waits until at least one matching element appears on the page. If none appears within five seconds, Crawlee retries the request, and if it never succeeds, reports it as failed. That way we notice the problem instead of getting an empty list.
+It's more reliable to wait for the exact element we need. When we pass a selector to `parseWithCheerio()`, it first waits until at least one matching element appears on the page. If none appears within 5 seconds, Crawlee retries the request, and if it never succeeds, reports it as failed. That way we notice the problem instead of getting an empty list.
 
 Here's the full code with all the changes:
 
