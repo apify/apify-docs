@@ -311,6 +311,6 @@ We've been installing and setting up a lot, but once we got our environment read
 
 With a single prompt we tackled a significant change in how our app stores the prices. And we still didn't need to know any coding.
 
-To improve our project further, we ask the agent to perform a change, review and approve its work, then execute `apify run` in the command line to verify how it works, and finally `apify push` to upload our Actor files to Apify.
+To improve our project further, we ask the agent to perform a change, review its changes, then execute `apify run` in the command line to verify how it works, and finally `apify push` to upload our Actor files to Apify.
 
 In the next lesson, we'll take a look at how we can develop our scraper by documenting how it should behave instead of prompting the AI agent feature by feature, without a track record of our intentions.
