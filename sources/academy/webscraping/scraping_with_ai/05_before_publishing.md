@@ -126,7 +126,7 @@ anything we should fix before publishing.
 
 The result will also help us uncover caveats or missing pieces in the repository that we should attend to before publishing. For example, the agent might point out that:
 
-- The Actor charges per product variant, so one product in four colors counts as four results. Competitors often charge per product, so the README should say this clearly.
+- The Actor saves each product variant as a separate result, so with per-result pricing, one product in four colors counts as four results. Competitors often charge per product, so the README should say this clearly.
 - The Actor doesn't cap its memory, so users can allocate more than the scraper needs and pay more for each run.
 - Proxies are optional, but residential proxy traffic can quickly become the largest part of the platform cost.
 
