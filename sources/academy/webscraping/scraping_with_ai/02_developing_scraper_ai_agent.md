@@ -1,6 +1,6 @@
 ---
 title: Developing a scraper with AI agent
-description: Improve your Apify scraper using the Grok Build AI agent. Set up local development, clean up price data, and push changes back to the Apify platform.
+description: Improve your Apify scraper with the Grok Build (formerly Cursor) AI agent. Set up local development, clean up price data, and push changes to Apify.
 slug: /scraping-with-ai/developing-scraper-with-ai-agent
 pagination: true
 ---
