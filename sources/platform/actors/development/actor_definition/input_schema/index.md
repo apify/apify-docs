@@ -17,6 +17,7 @@ With an input schema defined as follows:
 
 ```json5
 {
+    "$schema": "https://apify.com/schemas/v1/input.ide.json",
     "title": "Input schema for Website Content Crawler",
     "description": "Enter the start URL(s) of the website(s) to crawl, configure other optional settings, and run the Actor to crawl the pages and extract their text content.",
     "type": "object",

@@ -36,7 +36,7 @@ You can organize the files using one of these structures:
     "name": "files-scraper",
     "title": "Files scraper",
     "version": "1.0",
-    "output": {
+    "outputSchema": {
         "actorOutputSchemaVersion": 1,
         "title": "Output schema of the files scraper",
         "properties": { /* define your outputs here */ }
@@ -52,12 +52,13 @@ You can organize the files using one of these structures:
     "name": "files-scraper",
     "title": "Files scraper",
     "version": "1.0",
-    "output": "./output_schema.json"
+    "outputSchema": "./output_schema.json"
 }
 ```
 
 ```json title=".actor/output_schema.json"
 {
+    "$schema": "https://apify.com/schemas/v1/output.ide.json",
     "actorOutputSchemaVersion": 1,
     "title": "Output schema of the files scraper",
     "properties": { /* define your outputs here */ }
@@ -70,12 +71,13 @@ The output schema defines the collections of keys and their properties. It allow
 
 ### Output schema object definition
 
-| Property                          | Type                          | Required | Description                                                                                                     |
-|-----------------------------------|-------------------------------|----------|-----------------------------------------------------------------------------------------------------------------|
-| `actorOutputSchemaVersion`        | integer                       | true     | Specifies the version of output schema structure document. <br/>Currently only version 1 is available.          |
-| `title`                           | string                        | true     | Title of the schema                                                                                             |
-| `description`                     | string                        | false    | Description of the schema                                                                                       |
-| `properties`                      | Object                        | true     | An object where each key is an output ID and its value is an Output object definition (see below).              |
+| Property                   | Type    | Required | Description                                                                                                                                                                                            |
+| -------------------------- | ------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `$schema`                  | string  | false    | [Editor schema](https://apify.com/schemas/v1/output.ide.json) for autocompletion. The build ignores it and validates against the less strict [build schema](https://apify.com/schemas/v1/output.json). |
+| `actorOutputSchemaVersion` | integer | true     | Specifies the version of output schema structure document. <br/>Currently only version 1 is available.                                                                                                 |
+| `title`                    | string  | true     | Title of the schema                                                                                                                                                                                    |
+| `description`              | string  | false    | Description of the schema                                                                                                                                                                              |
+| `properties`               | Object  | true     | An object where each key is an output ID and its value is an Output object definition (see below).                                                                                                     |
 
 ### Output object definition
 
@@ -150,7 +152,7 @@ To specify that the Actor is using output schema, update the `.actor/actor.json`
     "name": "Actor Name",
     "title": "Actor Title",
     "version": "1.0",
-    "output": "./output_schema.json"
+    "outputSchema": "./output_schema.json"
 }
 ```
 
@@ -217,7 +219,7 @@ To specify that the Actor is using output schema, update the `.actor/actor.json`
     "name": "Actor Name",
     "title": "Actor Title",
     "version": "1.0",
-    "output": "./output_schema.json"
+    "outputSchema": "./output_schema.json"
 }
 ```
 
@@ -375,7 +377,7 @@ This example shows a complete output schema for a web crawler Actor with multipl
 
 ```json title=".actor/output_schema.json"
 {
-    "$schema": "https://apify-projects.github.io/actor-json-schemas/output.json?v=0.3",
+    "$schema": "https://apify.com/schemas/v1/output.ide.json",
     "actorOutputSchemaVersion": 1,
     "title": "Output schema of the Actor",
     "properties": {

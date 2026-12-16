@@ -16,8 +16,8 @@ The Actor input schema file is used to:
 - Generate Actor API documentation and integration code examples on the web or in CLI, making Actors easy to integrate for users.
 - Simplify integration of Actors into automation workflows such as Zapier or Make, by providing smart connectors that smartly pre-populate and link Actor input properties.
 
-To define an input schema for an Actor, set `input` field in the `.actor/actor.json` file to an input schema object (described below), or path to a JSON file containing the input schema object.
-For backwards compatibility, if the `input` field is omitted, the system looks for an `INPUT_SCHEMA.json` file either in the `.actor` directory or the Actor's top-level directory - but note that this functionality is deprecated and might be removed in the future. The maximum allowed size for the input schema file is 500 kB.
+To define an input schema for an Actor, set the `inputSchema` field in the `.actor/actor.json` file to an input schema object (described below), or path to a JSON file containing the input schema object.
+For backwards compatibility, if the `inputSchema` field is omitted, the system looks for an `INPUT_SCHEMA.json` file either in the `.actor` directory or the Actor's top-level directory - but note that this functionality is deprecated and might be removed in the future. The maximum allowed size for the input schema file is 500 kB.
 
 When you provide an input schema, the Apify platform will validate the input data passed to the Actor on start (via the API or Apify Console) to ensure compliance before starting the Actor.
 If the input object doesn't conform the schema, the caller receives an error and the Actor is not started.
@@ -38,6 +38,7 @@ Imagine a simple web crawler that accepts an array of start URLs and a JavaScrip
 
 ```json5
 {
+    "$schema": "https://apify.com/schemas/v1/input.ide.json",
     "title": "Cheerio Crawler input",
     "description": "To update crawler to another site, you need to change startUrls and pageFunction options!",
     "type": "object",
@@ -99,12 +100,13 @@ If you switch the input to the **JSON** display using the toggle, then you will 
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
+| `$schema` | String | No | [Editor schema](https://apify.com/schemas/v1/input.ide.json) for autocompletion. The build ignores it and validates against the [build schema](https://apify.com/schemas/v1/input.json). |
 | `title` | String | Yes | Any text describing your input schema. |
 | `description` | String | No | Help text for the input that will be <br/>displayed above the UI fields. |
 | `type` | String | Yes | This is fixed and must be set <br/>to string `object`. |
 | `schemaVersion` | Integer | Yes | The version of the input schema <br/>specification against which <br/>your schema is written. Currently, only version `1` is out. |
 | `properties` | Object | Yes | This is an object mapping each field key <br/>to its specification. |
-| `required` | String | No | An array of field keys that are required. |
+| `required` | Array | No | An array of field keys that are required. |
 | `additionalProperties` | Boolean | No | Controls if properties not listed in `properties` are allowed. Defaults to `true`. <br/>Set to `false` to make requests with extra properties fail. |
 
 :::note Input schema differences

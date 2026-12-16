@@ -17,6 +17,7 @@ A dataset schema has two components:
 
 ```json title=".actor/dataset_schema.json"
 {
+    "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
     "actorSpecification": 1,
     "fields": {
         "type": "object",
@@ -319,7 +320,7 @@ Each field in your schema can include standard JSON Schema properties:
 {
     "actorSpecification": 1,
     "fields": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
             "productName": {
@@ -426,10 +427,11 @@ Alternatively, flatten nested structures in your Actor code before calling `Acto
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
+| `$schema` | string | false | [Editor schema](https://apify.com/schemas/v1/dataset.ide.json) for autocompletion. The build ignores it and validates against the less strict [build schema](https://apify.com/schemas/v1/dataset.json). Not the same as `$schema` inside `fields`. |
 | `actorSpecification` | integer | true | Version of the dataset schema structure. Only version 1 is available. |
 | `title` | string | false | Title of the dataset schema. |
 | `description` | string | false | Description of the dataset schema. |
-| `fields` | JSONSchema object | false | Schema of one dataset object using JSON Schema Draft 2020-12 or compatible format. |
+| `fields` | JSONSchema object | false | Schema of one dataset object using JSON Schema draft-07. |
 | `views` | Object | true | An object containing view definitions. Each key is a view ID, each value is a DatasetView object. |
 
 ### `DatasetView` object

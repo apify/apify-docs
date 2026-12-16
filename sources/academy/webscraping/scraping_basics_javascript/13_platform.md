@@ -233,7 +233,7 @@ Now let's connect this file to the actor configuration. In `actor.json`, we'll a
   "buildTag": "latest",
   "environmentVariables": {},
   // highlight-next-line
-  "input": "./inputSchema.json"
+  "inputSchema": "./inputSchema.json"
 }
 ```
 
