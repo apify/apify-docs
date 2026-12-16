@@ -158,9 +158,9 @@ We use Grok Build in this course because it's one of the mainstream AI-first IDE
 
 Let's [download the app](https://grok.com/product/download#build) and get it installed. Using Grok Build's AI features requires an account, and the Free plan is enough for this course.
 
-When we open the app for the first time, it asks us to log in, which opens a page in our browser. If we already have an account, we'll log in with one of the offered options. If we don't, we'll choose **Sign up** at the bottom of the page and create one. Once we're logged in, we'll get back to the app. It starts in a chat view, but we want to see our files too, so we'll click **IDE ↗** in the upper right corner:
+When we open the app for the first time, it asks us to log in, which opens a page in our browser. If we already have an account, we'll log in with one of the offered options. If we don't, we'll choose **Sign up** and create one. Once we're logged in, we'll get back to the app. It starts in a chat view, but we want to see our files too, so we'll click **IDE ↗**:
 
-![Grok Build chat view with the IDE button in the upper right corner](images/grok-build-ide-button.webp)
+![Grok Build chat view with the IDE button highlighted](images/grok-build-ide-button.webp)
 
 That opens the app's code editor in a new window. There, let's click **Open project** and select the folder with our Actor.
 
@@ -273,7 +273,7 @@ Now let's push the changes back to Apify, so that our scheduled scraping happeni
 
 :::tip Approving faster
 
-If you grow tired of keeping changes one run after another, you can enable _auto-keep_. Open **Settings** with the gear icon in the upper right corner, go to **Agents** → **Applying Changes**, and turn off **Inline Diffs**. The app may also offer this to you on its own as Auto Keep. Turning **Inline Diffs** back on brings the **Undo All**, **Keep All**, and **Review** buttons back.
+If you grow tired of keeping changes one run after another, you can enable _auto-keep_. Open **Settings** with the gear icon, go to **Agents** → **Applying Changes**, and turn off **Inline Diffs**. The app may also offer this to you on its own as Auto Keep. Turning **Inline Diffs** back on brings the **Undo All**, **Keep All**, and **Review** buttons back.
 
 If the agent keeps asking you to approve commands, see [Run Modes](https://docs.grok.com/build/agents-window/agent/security/run-modes) in the Grok Build docs to choose which commands it can run without asking.
 

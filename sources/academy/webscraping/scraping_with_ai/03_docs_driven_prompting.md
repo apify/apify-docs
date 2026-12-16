@@ -25,7 +25,7 @@ It's good practice to have a README file in every software project. It's a plain
 
 The file is just text, but people use special characters to format it. A popular convention for that is Markdown, and when a README uses it, the file is usually called `README.md`.
 
-If we look at our files in Grok Build, we'll see the Apify template already includes a `README.md`. Grok Build opens it rendered, the way it would look on a website. To see the plain text behind it, let's switch from **Preview** to **Markdown** in the upper right corner of the editor. We'll see something like this:
+If we look at our files in Grok Build, we'll see the Apify template already includes a `README.md`. Grok Build opens it rendered, the way it would look on a website. To see the plain text behind it, let's switch from **Preview** to **Markdown**. We'll see something like this:
 
 ```md
 # JavaScript Crawlee & CheerioCrawler Actor Template
