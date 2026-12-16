@@ -125,7 +125,7 @@ Ensure all behavior documented in README is correctly implemented.
 
 We'll likely need to approve some commands, because the agent may fetch the Warehouse store page and run local tools.
 
-When it's done, it'll print a summary and we'll review the changes. Then we'll keep them and run this command to check whether the Actor now scrapes vendor name too:
+When it's done, it'll print a summary, and we'll review the changes. Then we'll keep them and run this command to check whether the Actor now scrapes vendor name too:
 
 ```text
 apify run
