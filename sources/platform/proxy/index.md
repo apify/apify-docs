@@ -114,12 +114,14 @@ To connect to Apify Proxy, you use the [HTTP proxy protocol](https://en.wikipedi
 The full connection string has the following format:
 
 ```text
-http://<username>:<password>@<hostname>:<port>
+<protocol>://<username>:<password>@<hostname>:<port>
 ```
+
+The protocol is `https` or `http` for [external connections](#external-connection), and `http` for [connections from Actors](#connection-from-actors).
 
 :::caution Password security
 
-All usage of Apify Proxy with your password is charged towards your account. Do not share the password with untrusted parties or use it from insecure networks, as **the password is sent unencrypted** due to the HTTP protocol's [limitations](https://www.guru99.com/difference-http-vs-https.html).
+All usage of Apify Proxy with your password is charged towards your account. Do not share the password with untrusted parties. Over HTTP (port `8000`), **the password is sent unencrypted**, so don't use it from insecure networks. For external connections, we recommend HTTPS (port `8443`) if your HTTP client supports it.
 
 :::
 
@@ -131,7 +133,7 @@ To test Apify Proxy before subscribing, [contact Apify support](https://apify.co
 | Parameter | Value / explanation |
 | :--- | :--- |
 | Hostname | `proxy.apify.com` |
-| Port | `8000` |
+| Port | `8000` for HTTP, `8443` for HTTPS |
 | Username | Specifies the proxy parameters such as groups, [session](#sessions) and location. See [username parameters](#username-parameters) below for details. <br/>**Note**: this is not your Apify username. |
 | Password | Apify Proxy password. Your password is displayed on the [Proxy](https://console.apify.com/proxy/groups) page in Apify Console. <br/>**Note**: this is not your Apify account password. |
 
@@ -141,10 +143,13 @@ If you use these parameters from Actors running on the Apify platform, the conne
 
 :::
 
-Example connection string for external connections:
+HTTPS encrypts the connection between your client and Apify Proxy, including your password. Both ports otherwise work the same way. Not every HTTP client supports HTTPS proxies. If yours doesn't, use HTTP on port `8000`.
+
+Example connection strings for external connections:
 
 ```text
 http://auto:apify_proxy_EaAFg6CFhc4eKk54Q1HbGDEiUTrk480uZv03@proxy.apify.com:8000
+https://auto:apify_proxy_EaAFg6CFhc4eKk54Q1HbGDEiUTrk480uZv03@proxy.apify.com:8443
 ```
 
 ### Connection from Actors
@@ -153,6 +158,7 @@ To connect from Actors running on the Apify platform, use the built-in proxy con
 
 To connect manually instead, find the configuration values in the [environment variables](../actors/development/programming_interface/environment_variables.md) provided to the Actor.
 This connects you directly through Apify infrastructure, bypassing the public Internet, which improves connection speed and avoids external data transfer charges.
+Connections from Actors support only HTTP, not HTTPS.
 
 | Parameter | Source / explanation |
 | :--- | :--- |
