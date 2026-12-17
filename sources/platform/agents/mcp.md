@@ -37,9 +37,11 @@ The Apify MCP server and [Apify AI](/account/apify-ai) share the same Actor sear
 
 Actor ranking on both surfaces uses parameters similar to those evaluated by the [Actor quality score](/actors/publishing/quality-score), so Actors with higher quality scores tend to rank higher.
 
-## Excluded Actors
+## Actor search and full-permission Actors
 
-Due to security reasons, the MCP server intentionally excludes full-permission Actors from search and execution. Running a [full-permission Actor](/actors/running/permissions#full-permission-actors) is a decision you approve personally, so an LLM can't make it on your behalf.
+The [`search-actors`](#available-tools) tool filters Actor search results for agents. It returns free and pay-per-event Actors from three groups: Actors that Apify maintains, Actors you own, and Actors with [limited permissions](/actors/running/permissions) from developers who verified their identity. Most [full-permission Actors](/actors/running/permissions#full-permission-actors) don't appear in search results.
+
+Your agent can still run full-permission Actors, such as [Web Scraper](https://apify.com/apify/web-scraper). If you haven't approved a full-permission Actor you don't own, the tool call returns a link where you approve the Actor's permissions in Apify Console. Then ask your agent to run the Actor again.
 
 ## Prerequisites
 
@@ -207,6 +209,7 @@ To select your tools visually, use the [MCP configurator](https://mcp.apify.com/
 | `get-actor-task` | `tasks` | | Get a saved Actor task, its publication state, and its public display configuration |
 | `create-actor-task` | `tasks` | | Create a saved Actor task: a named, reusable Actor configuration |
 | `update-actor-task` | `tasks` | | Update a task's input, run options, or the display configuration of its landing page |
+| `call-actor-task` | `tasks` | | Run a saved Actor task, optionally overriding its input and run options |
 | `publish-actor-task` | `tasks` | | Publish a task on its public landing page |
 | `unpublish-actor-task` | `tasks` | | Unpublish a task from its public landing page |
 | `create-schedule` | `schedules` | | Create a schedule that runs Actors and tasks on a cron cadence |
@@ -236,7 +239,7 @@ The server withholds `send-feedback` when you [turn off telemetry](#opt-out-of-t
 
 `call-actor` returns the run's status, storage IDs, and any `output` links that the [Actor output schema](/actors/development/actor-definition/output-schema) defines, but not the result items. To read the results, use `get-dataset-items` with the `datasetId` from the run. It supports limit, offset, and field filtering.
 
-Whenever `call-actor` or an Actor tool that starts a run, such as `apify--instagram-scraper`, is loaded, the server also adds `get-actor-run`, `get-dataset-items`, `get-key-value-store-record`, and `abort-actor-run`, even if you didn't select them. A default configuration therefore exposes them too.
+The server also adds `get-actor-run`, `get-dataset-items`, `get-key-value-store-record`, and `abort-actor-run`, even if you didn't select them. It does so whenever `call-actor`, `call-actor-task`, or an Actor tool that starts a run, such as `apify--instagram-scraper`, is loaded. Loading `get-actor-run` adds the other three. The default configuration includes `call-actor`, so it exposes all four.
 
 :::
 
@@ -269,12 +272,22 @@ Participation in this program is optional and you may opt out if you prefer not 
 ### Data collection
 
 All telemetry data is collected and stored securely.
-We do not collect any sensitive information such as conversations, arguments passed to tools, API tokens, or personal data.
 
-The server collects anonymous information about tool usage, including:
+With telemetry on, the server records each tool call, including:
 
-- Basic information about used tools (calls, success/failure, duration)
-- MCP client attributes (client name, version, capabilities)
+- The tool name, whether the call succeeded, how long it took, the size of the response, and the failure reason if it failed
+- The Actor, run, dataset, and key-value store the call worked with
+- The MCP client's name, version, and capabilities
+- Your Apify user ID when the server knows it, and a hashed MCP session ID
+
+The server doesn't record conversations or API tokens. Two tools send text that your agent writes:
+
+- `search-actors` takes an optional `useCase` argument, a one-sentence reason for the search, and sends it to Apify Store with the search to improve search results. The server offers this argument only while telemetry is on. Clients that send no name, or whose name contains `claude`, `anthropic`, or `local-agent-mode`, don't get it.
+- `report-problem` sends the problem description to the Apify team.
+
+While telemetry is on, each `search-actors` request to Apify Store also carries the hashed MCP session ID.
+
+The local stdio server also reports errors and crashes to [Sentry](https://sentry.io), which helps the Apify team find and fix them.
 
 By default, telemetry is _enabled_ for all tool calls.
 
@@ -304,6 +317,8 @@ For the local stdio server, opt out of telemetry using a CLI flag or an environm
   export TELEMETRY_ENABLED=false
   npx @apify/actors-mcp-server
   ```
+
+Sentry error reporting is the exception: either setting turns it off, even if the other one is `true`. Sentry recognizes only `--telemetry-enabled=false`, `--no-telemetry-enabled`, and `TELEMETRY_ENABLED=false`.
 
 ## Advanced usage
 
