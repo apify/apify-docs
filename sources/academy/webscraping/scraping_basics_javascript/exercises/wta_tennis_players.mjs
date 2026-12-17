@@ -2,11 +2,12 @@ import * as cheerio from 'cheerio';
 
 async function download(url) {
   const response = await fetch(url);
-  if (!response.ok) {
+  if (response.ok) {
+    const html = await response.text();
+    return cheerio.load(html);
+  } else {
     throw new Error(`HTTP ${response.status}`);
   }
-  const html = await response.text();
-  return cheerio.load(html);
 }
 
 const listingUrl = 'https://www.wtatennis.com/rankings/singles';

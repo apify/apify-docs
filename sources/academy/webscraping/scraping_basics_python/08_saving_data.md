@@ -176,9 +176,21 @@ with open("products.csv", "w") as file:
         writer.writerow(row)
 ```
 
-The program should now also produce a CSV file with the following content:
+The program should now also produce a `products.csv` file. Any spreadsheet program should be able to open it:
 
 ![CSV preview](../scraping_basics/images/csv.png)
+
+In the CSV format, if a value contains quotes, we should double them. If we look at the file in a text editor, we can see that the writer automatically handled both commas and quotes:
+
+```csv title=products.csv
+title,min_price,price
+JBL Flip 4 Waterproof Portable Bluetooth Speaker,7495,7495
+Sony XBR-950G BRAVIA 4K HDR Ultra HD TV,139800,
+"Sony SACS9 10"" Active Subwoofer",15800,15800
+...
+"Samsung Surround Sound Bar Home Speaker, Set of 7 (HW-NW700/ZA)",64799,64799
+...
+```
 
 We've built a Python application that downloads a product listing, parses the data, and saves it in a structured format for further use. But the data still has gaps: for some products, we only have the min price, not the actual prices. In the next lesson, we'll attempt to scrape more details from all the product pages.
 
