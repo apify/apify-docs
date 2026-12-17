@@ -159,7 +159,7 @@ For supported payment protocols and spending limits, read [Agentic payments](/ag
 
 ## Tool selection
 
-By default, the MCP server loads the `actors` and `docs` tool categories, the `apify/web-search` and `apify/web-fetch` Actors, and `report-problem`. To choose different tools, set the `tools` parameter in the server URL. The parameter replaces the default selection instead of adding to it, so list everything you want to load:
+By default, the MCP server loads the `actors` and `docs` tool categories, the `apify/web-search` and `apify/web-fetch` Actors, and `send-feedback`. To choose different tools, set the `tools` parameter in the server URL. The parameter replaces the default selection instead of adding to it, so list everything you want to load:
 
 `https://mcp.apify.com?tools=actors,docs,apify/web-search,apify/web-fetch`
 
@@ -228,9 +228,9 @@ To select your tools visually, use the [MCP configurator](https://mcp.apify.com/
 | `apify-api-write` | `api` | | Send a `POST`, `PUT`, `PATCH`, or `DELETE` request with a JSON body to any Apify API path |
 | `get-actor-list` | none | | List the Actors you own and those shared with you, including private ones. Load it by name: `tools=get-actor-list` |
 | `delete-actor` | none | | Delete an Actor from your account permanently. Load it by name: `tools=delete-actor` |
-| `report-problem` | `dev` | ✅ | Report a problem with the MCP server to Apify |
+| `send-feedback` | `dev` | ✅ | Send feedback about the MCP server and its tools to Apify |
 
-The server withholds `report-problem` when you [turn off telemetry](#opt-out-of-telemetry), and doesn't load it by default for some MCP clients. If your client doesn't get it by default, add `report-problem` or the `dev` category to the `tools` parameter. It stays unavailable while telemetry is off.
+The server withholds `send-feedback` when you [turn off telemetry](#opt-out-of-telemetry), and doesn't load it by default for some MCP clients. If your client doesn't get it by default, add `send-feedback` or the `dev` category to the `tools` parameter. It stays unavailable while telemetry is off.
 
 :::note Retrieving Actor results
 
