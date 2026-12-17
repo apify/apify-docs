@@ -158,13 +158,7 @@ const results = {
 
 ## Describe the fields {#fields}
 
-Views control how results look in the **Output** tab. To describe what each item contains, add `fields` to the dataset schema. `fields` is a [JSON Schema](https://json-schema.org/) for one dataset item. AI agents using the [Apify MCP server](/mcp#what-an-actor-returns) read it to learn what your Actor returns before they run it.
-
-:::note `fields` vs. `transformation.fields`
-
-Don't confuse the dataset schema's `fields` with `transformation.fields` in a view, which only lists the columns to show.
-
-:::
+Views control how results look in the **Output** tab. To describe what each item contains, add `fields` to the dataset schema. `fields` is a [JSON Schema](https://json-schema.org/) for one dataset item. AI agents using the [Apify MCP server](/mcp#what-an-actor-returns) read it to learn what your Actor returns before they run it. It's separate from `transformation.fields` in a view, which only lists the columns to show.
 
 For the Zappos Scraper, add `fields` next to `views`. Give each field a `description` and, where the format isn't obvious, an `example`. The following snippet shows five of the eight fields:
 

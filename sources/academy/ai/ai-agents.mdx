@@ -120,7 +120,7 @@ Update `.actor/input_schema.json` to define the Actor's inputs. This schema gene
 
 Define the dataset schema in `.actor/dataset_schema.json`. Its `fields` describe each item the Actor pushes to the dataset, so AI agents using the [Apify MCP server](/mcp#what-an-actor-returns) know what the Actor returns. Its `views` control how results look in the **Output** tab.
 
-```json
+```json title=".actor/dataset_schema.json"
 {
   "actorSpecification": 1,
   "fields": {

@@ -84,7 +84,7 @@ The output schema defines the collections of keys and their properties. It allow
 | Property       | Type         | Required     | Description                                                                                                                                      |
 |----------------|--------------|--------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
 | `title`        | string       | true         | The output's title, shown in the run's output tab if there are multiple outputs and in API as key for the generated output URL.                  |
-| `description`  | string       | false        | A description of the output. Only used when reading the schema.                                                                                 |
+| `description`  | string       | false        | A description of the output. Only used when reading the schema.                                                                                  |
 | `template`     | string       | true         | Defines a URL template that generates the output link using `{{variable}}` syntax. See [How templates work](#how-templates-work) for details.    |
 
 ### Available template variables
