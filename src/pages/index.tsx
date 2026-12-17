@@ -31,9 +31,7 @@ import Actors from './img/platform_icons/actors.svg';
 import Collaboration from './img/platform_icons/collaboration.svg';
 import Integrations from './img/platform_icons/integrations.svg';
 import MCP from './img/platform_icons/mcp.svg';
-import Monitoring from './img/platform_icons/monitoring.svg';
 import Proxy from './img/platform_icons/proxy.svg';
-import Schedules from './img/platform_icons/schedules.svg';
 import Security from './img/platform_icons/security.svg';
 import Storage from './img/platform_icons/storage.svg';
 import styles from './index.module.css';
@@ -132,28 +130,16 @@ export default function Home() {
                             to="/proxy"
                         />
                         <CardWithIcon
-                            icon={<Schedules />}
-                            title="Schedules"
-                            description="Automatically start Actors and saved tasks at specific times."
-                            to="/actors/running/schedules"
+                            icon={<Collaboration />}
+                            title="Account"
+                            description="Manage your Apify account, billing, security, organization, and access permissions."
+                            to="/account"
                         />
                         <CardWithIcon
                             icon={<Integrations />}
                             title="Integrations"
                             description="Connect Actors with your favorite web apps and cloud services."
                             to="/integrations"
-                        />
-                        <CardWithIcon
-                            icon={<Monitoring />}
-                            title="Monitoring"
-                            description="Check the performance of your Actors, validate data quality, and receive alerts."
-                            to="/actors/running/monitoring"
-                        />
-                        <CardWithIcon
-                            icon={<Collaboration />}
-                            title="Collaboration"
-                            description="Share Actors with other people, manage your organizations and permissions."
-                            to="/account/collaboration"
                         />
                         <CardWithIcon
                             icon={<Security />}
@@ -163,9 +149,9 @@ export default function Home() {
                         />
                         <CardWithIcon
                             icon={<MCP />}
-                            title="MCP"
-                            description="Discover and use Actors with AI agents and LLMs via Apify MCP server."
-                            to="/mcp"
+                            title="AI agents"
+                            description="Connect an AI agent to Apify through the MCP server, a plugin, or Agent Skills."
+                            to="/agents"
                         />
                     </div>
                 </div>
