@@ -31,5 +31,6 @@ https?:\/\/(www\.)?guru99\.com\/.*
 https?:\/\/(www\.)?snowflake\.com\/.*
 https?:\/\/claude\.ai\/.*
 https?:\/\/lovable\.dev\/.*
+https?:\/\/authenticator\.cursor\.sh\/.*
 # Reachable only through Apify Proxy
 http:\/\/proxy\.apify\.com\/.*
