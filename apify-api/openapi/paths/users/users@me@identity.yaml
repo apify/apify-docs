@@ -1,0 +1,30 @@
+get:
+  tags:
+    - Users
+  summary: Get user identity
+  description: |
+    Returns the ID of the user account that the provided authentication token acts for.
+    For a token of an organization, it is the ID of the organization.
+
+    Unlike [Get private user data](/api/v2/users-me-get), this endpoint also works
+    with API tokens that have limited permissions.
+  operationId: users_me_identity_get
+  responses:
+    "200":
+      description: ""
+      headers: {}
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/users/UserIdentityResponse.yaml
+    "400":
+      $ref: ../../components/responses/BadRequest.yaml
+    "401":
+      $ref: ../../components/responses/Unauthorized.yaml
+    "403":
+      $ref: ../../components/responses/Forbidden.yaml
+    "405":
+      $ref: ../../components/responses/MethodNotAllowed.yaml
+    "429":
+      $ref: ../../components/responses/TooManyRequests.yaml
+  deprecated: false
