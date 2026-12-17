@@ -19,7 +19,7 @@ jobs:
                     node-version: 26
                     check-latest: true
 
-            -   uses: apify/actions/pnpm-install@v1.12.0
+            -   uses: apify/actions/pnpm-install@v1.17.0
 
             -   run: pnpm build
                 env:
@@ -303,7 +303,7 @@ jobs:
                     node-version: 26
                     check-latest: true
 
-            -   uses: apify/actions/pnpm-install@v1.12.0
+            -   uses: apify/actions/pnpm-install@v1.17.0
 
             -   name: List and Lint Changed Markdown Files
                 env:
@@ -328,7 +328,7 @@ jobs:
                     node-version: 26
                     check-latest: true
 
-            -   uses: apify/actions/pnpm-install@v1.12.0
+            -   uses: apify/actions/pnpm-install@v1.17.0
 
             -   run: pnpm lint:code
 
