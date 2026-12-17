@@ -7,5 +7,6 @@ response.raise_for_status()
 
 soup = BeautifulSoup(response.text, "html.parser")
 
-for title in soup.select("#maincontent ul li h3"):
-    print(title.text)
+for heading in soup.select("#maincontent ul li h3"):
+    if title := heading.text.strip():
+        print(title)

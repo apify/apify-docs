@@ -148,6 +148,7 @@ run_retry() {
 @test "lists Python database jobs" {
   run_retry uv run -q --with=httpx2 --with=beautifulsoup4 python python_jobs_database.py
 
+  (( status == 0 ))
   [[ "$output" == *"'title': '"* ]]
   [[ "$output" == *"'company': '"* ]]
   [[ "$output" == *"'url': 'https://www.python.org/jobs/"* ]]

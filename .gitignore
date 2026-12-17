@@ -36,3 +36,4 @@ sources/academy/**/exercises/node_modules
 sources/academy/**/exercises/package*.json
 sources/academy/**/exercises/dataset.json
 .claude/worktrees/
+__pycache__/

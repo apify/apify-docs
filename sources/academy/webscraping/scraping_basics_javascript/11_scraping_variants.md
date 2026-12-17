@@ -141,10 +141,10 @@ If we run the program now, we'll see 34 items in total. Some items don't have va
   ...
   {
     "variantName": null,
-    "url": "https://warehouse-theme-metal.myshopify.com/products/klipsch-r-120sw-powerful-detailed-home-speaker-set-of-1",
     "title": "Klipsch R-120SW Powerful Detailed Home Speaker - Unit",
     "minPrice": 32400,
     "price": 32400,
+    "url": "https://warehouse-theme-metal.myshopify.com/products/klipsch-r-120sw-powerful-detailed-home-speaker-set-of-1",
     "vendor": "Klipsch"
   },
   ...
@@ -159,18 +159,18 @@ Some products will break into several items, each with a different variant name.
   ...
   {
     "variantName": "Red - $178.00",
-    "url": "https://warehouse-theme-metal.myshopify.com/products/sony-xb950-extra-bass-wireless-headphones-with-app-control",
     "title": "Sony XB-950B1 Extra Bass Wireless Headphones with App Control",
     "minPrice": 12800,
     "price": null,
+    "url": "https://warehouse-theme-metal.myshopify.com/products/sony-xb950-extra-bass-wireless-headphones-with-app-control",
     "vendor": "Sony"
   },
   {
     "variantName": "Black - $178.00",
-    "url": "https://warehouse-theme-metal.myshopify.com/products/sony-xb950-extra-bass-wireless-headphones-with-app-control",
     "title": "Sony XB-950B1 Extra Bass Wireless Headphones with App Control",
     "minPrice": 12800,
     "price": null,
+    "url": "https://warehouse-theme-metal.myshopify.com/products/sony-xb950-extra-bass-wireless-headphones-with-app-control",
     "vendor": "Sony"
   },
   ...
@@ -185,10 +185,10 @@ Perhaps surprisingly, some products with variants will have the price field set.
   ...
   {
     "variantName": "Red - $74.95",
-    "url": "https://warehouse-theme-metal.myshopify.com/products/jbl-flip-4-waterproof-portable-bluetooth-speaker",
     "title": "JBL Flip 4 Waterproof Portable Bluetooth Speaker",
     "minPrice": 7495,
     "price": 7495,
+    "url": "https://warehouse-theme-metal.myshopify.com/products/jbl-flip-4-waterproof-portable-bluetooth-speaker",
     "vendor": "JBL"
   },
   ...
@@ -209,7 +209,7 @@ function parseVariant($option) {
     priceText
       .replace("$", "")
       .replace(".", "")
-      .replace(",", "")
+      .replaceAll(",", "")
   );
   return { variantName, price };
 }
@@ -248,7 +248,7 @@ function parseProduct($productItem, baseURL) {
     .trim()
     .replace("$", "")
     .replace(".", "")
-    .replace(",", "");
+    .replaceAll(",", "");
 
   if (priceText.startsWith("From ")) {
       priceRange.minPrice = parseInt(priceText.replace("From ", ""));
@@ -257,7 +257,7 @@ function parseProduct($productItem, baseURL) {
       priceRange.price = priceRange.minPrice;
   }
 
-  return { url, title, ...priceRange };
+  return { title, ...priceRange, url };
 }
 
 async function exportJSON(data) {
@@ -279,7 +279,7 @@ function parseVariant($option) {
     priceText
       .replace("$", "")
       .replace(".", "")
-      .replace(",", "")
+      .replaceAll(",", "")
   );
   return { variantName, price };
 }
@@ -318,18 +318,18 @@ Let's run the scraper and see if all the items in the data contain prices:
 [
   ...
   {
-    "url": "https://warehouse-theme-metal.myshopify.com/products/sony-xb950-extra-bass-wireless-headphones-with-app-control",
     "title": "Sony XB-950B1 Extra Bass Wireless Headphones with App Control",
     "minPrice": 12800,
     "price": 17800,
+    "url": "https://warehouse-theme-metal.myshopify.com/products/sony-xb950-extra-bass-wireless-headphones-with-app-control",
     "vendor": "Sony",
     "variantName": "Red"
   },
   {
-    "url": "https://warehouse-theme-metal.myshopify.com/products/sony-xb950-extra-bass-wireless-headphones-with-app-control",
     "title": "Sony XB-950B1 Extra Bass Wireless Headphones with App Control",
     "minPrice": 12800,
     "price": 17800,
+    "url": "https://warehouse-theme-metal.myshopify.com/products/sony-xb950-extra-bass-wireless-headphones-with-app-control",
     "vendor": "Sony",
     "variantName": "Black"
   },
