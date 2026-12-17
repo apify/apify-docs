@@ -9,14 +9,11 @@ import styled from 'styled-components';
 import { Banner, theme } from '@apify/ui-library';
 
 import ActionCard from '../components/ActionCard/ActionCard';
-import { ActorTemplates } from '../components/ActorTemplates/ActorTemplates';
 import Button from '../components/Button';
 import CardWithIcon from '../components/CardWithIcon/CardWithIcon';
 import CardWithImageAndContent from '../components/CardWithImageAndContent/ImageWithContent';
 import { Heading } from '../components/Heading';
 import Hero from '../components/Hero/Hero';
-import OpenSourceCards from '../components/OpenSourceCards/OpenSourceCards';
-import PlainCard from '../components/PlainCard/PlainCard';
 import Section from '../components/Section/Section';
 import { Text } from '../components/Text';
 import AntiScrapingProtections from './img/academy_icons/anti_scraping_protections.svg';
@@ -309,59 +306,6 @@ export default function Home() {
                     <Link to="/academy" className="actionLink">
                         Go to Academy
                     </Link>
-                </div>
-            </Section>
-            <Section heading="Open-source tools">
-                <div className={styles.sectionLayoutWrapper}>
-                    <div className={styles.cards}>
-                        <OpenSourceCards />
-                    </div>
-                    <Link to="https://github.com/apify" className="actionLink">
-                        Follow Apify on GitHub
-                    </Link>
-                </div>
-            </Section>
-            <Section
-                heading="Actor templates"
-                description="Create new web scraping projects using ready-made templates for various programming languages and scraping libraries."
-            >
-                <div className={styles.sectionLayoutWrapper}>
-                    <ActorTemplates displayedTemplatesIds={['js-start', 'ts-start', 'python-start']} />
-                    <Link to="https://apify.com/templates" className="actionLink">
-                        Browse all templates
-                    </Link>
-                </div>
-            </Section>
-            <Section heading="Community & Help">
-                <div className={styles.actionCards}>
-                    <PlainCard
-                        icon={
-                            <ThemedImage
-                                sources={{
-                                    light: useBaseUrl('/img/landing-pages/discord.svg'),
-                                    dark: useBaseUrl('/img/landing-pages/discord_dark.svg'),
-                                }}
-                                alt="Discord logo"
-                            />
-                        }
-                        title="Discord"
-                        description="Join our community to get news and connect with other Apify developers."
-                        to="https://discord.com/invite/jyEM2PRvMU"
-                    />
-                    <PlainCard
-                        icon={
-                            <ThemedImage
-                                sources={{
-                                    light: useBaseUrl('/img/landing-pages/intercom.svg'),
-                                    dark: useBaseUrl('/img/landing-pages/intercom_dark.svg'),
-                                }}
-                                alt="Intercom logo"
-                            />
-                        }
-                        title="Support"
-                        description="Find answers to common questions or get help from the Apify support team."
-                        to="https://help.apify.com/"
-                    />
                 </div>
             </Section>
             <Section heading="More reading">
