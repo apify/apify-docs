@@ -158,29 +158,42 @@ const results = {
 
 ## Describe the fields {#fields}
 
-Views control how results look in the Output tab. To describe what each item contains, add `fields` to the dataset schema. `fields` is a [JSON Schema](https://json-schema.org/) for one dataset item. Don't confuse it with `transformation.fields` in a view, which only lists the columns to show. AI agents using the [Apify MCP server](/mcp#actor-output-schemas) read it to learn what your Actor returns before they run it.
+Views control how results look in the **Output** tab. To describe what each item contains, add `fields` to the dataset schema. `fields` is a [JSON Schema](https://json-schema.org/) for one dataset item. AI agents using the [Apify MCP server](/mcp#what-an-actor-returns) read it to learn what your Actor returns before they run it.
+
+:::note `fields` vs. `transformation.fields`
+
+Don't confuse the dataset schema's `fields` with `transformation.fields` in a view, which only lists the columns to show.
+
+:::
 
 For the Zappos Scraper, add `fields` next to `views`. Give each field a `description` and, where the format isn't obvious, an `example`. The following snippet shows five of the eight fields:
 
-```json
+```json title=".actor/actor.json"
 {
     "actorSpecification": 1,
-    "title": "Zappos.com Dataset",
-    "fields": {
-        "type": "object",
-        "properties": {
-            "name": { "type": "string", "description": "Product name." },
-            "brand": { "type": "string", "description": "Brand of the product." },
-            "price": {
-                "type": "string",
-                "description": "Price as shown on the product page, including the currency symbol.",
-                "example": "$89.95"
+    "name": "zappos-scraper",
+    /* other Actor properties */
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "title": "Zappos.com Dataset",
+            "fields": {
+                "type": "object",
+                "properties": {
+                    "name": { "type": "string", "description": "Product name." },
+                    "brand": { "type": "string", "description": "Brand of the product." },
+                    "price": {
+                        "type": "string",
+                        "description": "Price as shown on the product page, including the currency symbol.",
+                        "example": "$89.95"
+                    },
+                    "inStock": { "type": "boolean", "description": "Whether the product is in stock." },
+                    "url": { "type": "string", "description": "URL of the product page." }
+                }
             },
-            "inStock": { "type": "boolean", "description": "Whether the product is in stock." },
-            "url": { "type": "string", "description": "URL of the product page." }
+            "views": { /* views from the previous example */ }
         }
-    },
-    "views": { /* views from the previous example */ }
+    }
 }
 ```
 

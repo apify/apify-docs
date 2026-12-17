@@ -182,7 +182,7 @@ To select your tools visually, use the [MCP configurator](https://mcp.apify.com/
 | Tool name | Category | Enabled by default | Description |
 | :--- | :--- | :--- | :--- |
 | `search-actors` | `actors` | ✅ | Search for Actors in Apify Store |
-| `fetch-actor-details` | `actors` | ✅ | Retrieve detailed information about a specific Actor, including its input schema, README (summary when available, full otherwise), and pricing. Returns the [output schema](#actor-output-schemas) on request |
+| `fetch-actor-details` | `actors` | ✅ | Retrieve detailed information about a specific Actor, including its input schema, README (summary when available, full otherwise), and pricing. Returns the [output schema](#what-an-actor-returns) on request |
 | `call-actor` | `actors` | ✅ | Run an Actor and wait up to `waitSecs` (0-45, default 30) for it to finish. Pass run limits (`memory`, `timeout`, `maxItems`, `maxTotalChargeUsd`) in `callOptions`, not in the Actor input. Returns the run status and storage IDs, not the results themselves |
 | `fetch-actor-mcp-tool-list` | `actors` | ✅ | List the tools of an Actor that runs an MCP server, with their schemas, annotations, and metadata |
 | `call-actor-mcp-tool` | `actors` | ✅ | Call one tool on an Actor's MCP server and return its result |
@@ -234,7 +234,7 @@ The server withholds `report-problem` when you [turn off telemetry](#opt-out-of-
 
 :::note Retrieving Actor results
 
-`call-actor` returns the run's status and storage IDs, not its output. To read the results, use `get-dataset-items` with the `datasetId` from the run. It supports limit, offset, and field filtering.
+`call-actor` returns the run's status, storage IDs, and any `output` links that the [Actor output schema](/actors/development/actor-definition/output-schema) defines, but not the result items. To read the results, use `get-dataset-items` with the `datasetId` from the run. It supports limit, offset, and field filtering.
 
 Whenever `call-actor` or an Actor tool that starts a run, such as `apify--instagram-scraper`, is loaded, the server also adds `get-actor-run`, `get-dataset-items`, `get-key-value-store-record`, and `abort-actor-run`, even if you didn't select them. A default configuration therefore exposes them too.
 
@@ -244,11 +244,11 @@ Whenever `call-actor` or an Actor tool that starts a run, such as `apify--instag
 
 Your AI can search Apify Store for relevant Actors using the `search-actors` tool, inspect Actor details to understand required inputs, and call any Actor by name using `call-actor` - without needing to pre-configure it. This means your AI can adapt to new tasks without manual configuration.
 
-## Actor output schemas
+## What an Actor returns {#what-an-actor-returns}
 
 The MCP server tells your AI what an Actor returns before the Actor runs. The output schema is the `fields` definition from the [dataset schema](/storage/dataset-schema) that the Actor declares for its default dataset. The server never derives a schema from the results of past runs, so an Actor that declares no `fields` has no output schema.
 
-This is different from the [Actor output schema](/actors/development/actor-definition/output-schema) (`output` in `actor.json`), which the server doesn't use to describe an Actor. After a run starts, tools such as `call-actor` return the result links it defines.
+This is different from the [Actor output schema](/actors/development/actor-definition/output-schema) (`output` in `actor.json`), which the server doesn't use to describe an Actor. After a run starts, `call-actor`, Actor tools such as `apify--instagram-scraper`, and `get-actor-run` return the result links it defines.
 
 The output schema is available in two places, on both the hosted server and the local stdio server:
 

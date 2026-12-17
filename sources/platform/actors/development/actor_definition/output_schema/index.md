@@ -12,7 +12,7 @@ The Actor output schema builds upon the schemas for the [dataset](/storage/datas
 
 To [publish your Actor](/actors/publishing/publish), an output schema is required. It's also essential for:
 
-- AI agents. Once a run starts, the [Apify MCP server](/mcp) run tools return the output links under the names you define, so agents can find each result.
+- AI agents. Once a run starts, [Apify MCP server](/mcp) tools such as `call-actor` and `get-actor-run` return the output links under the names you define, so agents can find each result.
 - User experience. Clear output definitions help users understand what data they will receive before running an Actor.
 - API consumers. The output schema appears in the `GET Run` API response, enabling programmatic discovery of Actor outputs.
 
@@ -84,7 +84,7 @@ The output schema defines the collections of keys and their properties. It allow
 | Property       | Type         | Required     | Description                                                                                                                                      |
 |----------------|--------------|--------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
 | `title`        | string       | true         | The output's title, shown in the run's output tab if there are multiple outputs and in API as key for the generated output URL.                  |
-| `description`  | string       | false        | A description of the output. Only used when reading the schema (useful for LLMs).                                                                |
+| `description`  | string       | false        | A description of the output. Only used when reading the schema.                                                                                 |
 | `template`     | string       | true         | Defines a URL template that generates the output link using `{{variable}}` syntax. See [How templates work](#how-templates-work) for details.    |
 
 ### Available template variables
@@ -107,7 +107,7 @@ The output schema defines the collections of keys and their properties. It allow
 
 ## How templates work
 
-Templates allow you to dynamically generate URLs that point to your Actor's output. When an Actor run completes, the Apify platform processes each template by:
+Templates allow you to dynamically generate URLs that point to your Actor's output. When an Actor run starts, the Apify platform processes each template by:
 
 1. Replacing `{{variable}}` placeholders with actual runtime values
 1. Creating the final output URL from the interpolated template
@@ -176,7 +176,7 @@ To show that the output is stored in the default dataset, the schema defines a p
 
 The `title` is a human-readable name for the output, shown in Apify Console.
 
-The `template` uses a variable `{{links.apiDefaultDatasetUrl}}`, which is replaced with the URL of the default dataset when the Actor run finishes.
+The `template` uses a variable `{{links.apiDefaultDatasetUrl}}`, which is replaced with the URL of the default dataset.
 
 Apify Console uses this configuration to display dataset data.
 
@@ -241,7 +241,7 @@ Then to specify that output is stored in the key-value store, update `.actor/out
 
 To show that the output is stored in the default key-value store, the schema defines a property called `files`.
 
-The `template` uses a variable `{{links.apiDefaultKeyValueStoreUrl}}`, which is replaced with the URL of the default key-value store API endpoints when the Actor run finishes.
+The `template` uses a variable `{{links.apiDefaultKeyValueStoreUrl}}`, which is replaced with the URL of the default key-value store API endpoints.
 
 Apify Console uses this configuration to display key-value store data.
 
