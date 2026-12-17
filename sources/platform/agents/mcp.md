@@ -39,7 +39,7 @@ Actor ranking on both surfaces uses parameters similar to those evaluated by the
 
 ## Actor search and full-permission Actors
 
-The `search-actors` tool filters Actor search results for agents. It returns free and pay-per-event Actors from three groups: Actors that Apify maintains, Actors you own, and [limited-permission](/actors/running/permissions) Actors from developers who verified their identity. Most [full-permission Actors](/actors/running/permissions#full-permission-actors) don't appear in search results.
+The [`search-actors`](#available-tools) tool filters Actor search results for agents. It returns free and pay-per-event Actors from three groups: Actors that Apify maintains, Actors you own, and Actors with [limited permissions](/actors/running/permissions) from developers who verified their identity. Most [full-permission Actors](/actors/running/permissions#full-permission-actors) don't appear in search results.
 
 Your agent can still run full-permission Actors, such as [Web Scraper](https://apify.com/apify/web-scraper). If you haven't approved a full-permission Actor you don't own, the tool call returns a link where you approve the Actor's permissions in Apify Console. Then ask your agent to run the Actor again.
 
@@ -283,7 +283,9 @@ The server doesn't record conversations or API tokens. Two tools send text that 
 - `search-actors` takes an optional `useCase` argument, a one-sentence reason for the search, and sends it to Apify Store with the search to improve search results. The server offers this argument only while telemetry is on. Clients that send no name, or whose name contains `claude`, `anthropic`, or `local-agent-mode`, don't get it.
 - `report-problem` sends the problem description to the Apify team.
 
-While telemetry is on, each `search-actors` request to Apify Store also carries the hashed MCP session ID. The local stdio server also reports errors and crashes to [Sentry](https://sentry.io), which helps the Apify team find and fix them.
+While telemetry is on, each `search-actors` request to Apify Store also carries the hashed MCP session ID.
+
+The local stdio server also reports errors and crashes to [Sentry](https://sentry.io), which helps the Apify team find and fix them.
 
 By default, telemetry is _enabled_ for all tool calls.
 
@@ -299,7 +301,7 @@ https://mcp.apify.com?telemetry-enabled=false
 
 #### Local stdio server
 
-For the local stdio server, opt out of telemetry using a CLI flag or an environment variable. When both the CLI flag and environment variable are set, the CLI flag takes precedence. Sentry error reporting is the exception: either setting turns it off, even if the other one is `true`. Sentry recognizes only `--telemetry-enabled=false`, `--no-telemetry-enabled`, and `TELEMETRY_ENABLED=false`. With `--telemetry-enabled false`, separated by a space, tool-call telemetry turns off but Sentry stays on.
+For the local stdio server, opt out of telemetry using a CLI flag or an environment variable. When both the CLI flag and environment variable are set, the CLI flag takes precedence.
 
 - _CLI flag_: set the `--telemetry-enabled` CLI flag to `false`:
 
@@ -313,6 +315,8 @@ For the local stdio server, opt out of telemetry using a CLI flag or an environm
   export TELEMETRY_ENABLED=false
   npx @apify/actors-mcp-server
   ```
+
+Sentry error reporting is the exception: either setting turns it off, even if the other one is `true`. Sentry recognizes only `--telemetry-enabled=false`, `--no-telemetry-enabled`, and `TELEMETRY_ENABLED=false`.
 
 ## Advanced usage
 
