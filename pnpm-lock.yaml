@@ -340,8 +340,8 @@ importers:
         specifier: ^5.68.0
         version: 5.68.0
       algoliasearch-helper:
-        specifier: ^3.31.0
-        version: 3.31.0(algoliasearch@5.68.0)
+        specifier: ^4.0.0
+        version: 4.0.0(algoliasearch@5.68.0)
       babel-loader:
         specifier: ^10.1.1
         version: 10.1.1(@babel/core@7.29.20(supports-color@8.1.1))(@rspack/core@1.7.12)(webpack@5.113.0(@swc/core@1.16.31)(@swc/html@1.16.31)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.35))(csso@5.0.5)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.35)(svgo@3.3.5))
@@ -4527,6 +4527,11 @@ packages:
     resolution: {integrity: sha512-tohUVETSLLuPtw12U+zbKe/9lpkcx5Bbnrig9aPBqP1BmqY8a0ArTk8EFy4Ral6gU64P87NCFOQY5hEjdd07lQ==}
     peerDependencies:
       algoliasearch: '>= 3.1 < 6'
+
+  algoliasearch-helper@4.0.0:
+    resolution: {integrity: sha512-sIAcX+wMZCB5tUwi/nNOIxlj8juqOqAzxcUagTvg8yKCdUVMVVqSZBkuXZAb9UPNQ4YsFXtIuNANlQ/QgJVvsA==}
+    peerDependencies:
+      algoliasearch: '>= 4 < 6'
 
   algoliasearch@4.27.0:
     resolution: {integrity: sha512-C88C5grLa5VOCp9eYZJt+q99ik7yNdm92l7Q9+4XK0Md8kL05Lg8l2v9ZVX0uMW3mH9pAFxMMXlLOvqNumA4lw==}
@@ -14928,6 +14933,10 @@ snapshots:
   algoliasearch-helper@3.31.0(algoliasearch@5.68.0):
     dependencies:
       '@algolia/events': 4.0.1
+      algoliasearch: 5.68.0
+
+  algoliasearch-helper@4.0.0(algoliasearch@5.68.0):
+    dependencies:
       algoliasearch: 5.68.0
 
   algoliasearch@4.27.0:
