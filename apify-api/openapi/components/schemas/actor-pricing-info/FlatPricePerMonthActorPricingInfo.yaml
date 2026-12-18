@@ -1,8 +1,9 @@
 title: FlatPricePerMonthActorPricingInfo
 description: |
   Rental pricing model, which is no longer supported. Use `PAY_PER_EVENT`
-  (PayPerEventActorPricingInfo) or `PRICE_PER_DATASET_ITEM`
-  (PricePerDatasetItemActorPricingInfo) instead.
+  (PayPerEventActorPricingInfo), `PRICE_PER_DATASET_ITEM`
+  (PricePerDatasetItemActorPricingInfo) or `FREE` (FreeActorPricingInfo)
+  instead.
 deprecated: true
 allOf:
   - $ref: ./CommonActorPricingInfo.yaml
