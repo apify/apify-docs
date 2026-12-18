@@ -1,11 +1,11 @@
 ---
 title: Developing a scraper with AI agent
-description: Improve your Apify scraper using the Cursor AI agent. Set up local development, clean up price data, and push changes back to the Apify platform.
+description: Improve your Apify scraper with the Grok Build (formerly Cursor) AI agent. Set up local development, clean up price data, and push changes to Apify.
 slug: /scraping-with-ai/developing-scraper-with-ai-agent
 pagination: true
 ---
 
-**In this lesson, we'll keep improving our app for tracking prices on an e-commerce website. We'll get its code onto our computer and use Cursor to streamline how we update our scraper.**
+**In this lesson, we'll keep improving our app for tracking prices on an e-commerce website. We'll get its code onto our computer and use Grok Build to streamline how we update our scraper.**
 
 ---
 
@@ -134,12 +134,12 @@ Run: npm run start
 > crawlee-cheerio-javascript@0.0.1 start
 > node src/main.js
 
-INFO  System info {"apifyVersion":"3.7.0","apifyClientVersion":"2.22.3","crawleeVersion":"3.16.0","osType":"Darwin","nodeVersion":"v25.9.0"}
+INFO  System info {"apifyVersion":"4.0.0","apifyClientVersion":"3.0.0","crawleeVersion":"4.0.1","osType":"Darwin","nodeVersion":"v24.24.0"}
 WARN  ProxyConfiguration: The "Proxy external access" feature is not enabled for your account. Please upgrade your plan or contact support@apify.com
 INFO  CheerioCrawler: Starting the crawler.
 INFO  CheerioCrawler: Processing page: https://warehouse-theme-metal.myshopify.com/collections/sales
 INFO  CheerioCrawler: All requests from the queue have been processed, the crawler will shut down.
-INFO  CheerioCrawler: Final request statistics: {"requestsFinished":1,"requestsFailed":0,"retryHistogram":[1],"requestAvgFailedDurationMillis":null,"requestAvgFinishedDurationMillis":328,"requestsFinishedPerMinute":155,"requestsFailedPerMinute":0,"requestTotalDurationMillis":328,"requestsTotal":1,"crawlerRuntimeMillis":386}
+INFO  CheerioCrawler: Final request statistics: {"requestsSucceeded":1,"requestsFailed":0,"retryHistogram":[1],"requestAvgFailedDurationMillis":null,"requestAvgSucceededDurationMillis":290,"requestsSucceededPerMinute":175,"requestsFailedPerMinute":0,"requestTotalDurationMillis":290,"requestsTotal":1,"crawlerRuntimeMillis":342}
 INFO  CheerioCrawler: Finished! Total 1 requests: 1 succeeded, 0 failed. {"terminal":true}
 ```
 
@@ -147,29 +147,25 @@ Although we cannot quite see what the scraped items look like, we can spot that 
 
 Now we could continue messing around with files and commands, but luckily, we don't have to. We have now everything in place to let an AI agent do all we wish from now on. But do we have one? One last installation, pinky promise!
 
-## Installing Cursor
+## Installing Grok Build
 
-Cursor is an IDE for browsing code, similar to Apify's Web IDE, but it's an app we install on our computer. Also, it's an IDE with a built-in AI agent, which will help us with all the coding.
+The Grok Build desktop app (formerly Cursor) is an IDE for browsing code, similar to Apify's Web IDE, but it's an app we install on our computer. Also, it's an IDE with a built-in AI agent, which will help us with all the coding.
 
-:::info Why Cursor
+:::info Why Grok Build
 
-We use Cursor in this course because it's one of the mainstream AI-first IDEs and it offers a free plan. If you're willing to pay, any IDE with an AI agent would fare the same, be it GitHub Copilot in VS Code, Claude Code, or OpenAI Codex.
+We use Grok Build in this course because it's one of the mainstream AI-first IDEs and it offers a free plan. If you're willing to pay, any IDE with an AI agent would fare the same, be it GitHub Copilot in VS Code, Claude Code, or OpenAI Codex.
 
 :::
 
-Using Cursor's AI features requires an account, so let's create one. In the browser, let's open the [Sign Up page](https://authenticator.cursor.sh/sign-up) and we'll create a new account in one of the standard ways. When asked to start a subscription, we'll select **Skip for now** to stay on the free plan.
+Let's [download the app](https://grok.com/product/download#build) and get it installed. Using Grok Build's AI features requires an account, and the Free plan is enough for this course.
 
-![Skip starting a paid plan](images/cursor-plan.webp)
+When we open the app for the first time, it asks us to log in, which opens a page in our browser. If we already have an account, we'll log in with one of the offered options. If we don't, we'll choose **Sign up** and create one. Once we're logged in, we'll get back to the app. It starts in a chat view, but we want to see our files too, so we'll click **IDE ↗**:
 
-Similarly, when asked to connect GitHub, we'll choose **Maybe later**. Once we're all set, let's [download the app](https://cursor.com/download) and get it installed.
+![Grok Build chat view with the IDE button highlighted](images/grok-build-ide-button.webp)
 
-![Download Cursor](images/cursor-install.webp)
+That opens the app's code editor in a new window. There, let's click **Open project** and select the folder with our Actor.
 
-When we open the app for the first time, it requires a login. We'll click **Log In**, which will send us back to the browser. By choosing **Yes, Log In** we'll confirm that the app can use our account, then get back to the app.
-
-![Open project in Cursor](images/cursor-open.webp)
-
-Let's click on **Open project** and select the folder with our Actor.
+Throughout the course, we'll work in this code editor window. Grok Build reopens all windows that were open when we quit it, so let's close the chat view window, and the app will start with just the code editor next time.
 
 :::tip Locating the Actor folder
 
@@ -177,15 +173,15 @@ If you struggle to find where the Actor folder is, run `pwd` in the command line
 
 :::
 
-When Cursor opens the Actor's project folder, we'll see something similar to the following:
+When Grok Build opens the Actor's project folder, we'll see something similar to the following:
 
-![Cursor ready](images/cursor-ready.webp)
+![Grok Build desktop app with the Actor's files, the code editor, and the agent panel](images/grok-build-ready.webp)
 
 We can select files, and if we do so, we can browse and modify their content. The same as in the Web IDE. But as an addition, we now have an integrated AI agent which we can prompt and it'll do to the code at hand whatever we need.
 
 Finally, onto some agentic coding!
 
-## Modifying code with Cursor
+## Modifying code with Grok Build
 
 First, let's simplify how we can run the Actor. This will be our prompt:
 
@@ -194,15 +190,13 @@ Change the default input URL of the Actor
 to https://warehouse-theme-metal.myshopify.com/collections/sales
 ```
 
-After we submit the prompt, the agent will start reading the code, planning, and working on completing the task. Before it runs commands, it'll ask us to approve them.
+After we submit the prompt, the agent will start reading the code, planning, and working on completing the task. Before it runs commands, it may ask us to approve them, and we'll let them run.
 
-![Cursor asking for approval to run a command](images/cursor-approve.webp)
+When done, it'll print a summary of its work. Below it, the agent panel lists the changed files with **Undo All**, **Keep All**, and **Review** buttons. **Review** opens the changes side by side, so we can keep or undo each of them separately.
 
-When done, it'll print a summary of its work and we'll be able to review all changes made.
+![Grok Build desktop app asking for a review of the agent's changes](images/grok-build-review.webp)
 
-![Cursor asking for a review of changes](images/cursor-review.webp)
-
-We'll approve all changes and go to the command line to check whether the Actor now works as expected:
+We'll click **Keep All** and go to the command line to check whether the Actor now works as expected:
 
 ```text
 apify run
@@ -242,7 +236,7 @@ After:
 158.00
 ```
 
-When the agent is done, we'll approve the changes and verify in the command line that the Actor runs locally:
+When the agent is done, we'll keep the changes and verify in the command line that the Actor runs locally:
 
 ```text
 apify run
@@ -254,7 +248,7 @@ It runs, that's nice! But looking at the output, we can't really verify what exa
 I want the scraper to log each item before it's saved.
 ```
 
-We'll approve all changes and go to the command line again:
+We'll keep all changes and go to the command line again:
 
 ```text
 apify run
@@ -274,9 +268,11 @@ INFO  CheerioCrawler: Saving dataset item {"name":"Sony PS-HX500 Hi-Res USB Turn
 
 Now let's push the changes back to Apify, so that our scheduled scraping happening on the platform can benefit from the improvements we've made locally on our computer.
 
-:::tip Automatically approving changes
+:::tip Approving less often
 
-If you'll grow tired of approvals, you can enable _auto-keep_. Go to **Cursor** → **Settings…** → **Cursor Settings** → **Agents** → **Applying Changes** and turn off **Inline Diffs**.
+If you grow tired of keeping changes one run after another, you can let Grok Build keep them automatically by turning off **Inline Diffs** in its settings. Turning it on again brings the **Undo All**, **Keep All**, and **Review** buttons back.
+
+If the agent keeps asking you to approve commands, the [Run modes](https://docs.grok.com/build/agents-window/agent/security/run-modes) page in the Grok Build docs explains how to choose which commands it can run without asking.
 
 :::
 
@@ -304,7 +300,7 @@ We've done it, the prices save as numbers!
 
 :::tip Specifying output schema
 
-If we didn't want to always click on **All fields** to see full items, we need to specify an [output schema](/actors/development/actor-definition/output-schema) so that the platform knows what it can expect and how it should display it in the interface. With Cursor, such change is just a single prompt away:
+If we didn't want to always click on **All fields** to see full items, we need to specify an [output schema](/actors/development/actor-definition/output-schema) so that the platform knows what it can expect and how it should display it in the interface. With Grok Build, such change is just a single prompt away:
 
 ```prompt title="Change output schema prompt"
 Change the output schema of the Actor so that it represents the items being saved the best way in the Apify interface.
@@ -318,6 +314,6 @@ We've been installing and setting up a lot, but once we got our environment read
 
 With a single prompt we tackled a significant change in how our app stores the prices. And we still didn't need to know any coding.
 
-To improve our project further, we ask the agent to perform a change, review and approve its work, then execute `apify run` in the command line to verify how it works, and finally `apify push` to upload our Actor files to Apify.
+To improve our project further, we ask the agent to perform a change, review and keep its edits, then execute `apify run` in the command line to verify how it works, and finally `apify push` to upload our Actor files to Apify.
 
 In the next lesson, we'll take a look at how we can develop our scraper by documenting how it should behave instead of prompting the AI agent feature by feature, without a track record of our intentions.
