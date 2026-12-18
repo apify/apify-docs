@@ -1,0 +1,102 @@
+put:
+  tags:
+    - Actors
+  summary: Share Actor with user
+  description: |
+    Shares the Actor with the user, or replaces the permissions they already have on it.
+    Returns `201` when the Actor is newly shared with the user and `200` when their permissions are replaced.
+    The user gets a notification only when the Actor is newly shared with them.
+
+    You need the `ACTOR.MANAGE_ACCESS_RIGHTS` permission on the Actor. The Actor owner has it.
+    Without the owner's other permissions, you can only grant permissions you hold yourself,
+    but you can always remove permissions the user already has.
+    Scoped API tokens can't grant permissions at all, they can only remove them.
+
+    You can't share an Actor with its owner.
+    Changes can take up to two minutes to take effect.
+  operationId: actor_accessRight_put
+  parameters:
+    - $ref: "../../components/parameters/runAndBuildParameters.yaml#/actorId"
+    - name: userId
+      in: path
+      description: ID or username of the user the Actor is shared with. E-mail addresses are not accepted.
+      required: true
+      style: simple
+      schema:
+        type: string
+        example: janedoe
+  requestBody:
+    description: ""
+    content:
+      application/json:
+        schema:
+          $ref: ../../components/schemas/actor-access-rights/ActorAccessRightRequest.yaml
+    required: true
+  responses:
+    "200":
+      description: The user's permissions were replaced.
+      headers: {}
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/actor-access-rights/ActorAccessRightResponse.yaml
+    "201":
+      description: The Actor was shared with the user.
+      headers: {}
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/actor-access-rights/ActorAccessRightResponse.yaml
+    "400":
+      $ref: ../../components/responses/BadRequest.yaml
+    "401":
+      $ref: ../../components/responses/Unauthorized.yaml
+    "403":
+      $ref: ../../components/responses/Forbidden.yaml
+    "404":
+      $ref: ../../components/responses/NotFound.yaml
+    "405":
+      $ref: ../../components/responses/MethodNotAllowed.yaml
+    "413":
+      $ref: ../../components/responses/PayloadTooLarge.yaml
+    "415":
+      $ref: ../../components/responses/UnsupportedMediaType.yaml
+    "429":
+      $ref: ../../components/responses/TooManyRequests.yaml
+  deprecated: false
+delete:
+  tags:
+    - Actors
+  summary: Stop sharing Actor with user
+  description: |
+    Removes all of the user's permissions on the Actor.
+
+    You need the `ACTOR.MANAGE_ACCESS_RIGHTS` permission on the Actor. The Actor owner has it.
+    Changes can take up to two minutes to take effect.
+  operationId: actor_accessRight_delete
+  parameters:
+    - $ref: "../../components/parameters/runAndBuildParameters.yaml#/actorId"
+    - name: userId
+      in: path
+      description: ID or username of the user the Actor is shared with. E-mail addresses are not accepted.
+      required: true
+      style: simple
+      schema:
+        type: string
+        example: janedoe
+  responses:
+    "204":
+      $ref: ../../components/responses/NoContent.yaml
+    "400":
+      $ref: ../../components/responses/BadRequest.yaml
+    "401":
+      $ref: ../../components/responses/Unauthorized.yaml
+    "403":
+      $ref: ../../components/responses/Forbidden.yaml
+    "404":
+      $ref: ../../components/responses/NotFound.yaml
+    "405":
+      $ref: ../../components/responses/MethodNotAllowed.yaml
+    "429":
+      $ref: ../../components/responses/TooManyRequests.yaml
+  deprecated: false

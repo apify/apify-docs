@@ -1,0 +1,16 @@
+title: ActorPermission
+description: A permission on an Actor that can be granted to another user.
+type: string
+enum:
+  - ACTOR.CREATE
+  - ACTOR.READ
+  - ACTOR.WRITE
+  - ACTOR.RUN
+  - ACTOR.BUILD
+  - ACTOR.VIEW_RUNS
+  - ACTOR.VIEW_OWNER_RUNS
+  - ACTOR.UPDATE_RUNS
+  - ACTOR.VIEW_WEBHOOKS
+  - ACTOR.UPDATE_WEBHOOKS
+  - ACTOR.MANAGE_ACCESS_RIGHTS
+examples: [ACTOR.READ]
