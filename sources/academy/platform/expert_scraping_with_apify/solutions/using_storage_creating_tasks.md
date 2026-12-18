@@ -7,7 +7,7 @@ slug: /expert-scraping-with-apify/solutions/using-storage-creating-tasks
 pagination: true
 ---
 
-## Quiz answers 📝 {#quiz-answers}
+## Quiz answers 📝
 
 **Q: What is the relationship between Actors and tasks?**
 
@@ -15,9 +15,13 @@ pagination: true
 
 **Q: What are the differences between default (unnamed) and named storage? Which one would you use for everyday usage?**
 
-**A:** Unnamed storage is deleted when your plan's data retention period ends. Named storage is retained indefinitely. For everyday usage, it's best to use default unnamed storages unless the data should be retained for longer.
+**A:** Apify deletes unnamed storages when your plan's data retention period ends, but keeps named storages indefinitely. For everyday usage, it's best to use default unnamed storages unless the data needs to outlive the retention period.
 
-> With named storages, it's easier to verify that you're using the correct store, as they can be referred to by name rather than by an ID.
+:::tip Named storages are easier to identify
+
+With named storages, it's easier to verify that you're using the correct store, as they can be referred to by name rather than by an ID.
+
+:::
 
 **Q: What is data retention, and how does it work for all types of storages (default and named)?**
 
