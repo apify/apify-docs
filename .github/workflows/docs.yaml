@@ -23,7 +23,7 @@ jobs:
                     node-version: 26
                     check-latest: true
 
-            -   uses: apify/actions/pnpm-install@v1.12.0
+            -   uses: apify/actions/pnpm-install@v1.17.0
 
             -   name: Build docs
                 run: |
@@ -57,7 +57,7 @@ jobs:
 
             -   name: Get Docs Deployer token
                 id: app-token
-                uses: apify/actions/get-github-app-token@v1.15.0
+                uses: apify/actions/get-github-app-token@v1.17.0
                 with:
                     app: apify-docs-deployer
                     repositories: apify-docs-private
