@@ -217,6 +217,6 @@ For inspiration, check out the public repositories of Apify's existing external 
 - Airbyte
   - [Source code on GitHub](https://github.com/airbytehq/airbyte/tree/master/airbyte-integrations/connectors/source-apify-dataset) (Python)
 - Pipedream
-  - [Source code on GitHub](https://github.com/PipedreamHQ/pipedream/tree/65e79d1d66cf0f2fca5ad20a18acd001f5eea069/components/apify)
+  - [Source code on GitHub](https://github.com/PipedreamHQ/pipedream/tree/master/components/apify)
 
 For technical support, please contact us at [integrations@apify.com](mailto:integrations@apify.com).
