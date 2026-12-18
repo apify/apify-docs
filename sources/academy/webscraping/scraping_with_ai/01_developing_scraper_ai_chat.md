@@ -45,21 +45,13 @@ Once we have an active account, we can start working on our scraper. Using the p
 
 ## Creating a new Actor
 
-After logging in, we land on a page called **Apify Store**. Apify serves as both infrastructure where we can privately deploy and run our own scrapers, and as a marketplace where anyone can offer ready-made scrapers for others to use. But let's hold off on exploring Apify Store for now. We'll navigate to **My Actors** under the **Development** menu:
+After logging in, we land on a page called **Apify Store**. Apify serves as both infrastructure where we can privately deploy and run our own scrapers, and as a marketplace where anyone can offer ready-made scrapers for others to use. But let's hold off on exploring Apify Store for now. We'll navigate to **My Actors** under **Development** in the sidebar.
 
-![Apify Store welcome screen with Development menu highlighted](images/apify-nav-store.webp)
+Your phone runs apps, Apify runs Actors. If we want Apify to run something for us, it must be wrapped in the Actor structure. Conveniently, the platform provides ready-made templates we can use. In **My Actors**, we'll click **Use template**.
 
-Your phone runs apps, Apify runs Actors. If we want Apify to run something for us, it must be wrapped in the Actor structure. Conveniently, the platform provides ready-made templates we can use. In **My Actors**, we'll click **Use template**:
+This opens the template selection screen. There are several templates to choose from, each for a different programming language or use case. We'll pick the first template, **Crawlee + Cheerio**. It has a yellow logo with the letters **JS**, which stands for JavaScript. That's the programming language our scraper will be written in.
 
-![My Actors page with Use template button](images/apify-nav-my-actors.webp)
-
-This opens the template selection screen. There are several templates to choose from, each for a different programming language or use case. We'll pick the first template, **Crawlee + Cheerio**. It has a yellow logo with the letters **JS**, which stands for JavaScript. That's the programming language our scraper will be written in:
-
-![Template selection screen with Crawlee + Cheerio highlighted](images/apify-nav-templates.webp)
-
-This opens a preview of the template, where we'll confirm our choice:
-
-![Template preview screen with Use template button](images/apify-nav-template.webp)
+Selecting the template opens its preview, where we'll confirm our choice with **Use this template**.
 
 And just like that, we have our first Actor! It's only a sample scraper that walks through a website and extracts page titles, but it's something we can already run, and it'll work.
 
@@ -69,7 +61,7 @@ The Actor's detail page has plenty of tabs and settings, but for now we'll stay 
 
 IDE stands for _integrated development environment_. Fear not, it's just jargon for “an app for editing code, somewhat comfortably”. In the Web IDE, we can browse the files the Actor is made of, and change their contents.
 
-![Web IDE](images/apify-web-ide.webp)
+![Web IDE in Apify Console with the Actor files and the Build button](images/apify-web-ide.svg)
 
 But for now, we'll hold off on changing anything. First, let's check that the Actor works. We'll hit the **Build** button, which tells the platform to take all the Actor files and prepare the program so we can run it.
 
@@ -77,7 +69,7 @@ The _build_ takes approximately one minute to finish. When done, the button beco
 
 The scraper starts running, and after another short wait, the first rows start to appear in the output table.
 
-![Sample Actor output](images/apify-output-sample.webp)
+![Output of the sample Actor in Apify Console with page titles, URLs, and the Export button](images/apify-output-sample.svg)
 
 In the end, we should get around 100 results, which we can immediately export to several formats suitable for data analysis, including those which MS Excel or Google Sheets can open.
 
@@ -139,7 +131,7 @@ https://warehouse-theme-metal.myshopify.com/collections/sales
 
 Let's navigate through the tabs to **Source** → **Input**, change the URL, and click the **Save** button, which is somewhat hidden below the form:
 
-![Actor input](images/apify-input.webp)
+![Actor input in Apify Console with the Warehouse store Sales URL and the Save button](images/apify-input.svg)
 
 Now we're finally all set.
 
@@ -149,7 +141,7 @@ After our changes, the main button we previously used for building and running c
 
 Our project will automatically go through all phases, and then, in a minute or so, we should see the results appearing in the output area.
 
-![Warehouse scraper output](images/apify-output-warehouse.webp)
+![All fields view of the Warehouse scraper output with product names, prices, and URLs](images/apify-output-warehouse.svg)
 
 At this point, we haven't told the platform much about the data we expect, so the **Overview** pane lists only product URLs. But if we go to **All fields**, we'll see that it really scraped everything we asked for:
 
