@@ -35,7 +35,8 @@ properties:
   restartOnError:
     type: [boolean, "null"]
     examples: [false]
-    deprecated: true # Use defaultRunOptions.restartOnError instead
+    deprecated: true
+    description: Deprecated. Use `defaultRunOptions.restartOnError` instead.
   isPublic:
     type: boolean
     examples: [false]
