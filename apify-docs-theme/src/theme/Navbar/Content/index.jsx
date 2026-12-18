@@ -104,6 +104,7 @@ export default function NavbarContent() {
                         <a
                             href="https://discord.com/invite/jyEM2PRvMU"
                             className="icon"
+                            aria-label="Discord"
                             target="_blank"
                             rel="noopener noreferrer"
                         >
