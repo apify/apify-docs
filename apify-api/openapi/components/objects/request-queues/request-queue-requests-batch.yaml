@@ -35,6 +35,8 @@ sharedPost: &sharedPost
       application/json:
         schema:
           type: array
+          minItems: 1
+          maxItems: 25
           items:
             $ref: ../../schemas/request-queues/RequestWithoutId.yaml
           description: ""
@@ -149,6 +151,8 @@ sharedDelete: &sharedDelete
       application/json:
         schema:
           type: array
+          minItems: 1
+          maxItems: 25
           items:
             $ref: ../../schemas/request-queues/RequestToDelete.yaml
     required: true
