@@ -20,7 +20,7 @@ get:
     - $ref: "../../components/parameters/paginationParameters.yaml#/offset"
     - $ref: "../../components/parameters/paginationParameters.yaml#/limit"
     - $ref: "../../components/parameters/paginationParameters.yaml#/descStartedAt"
-    - $ref: "../../components/parameters/runAndBuildParameters.yaml#/status"
+    - $ref: "../../components/parameters/runAndBuildParameters.yaml#/runStatuses"
     - $ref: "../../components/parameters/runAndBuildParameters.yaml#/startedAfter"
     - $ref: "../../components/parameters/runAndBuildParameters.yaml#/startedBefore"
     - $ref: "../../components/parameters/runAndBuildParameters.yaml#/deployment"
