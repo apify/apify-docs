@@ -15,11 +15,13 @@ Start with the [quick start](#quick-start) to scrape a single URL and confirm yo
 
 ## Quick start
 
-Install the package:
+Install the package. It requires Python 3.11 or newer and LangChain 1.x (`langchain-core` 1.0 or newer):
 
 ```bash
 pip install langchain-apify
 ```
+
+If you're upgrading from `langchain-apify` 0.x, see the [upgrade guide](https://github.com/apify/langchain-apify/blob/main/UPGRADING.md) for the breaking changes in 1.0.
 
 Then scrape a page to markdown with a single tool. This needs no LLM and no OpenAI key:
 
@@ -79,7 +81,7 @@ Run the Actor, wait for it to finish, and fetch its results from the Apify datas
 
 ```python
 apify = ApifyWrapper()
-llm = ChatOpenAI(model="gpt-5.4-mini")
+llm = ChatOpenAI(model="gpt-6-luna")
 
 loader = apify.call_actor(
     actor_id="apify/website-content-crawler",
@@ -97,6 +99,8 @@ The Actor call may take some time as it crawls the LangChain documentation websi
 :::
 
 The `dataset_mapping_function` converts each raw Apify dataset item into a LangChain `Document`, mapping dataset fields (for example `text` and `url`) onto the `Document`'s `page_content` and `metadata`. Whatever keys the function assigns to `metadata` are the ones available downstream.
+
+If the run doesn't succeed, for example because it fails, times out, or is aborted, `call_actor` raises a `RuntimeError` with the run ID, its status, and the platform's status message. It doesn't return a loader over a partial dataset.
 
 #### Load results from an existing dataset
 
@@ -160,7 +164,7 @@ os.environ["OPENAI_API_KEY"] = "Your OpenAI API key"
 os.environ["APIFY_TOKEN"] = "Your Apify API token"
 
 apify = ApifyWrapper()
-llm = ChatOpenAI(model="gpt-5.4-mini")
+llm = ChatOpenAI(model="gpt-6-luna")
 
 print("Call website content crawler ...")
 loader = apify.call_actor(
@@ -393,6 +397,12 @@ result = tool.invoke({"run_input": {"searchTerms": ["web scraping", "data extrac
 ```
 
 The tool returns the Actor's dataset items as JSON between [untrusted content markers](#work-with-untrusted-content-markers), with the Actor ID as the source. Pass `mark_output_untrusted=False` to get the items as a Python list instead.
+
+If the Actor run doesn't succeed or the Apify API returns an error, `ApifyActorsTool` returns the error message as the tool result, like the dedicated tools, so an agent can retry or try another approach. When you call the tool directly, check for that message, or raise a `ToolException` instead by setting LangChain's `handle_tool_error` to `False`:
+
+```python
+tool = ApifyActorsTool("apify/google-trends-scraper", handle_tool_error=False)
+```
 
 ## Next steps
 
