@@ -1,5 +1,6 @@
 ---
-title: Metamorph
+title: Actor metamorph
+sidebar_label: Metamorph
 description: Use metamorph to transform an Actor run into another Actor with new input, preserving default storages and enabling seamless Actor chaining.
 slug: /actors/development/programming-interface/metamorph
 sidebar_position: 8
@@ -31,11 +32,11 @@ These benefits make metamorph a valuable tool for creating complex, efficient wo
 
 ## Implementation guidelines
 
-To make your Actor compatible with metamorph, use `Actor.getInput()` instead of `Actor.getValue('INPUT')`. This method fetches the input using the correct key (_INPUT-METAMORPH-1_) for metamorphed runs, ensuring proper data retrieval in transformed Actor runs.
+To make your Actor compatible with metamorph, use `Actor.getInput()` instead of `Actor.getValue('INPUT')`. This method fetches the input using the correct key (`INPUT-METAMORPH-1`) for metamorphed runs, ensuring proper data retrieval in transformed Actor runs.
 
 :::note Runtime limits
 
-There's a limit to how many times you can metamorph a single run. Refer to the [Actor runtime limits](/account/limits#actor-limits) for more details.
+There's a limit to how many times you can metamorph a single run. Refer to the [Actor runtime limits](/account/limits#actor-runtime-limits) for more details.
 
 :::
 

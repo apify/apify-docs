@@ -55,15 +55,18 @@ properties:
       - type: "null"
   inputSchema:
     type: [string, "null"]
-    deprecated: true # Marked as deprecated in favor of actorDefinition.
+    deprecated: true
+    description: Deprecated. Use `actorDefinition.input` instead.
     examples: ['{\n  "title": "Schema for ... }']
   readme:
     type: [string, "null"]
-    deprecated: true # Marked as deprecated in favor of actorDefinition.
+    deprecated: true
+    description: Deprecated. Use `actorDefinition.readme` instead.
     examples: ['# Magic Actor\nThis Actor is magic.']
   changelog:
     type: [string, "null"]
-    deprecated: true # Marked as deprecated in favor of actorDefinition.
+    deprecated: true
+    description: Deprecated. Use `actorDefinition.changelog` instead.
     examples: ['# Changelog\n## 0.1.1\n- Initial release']
   exitCode:
     type: [integer, "null"]

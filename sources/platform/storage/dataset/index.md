@@ -12,7 +12,7 @@ Typically, datasets hold results from web scraping, crawling, and data processin
 
 :::info Retention period
 
-Named datasets are retained indefinitely. Unnamed datasets expire after 7 days unless otherwise specified. [Learn more](/storage#data-retention)
+Named datasets are retained indefinitely. Unnamed datasets are deleted when your plan's retention period ends. [Learn more](/storage#data-retention)
 
 :::
 
@@ -67,7 +67,7 @@ To rename the dataset (which affects its [retention period](/storage#data-retent
 
 The [Apify API](/api/v2/storage-datasets) gives you programmatic access to your datasets using [HTTP requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods).
 
-If you are accessing your datasets using the `username~store-name` [store ID format](../index.md), you will need to use your secret API token. You can find your user ID and [create an API token](/integrations/api#create-api-token) on the [API & Integrations](https://console.apify.com/settings/integrations) tab of the **Settings** page of your Apify account.
+If you are accessing your datasets using the `username~store-name` [store ID format](../index.md), you will need to use your secret API token. You can find your user ID and [create an API token](/account/api-tokens#create-api-token) on the [API & Integrations](https://console.apify.com/settings/integrations) tab of the **Settings** page of your Apify account.
 
 :::tip Pass tokens in the Authorization header
 
@@ -169,7 +169,7 @@ You can then use that variable to [access the dataset's items and manage it](/ap
 
 The [`.list_items()`](/api/client/python/reference/class/DatasetClient#list_items) method takes `fields` and `omit` as lists and passes them to the [API](#apify-api), so the same rules apply.
 
-Check out the [Python API client documentation](/api/client/python/reference/class/DatasetClient) for [help with setup](/api/client/python/docs/overview/introduction) and more details.
+Check out the [Python API client documentation](/api/client/python/reference/class/DatasetClient) for [help with setup](/api/client/python/docs/introduction/quick-start) and more details.
 
 ### Apify SDKs
 

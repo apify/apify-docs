@@ -1,5 +1,6 @@
 ---
-title: Proxies
+title: Proxies for web scraping
+sidebar_label: Proxies
 description: Learn all about proxies, how they work, and how they can be leveraged in a scraper to avoid blocking and other anti-scraping tactics.
 sidebar_position: 1
 slug: /anti-scraping/mitigation/proxies

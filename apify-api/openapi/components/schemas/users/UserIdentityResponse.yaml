@@ -1,0 +1,7 @@
+title: UserIdentityResponse
+required:
+  - data
+type: object
+properties:
+  data:
+    $ref: ./UserIdentity.yaml

@@ -7,8 +7,6 @@ slug: /integrations/slack
 
 Run Apify Actors, get notified about run status, and receive scraped results straight in [Slack](https://slack.com/) - without leaving the app or opening a browser.
 
-For a step-by-step walkthrough, see the [Apify integration for Slack tutorial](https://help.apify.com/en/articles/6454058-apify-integration-for-slack).
-
 ## Get started
 
 To use the Apify integration for Slack, you need:

@@ -1,5 +1,5 @@
 ---
-title: Handling migrations
+title: "Solution: Handling migrations"
 description: Get real-world experience of maintaining a stateful object stored in memory, which will be persisted through migrations and even graceful aborts.
 sidebar_position: 5
 sidebar_label: V - Handling migrations

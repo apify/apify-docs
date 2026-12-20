@@ -7,13 +7,10 @@ pagination: true
 ---
 
 import CodeBlock from '@theme/CodeBlock';
-import LegacyJsCourseAdmonition from '@site/src/components/LegacyJsCourseAdmonition';
 import Exercises from '../scraping_basics/_exercises.mdx';
 import IkeaDimensionsExercise from '!!raw-loader!roa-loader!./exercises/ikea_dimensions.mjs';
 import IkeaDimensionsRegexExercise from '!!raw-loader!roa-loader!./exercises/ikea_dimensions_regex.mjs';
 import GuardianPublishDatesExercise from '!!raw-loader!roa-loader!./exercises/guardian_publish_dates.mjs';
-
-<LegacyJsCourseAdmonition />
 
 **In this lesson we'll finish extracting product data from the downloaded HTML. With help of basic string manipulation we'll focus on cleaning and correctly representing the product price.**
 
@@ -279,7 +276,7 @@ Hamilton reveals distress over ‘devastating’ groundhog accident at Canadian 
 :::tip Need a nudge?
 
 - HTML's `time` element can have an attribute `datetime`, which [contains data in a machine-readable format](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/time), such as the ISO 8601.
-- Cheerio gives you [.attr()](https://cheerio.js.org/docs/api/classes/Cheerio#attr) to access attributes.
+- Cheerio gives you [.attr()](https://cheerio.js.org/docs/api/classes/cheerio/#attr) to access attributes.
 - In JavaScript you can use an ISO 8601 string to create a [`Date`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) object.
 - To get the date, you can call `.toDateString()` on `Date` objects.
 

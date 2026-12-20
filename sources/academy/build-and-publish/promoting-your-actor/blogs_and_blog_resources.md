@@ -1,5 +1,6 @@
 ---
-title: Blogs and blog resources
+title: Promote your Actor with blogs
+sidebar_label: Blogs and blog resources
 description: Blogs are still a powerful way to promote your Actors and build authority. By sharing expertise, engaging users, and driving organic traffic, blogging remains a key strategy to complement social media, SEO, and other platforms in growing your audience.
 sidebar_position: 5
 category: build-and-publish

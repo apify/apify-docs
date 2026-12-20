@@ -65,7 +65,7 @@ export default function Home() {
     const { siteConfig } = useDocusaurusContext();
 
     return (
-        <Layout>
+        <Layout description="Documentation for the Apify platform: build, run, and share Actors (web scraping and automation tools), with API reference, SDKs, and Academy courses.">
             <Hero
                 heading="Apify Documentation"
                 align="center"

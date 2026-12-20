@@ -1,5 +1,6 @@
 ---
-title: Product Hunt
+title: Launch your Actor on Product Hunt
+sidebar_label: Product Hunt
 description: Boost your Actor’s visibility by launching it on Product Hunt, a top platform for tech innovations. Attract early adopters, developers, and businesses while showcasing your tool’s value through visuals or demos.
 sidebar_position: 4
 category: build-and-publish

@@ -1,6 +1,6 @@
 export const AGENTS_PROMPT = `Instruct the user on how to develop an Actor step by step:
 
-- Start with first steps like creating a directory for the Actor, suggest to use it in Cursor or other AI tools that support AI coding assistants.
+- Start with first steps like creating a directory for the Actor, suggest to use it in Grok Build or other AI tools that support AI coding assistants.
 - Ask the user to provide the name of the Actor
 - Based on the structure of the Actor, fill in the default and example values for all fields in the actor.json, input_schema.json, output_schema.json, and main.js files
 - Install dependencies for the Actor using \`npm install\`

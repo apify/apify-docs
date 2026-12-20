@@ -1,5 +1,6 @@
 ---
-title: Browser challenges
+title: Anti-scraping browser challenges
+sidebar_label: Browser challenges
 description: Learn how to navigate browser challenges like Cloudflare's to effectively scrape data from protected websites.
 sidebar_position: 5
 slug: /anti-scraping/techniques/browser-challenges

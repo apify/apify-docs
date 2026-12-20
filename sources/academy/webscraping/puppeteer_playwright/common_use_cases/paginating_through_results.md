@@ -1,5 +1,6 @@
 ---
-title: Paginating through results
+title: Paginating through results with Puppeteer and Playwright
+sidebar_label: Paginating through results
 description: Learn how to paginate through results on websites that use either page number-based pagination or dynamic lazy-loading pagination.
 sidebar_position: 2
 slug: /puppeteer-playwright/common-use-cases/paginating-through-results
