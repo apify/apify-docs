@@ -63,10 +63,10 @@ To share our project, we need to package it. The best way is following the offic
 In our terminal, let's change to a directory where we usually start new projects. Then, we'll run the following command:
 
 ```text
-apify create warehouse-watchdog --template=python-crawlee-beautifulsoup
+apify create warehouse-watchdog --template=python-crawlee-beautifulsoup --source=apify
 ```
 
-It will create a new subdirectory called `warehouse-watchdog` for the new project, containing all the necessary files:
+The `--source=apify` option keeps the code only on our machine. Without it, the command would ask whether to host the code on a Git provider, such as GitHub. It will create a new subdirectory called `warehouse-watchdog` for the new project, containing all the necessary files:
 
 ```text
 Info: Python version 0.0.0 detected.
