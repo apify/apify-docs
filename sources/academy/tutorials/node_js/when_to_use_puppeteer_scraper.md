@@ -156,13 +156,13 @@ await page.click('li a span.pagination-next');
 
 ## Using Crawlee and the Apify SDK
 
-[Crawlee](https://crawlee.dev/js) and the [Apify SDK](/sdk/js/) are the libraries we used to build all of our scrapers. For power users, they're the best tools out there to scrape using JavaScript. If you're not yet ready to start writing your own Actors, Puppeteer Scraper enables you to use their features without having to worry about building your own Actors. The `context` of your page function includes the Crawlee crawling context, and `context.Actor` is the `Actor` class of the Apify SDK.
+[Crawlee](https://crawlee.dev/js) and the [Apify SDK](/sdk/js/) are the libraries we used to build all our scrapers. For power users, they're the best tools out there to scrape using JavaScript. If you're not yet ready to start writing your own Actors, Puppeteer Scraper enables you to use their features without having to worry about building your own Actors. The `context` of your page function includes the Crawlee crawling context, and `context.Actor` is the `Actor` class of the Apify SDK.
 
 The possibilities are endless, but to show you some examples:
 
 - Check out the [`context.infiniteScroll()`](https://crawlee.dev/js/api/puppeteer-crawler/interface/PuppeteerCrawlingContext#infiniteScroll) function that enables scraping pages with infinite scroll in one line of code.
 
-- [`context.blockRequests()`](https://crawlee.dev/js/api/puppeteer-crawler/interface/PuppeteerCrawlingContext#blockRequests) allows you to block network requests based on URL patterns.
+- [`context.blockRequests()`](https://crawlee.dev/js/api/puppeteer-crawler/interface/PuppeteerCrawlingContext#blockRequests) lets you block network requests based on URL patterns.
 
 - [`context.Actor.openDataset()`](/sdk/js/reference/class/Actor#openDataset) lets you work with any dataset under your account.
 
