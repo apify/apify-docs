@@ -17,7 +17,7 @@ In the lesson corresponding to this solution, we discussed an extremely importan
 
 **Q: Do you have to rebuild an Actor each time the source code is changed?**
 
-**A:** Yes. It needs to be built into an image, saved in a registry, and later on run in a container.
+**A:** Yes. It needs to be built into an image, saved in a registry, and later on run in a container. If the Actor builds from a Git repository with automatic builds on, Apify starts the build for you on every push.
 
 **Q: In Git, what is the difference between pushing changes and making a pull request?**
 
@@ -27,4 +27,6 @@ When creating a pull request, the code is meant to be reviewed, or at least pass
 
 **Q: Based on your knowledge and experience, is the `apify push` command worth using (in your opinion)?**
 
-**A:** The `apify push` command can sometimes be useful when testing ideas; however, it is much more ideal to use GitHub integration rather than directly pushing to the platform.
+**A:** The `apify push` command can sometimes be useful when testing ideas; however, it's better to keep the code in a Git repository, be it on GitHub, GitLab, or Bitbucket, rather than directly pushing to the platform.
+
+Once an Actor builds from a Git repository, deploy changes with `git push`. The `apify push` command refuses to push to such an Actor unless you confirm or pass `--force`, and doing so disconnects the Actor from the repository.

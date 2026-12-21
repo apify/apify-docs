@@ -9,7 +9,7 @@ slug: /deploying-your-code/deploying
 
 ---
 
-Once you've **actorified** your code, there are two ways to deploy it to the Apify platform. You can either push the code directly from your local machine onto the platform, or you can create a blank Actor in the web interface, and then integrate its source code with a GitHub repository.
+Once you've **actorified** your code, there are two ways to deploy it to the Apify platform. You can either push the code directly from your local machine onto the platform, or you can create a blank Actor in the web interface, and then integrate its source code with a Git repository.
 
 ## With a Git repository {#with-git-repository}
 
@@ -17,7 +17,7 @@ Before we deploy our project onto the Apify platform, let's ensure that we've pu
 
 :::tip Git integration
 
-The benefit of using this method is that any time you push to the Git repository, the code on the platform is also updated and the Actor is automatically rebuilt. Also, you don't have to use a GitHub repository - you can use GitLab or any other service you'd like.
+The benefit of using this method is that any time you push to the Git repository, the code on the platform is also updated and the Actor is automatically rebuilt. You don't have to use GitHub. GitLab, Bitbucket, or any other Git service works too.
 
 :::
 
@@ -27,23 +27,19 @@ Before anything can be integrated, we've gotta create a new Actor. Let's head ov
 
 ![Create new button](../getting_started/images/develop-new-actor.png)
 
+If your code is on GitHub, GitLab, or Bitbucket, there's a shortcut that replaces the rest of this section. Select **Develop new**, then **Connect Git**, and pick your repository. Apify creates the Actor, links it to the repository, and turns on automatic builds. For details, see [GitHub integration](/integrations/github#link-an-existing-repository).
+
 ### Changing source code location {#change-source-code}
 
 In the **Source** tab on the new Actor's page, we'll change **Source type** from the default **Web IDE** to **Git repository**. Then we'll paste the link to our GitHub repository into the **Git URL** field and select **Save**.
 
 ![Source tab of an Actor with Source type set to Git repository and a repository URL in the Git URL field](./images/set-source-type-to-git-repository.svg)
 
-### Adding the webhook to the repository {#adding-repository-webhook}
+### Turning on automatic builds {#automatic-builds}
 
-The final step is to click on **API** in the top right corner of our Actor's page:
+The final step is to check **Build settings** under the **Git URL** field. Select **Automatic builds**, so that Apify rebuilds the Actor whenever we push to the repository.
 
-![API button](../expert_scraping_with_apify/images/api-button.jpg)
-
-And scroll through all of the links until we find the **Build Actor** API endpoint. Now we'll copy this endpoint's URL and replace the `<YOUR_API_TOKEN>` placeholder in it with an [API token](/account/api-tokens#create-api-token). Then we'll head back over to our GitHub repository and navigate to **Settings > Webhooks > Add webhook**. The final thing to do is to paste the URL and save the webhook.
-
-![Adding a webhook to your GitHub repository](../../../platform/actors/development/deployment/images/ci-github-integration.png)
-
-That's it! The Actor should now pull its source code from the repository and automatically build.
+That's it! The Actor should now pull its source code from the repository and automatically build. If Apify can't set up automatic builds for your repository, for example on GitHub Enterprise Server, see [Trigger builds with a webhook](/integrations/github#trigger-builds-with-a-webhook).
 
 ## Without a GitHub repository (using the Apify CLI) {#with-apify-cli}
 

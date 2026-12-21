@@ -31,7 +31,7 @@ Also, try to explore the **Multifile editor** in **filter-actor**, which you cre
 
 ## Our task {#our-task}
 
-First, we must initialize a GitHub repository (you can use Gitlab if you like, but this lesson's examples will be using GitHub). Then, after pushing our main Amazon Actor's code to the repo, we must switch its source code to use the content of the GitHub repository instead.
+First, we must initialize a GitHub repository (you can use GitLab or Bitbucket if you like, but this lesson's examples will be using GitHub). Then, after pushing our main Amazon Actor's code to the repo, we must switch its source code to use the content of the GitHub repository instead.
 
 ## Integrating GitHub source code {#integrating-github}
 
@@ -56,13 +56,19 @@ The final step is to check your **Build settings**. Under the Git URL field, the
 
 And you're done! 🎉
 
+:::tip New Actors in a Git repository
+
+We moved an existing Actor to Git, so we had to set things up by hand. When you start a new Actor, Apify can create the repository for you. Run `apify create` and, when asked how to set up the source code, select **Host on GitHub**, **Host on GitLab**, or **Host on Bitbucket**. You can do the same when creating an Actor in Console. The new Actor builds from the repository, with automatic builds on. For details, see [GitHub integration](/integrations/github#create-a-repository-from-a-template).
+
+:::
+
 ## Quick chat about code management {#code-management}
 
 This was a bit of overhead, but the good news is that you don't ever have to configure this stuff again for this Actor. Now, every time the content of your `main`/`master` branch changes, the Actor on the Apify platform will rebuild based on the newest code.
 
 Think of it as combining two steps into one. Normally, you'd have to do a `git push` from your terminal to get the newest code onto GitHub, then run `apify push` to push it to the platform.
 
-It's also important to know that GitHub/GitLab repository integration is standard practice. As projects grow and the number of contributors and maintainers increases, it only makes sense to have a GitHub repository integrated with the project's Actor. For small helper Actors, `apify push` is still handy, so later in this course we'll use it to deploy the new Actors we create. Feel free to integrate them with a GitHub repository instead.
+It's also important to know that integrating a Git repository, be it on GitHub, GitLab, or Bitbucket, is standard practice. As projects grow and the number of contributors and maintainers increases, it only makes sense to have a GitHub repository integrated with the project's Actor. For small helper Actors, `apify push` is still handy, so later in this course we'll use it to deploy the new Actors we create. Feel free to integrate them with a GitHub repository instead.
 
 ## Deploying changes to the Amazon scraper
 

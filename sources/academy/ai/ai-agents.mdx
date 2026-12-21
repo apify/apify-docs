@@ -69,10 +69,10 @@ Install the Apify CLI, which allows you to create, run, and deploy Actors from y
 npm install -g @apify/cli
 ```
 
-Create a new Actor project from the CrewAI template and navigate into the new directory.
+Create a new Actor project from the CrewAI template and navigate into the new directory. The `--source=apify` option keeps the code only on your machine. Without it, the command asks whether to host the code on a Git provider, such as GitHub.
 
 ```bash
-apify create agent-actor -t python-crewai
+apify create agent-actor -t python-crewai --source=apify
 cd agent-actor
 ```
 
@@ -315,7 +315,7 @@ Before making your agent public on [Apify Store](https://apify.com/store), compl
 
 To continue developing AI agents:
 
-1. _Use the CrewAI template:_ Start with `apify create agent-actor -t python-crewai`
+1. _Use the CrewAI template:_ Start with `apify create agent-actor -t python-crewai --source=apify`
 2. _Explore other templates:_ Visit the Apify templates page for alternatives
 3. _Review existing agents:_ Check the AI agents collection on Apify Store
 4. _Publish and monetize:_ Deploy with `apify push` and enable monetization
