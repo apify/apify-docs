@@ -112,7 +112,7 @@ Some of this information may be scraped directly from the listing pages, but for
 
 ### The start URL
 
-In the **Input** tab of the task we have, we'll change the **Start URL** from **https://apify.com**. This will tell the scraper to start by opening a different URL. You can add more **Start URL**s or even [use a file with a list of thousands of them](#crawling-the-website-with-pseudo-urls), but in this case, we'll be good with just one.
+In the **Input** tab of the task we have, we'll change the **Start URL** from **https://apify.com**. This will tell the scraper to start by opening a different URL. You can add more **Start URL**s or even use a file with a list of thousands of them, but in this case, we'll be good with just one.
 
 How do we choose the new **Start URL**? The goal is to scrape all Actors in the store, which is available at [apify.com/store](https://apify.com/store), so we choose this URL as our **Start URL**.
 
@@ -130,9 +130,9 @@ We also need to somehow distinguish the **Start URL** from all the other URLs th
 
 ### Filtering with a Link selector
 
-The **Link selector**, together with **Pseudo URL**s, are your URL matching arsenal. The Link selector is a CSS selector and its purpose is to select the HTML elements where the scraper should look for URLs. And by looking for URLs, we mean finding the elements' `href` attributes. For example, to enqueue URLs from `<div class="my-class" href=...>` tags, we would enter `'div.my-class'`.
+The **Link selector**, together with **Glob Patterns**, are your URL matching arsenal. The Link selector is a CSS selector and its purpose is to select the HTML elements where the scraper should look for URLs. And by looking for URLs, we mean finding the elements' `href` attributes. For example, to enqueue URLs from `<div class="my-class" href=...>` tags, we would enter `'div.my-class'`.
 
-What's the connection to **Pseudo URL**s? Well, first, all the URLs found in the elements that match the Link selector are collected. Then, **Pseudo URL**s are used to filter through those URLs and enqueue only the ones that match the **Pseudo URL** structure.
+What's the connection to **Glob Patterns**? Well, first, all the URLs found in the elements that match the Link selector are collected. Then, the glob patterns from that field are used to filter through those URLs and enqueue only the ones that match.
 
 To scrape all the Actors in Apify Store, we should use the Link selector to tell the scraper where to find the URLs we need. For now, let us tell you that the Link selector you're looking for is:
 
@@ -142,9 +142,9 @@ div.item > a
 
 Save it as your **Link selector**. If you're wondering how we figured this out, follow along with the tutorial. By the time we finish, you'll know why we used this selector, too.
 
-### Crawling the website with pseudo URLs
+### Crawling the website with glob patterns
 
-What is a **Pseudo URL**? Let us explain. Before we can start scraping the Actor details, we need to find all the links to the details. If the links follow a set structure, we can use a certain pattern to describe this structure. And that's what a **Pseudo URL** is. A pattern that describes a URL structure. By setting a **Pseudo URL**, all links that follow the given structure will automatically be added to the crawling queue.
+What is a glob pattern? Let us explain. Before we can start scraping the Actor details, we need to find all the links to the details. If the links follow a set structure, we can use a certain pattern to describe this structure. And that's what a glob pattern is. A pattern that describes a URL structure. By setting a glob pattern, all links that follow the given structure will automatically be added to the crawling queue.
 
 Let's see an example. To find the pattern, open some of the Actor details in the store. You'll find that the URLs are always structured the same:
 
@@ -152,19 +152,22 @@ Let's see an example. To find the pattern, open some of the Actor details in the
 https://apify.com/{OWNER}/{NAME}
 ```
 
-In the structures, only the `OWNER` and `NAME` change. We can leverage this in a **Pseudo URL**.
+In the structures, only the `OWNER` and `NAME` change. We can leverage this in a glob pattern.
 
-#### Making a pseudo URL
+#### Making a glob pattern
 
-**Pseudo URL**s are URLs with some variable parts in them. Those variable parts are represented by [regular expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions) enclosed in brackets `[]`.
+Glob patterns are URLs with wildcards in place of the parts that change. The most useful wildcards are:
 
-Working with our Actor details example, we could produce a **Pseudo URL** like this:
+- `*` matches any characters except `/`, so it stands for one part of the URL path.
+- `**` matches any characters including `/`, so it stands for any number of parts of the URL path.
+
+Working with our Actor details example, we could produce a glob pattern like this:
 
 ```text
-https://apify.com/[.+]/[.+]
+https://apify.com/*/*
 ```
 
-This **Pseudo URL** will match all Actor detail pages, such as:
+This glob pattern will match all Actor detail pages, such as:
 
 ```text
 https://apify.com/apify/web-scraper
@@ -182,9 +185,9 @@ In addition, together with the filter we set up using the **Link selector**, the
 https://apify.com/industries/manufacturing
 ```
 
-This is because even though it matches our **Pseudo URL**'s format, the HTML element that contains it does not match the `div.item > a` element we specified in the **Link selector**.
+This is because even though it matches our glob pattern, the HTML element that contains it does not match the `div.item > a` element we specified in the **Link selector**.
 
-Let's use the above **Pseudo URL** in our task. We should also add a label as we did with our **Start URL**. This label will be added to all pages that were enqueued into the request queue using the given **Pseudo URL**.
+Let's add the above glob pattern to the **Glob Patterns** field in our task. We should also add a label as we did with our **Start URL**. This label will be added to all pages that were enqueued into the request queue using the given glob pattern.
 
 ```json
 {
@@ -192,9 +195,15 @@ Let's use the above **Pseudo URL** in our task. We should also add a label as we
 }
 ```
 
+:::tip Pseudo-URLs
+
+The scrapers also offer **Pseudo-URLs**, a legacy way of matching URLs using [regular expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions) in square brackets, such as `https://apify.com/[.+]/[.+]`. You might still see them in existing tasks, but prefer **Glob Patterns** in new ones.
+
+:::
+
 ### Test run
 
-Now that we've added some configuration, it's time to test it. Run the task, keeping the **Max pages per run** set to `10` and the `pageFunction` as it is. You should see in the log that the scraper first visits the **Start URL** and then several of the Actor details matching the **Pseudo URL**.
+Now that we've added some configuration, it's time to test it. Run the task, keeping the **Max pages per run** set to `10` and the `pageFunction` as it is. You should see in the log that the scraper first visits the **Start URL** and then several of the Actor details matching the glob pattern.
 
 ## The page function
 
@@ -218,7 +227,7 @@ The `pageFunction` has access to global variables such as `window` and `document
 
 ### New page function boilerplate
 
-We know that we'll visit two kinds of pages, the list page (**Start URL**) and the detail pages (enqueued using the **Pseudo URL**). We want to enqueue links on the list page and scrape data on the detail page.
+We know that we'll visit two kinds of pages, the list page (**Start URL**) and the detail pages (enqueued using the glob pattern). We want to enqueue links on the list page and scrape data on the detail page.
 
 Since we're not covering jQuery in this tutorial for the sake of brevity, replace the default boilerplate with the code below.
 
@@ -244,11 +253,11 @@ This may seem like a lot of new information, but it's all connected to our earli
 
 ### `context.request`
 
-The `request` is an instance of the [`Request`](https://sdk.apify.com/docs/api/request) class and holds information about the currently processed page, such as its `url`. Each `request` also has the `request.userData` property of type `Object`. While configuring the **Start URL** and the **Pseudo URL**, we gave them a `label`. We're now using them in the `pageFunction` to distinguish between the store page and the detail pages.
+The `request` is an instance of the [`Request`](https://sdk.apify.com/docs/api/request) class and holds information about the currently processed page, such as its `url`. Each `request` also has the `request.userData` property of type `Object`. While configuring the **Start URL** and the glob pattern, we gave them a `label`. We're now using them in the `pageFunction` to distinguish between the store page and the detail pages.
 
 ### `context.skipLinks()`
 
-When a **Pseudo URL** is set, the scraper attempts to enqueue matching links on each page it visits. `skipLinks()` is used to tell the scraper that we don't want this to happen on the current page.
+When **Glob Patterns** are set, the scraper attempts to enqueue matching links on each page it visits. `skipLinks()` is used to tell the scraper that we don't want this to happen on the current page.
 
 ### `context.log`
 
@@ -286,7 +295,7 @@ The scraper:
  1. Visits the first **Start URL** and waits for the page to load.
  2. Executes the `pageFunction`.
  3. Finds all the elements matching the **Link selector** and extracts their `href` attributes (URLs).
- 4. Uses the **pseudo URLs** to filter the extracted URLs and throws away those that don't match.
+ 4. Uses the **Glob Patterns** to filter the extracted URLs and throws away those that don't match.
  5. Enqueues the matching URLs to the end of the crawling queue.
  6. Closes the page and selects a new URL to visit, either from the **Start URL**s if there are any left, or from the beginning of the crawling queue.
 
