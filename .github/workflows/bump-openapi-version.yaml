@@ -22,7 +22,7 @@ jobs:
         steps:
             - name: Get Open Source Release Bot token
               id: app-token
-              uses: apify/actions/get-github-app-token@v1.17.0
+              uses: apify/actions/get-github-app-token@v1.18.0
               with:
                   app: apify-open-source-release-bot
                   permissions: |
@@ -37,7 +37,7 @@ jobs:
 
             - name: Commit changes
               id: commit
-              uses: apify/actions/signed-commit@v1.17.0
+              uses: apify/actions/signed-commit@v1.18.0
               with:
                   message: "chore(openapi): Update OpenAPI version [skip ci]"
                   pull: '--rebase --autostash'

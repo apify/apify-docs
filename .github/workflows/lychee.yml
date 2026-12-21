@@ -22,7 +22,7 @@ jobs:
                     node-version: 26
                     check-latest: true
 
-            -   uses: apify/actions/pnpm-install@v1.17.0
+            -   uses: apify/actions/pnpm-install@v1.18.0
 
             -   name: Build docs
                 run: |
