@@ -28,7 +28,7 @@ We should use widely popular formats that have well-defined solutions for all th
 
 ## Collecting data
 
-Producing results line by line is an efficient approach to handling large datasets, but to simplify this lesson, we'll store all our data in one variable. This'll take four changes to our program:
+Producing results line by line is an efficient approach to handling large datasets, but to simplify this lesson, we'll store all our data in one variable. This'll take three changes to our program:
 
 ```js
 import * as cheerio from 'cheerio';
@@ -54,7 +54,7 @@ if (response.ok) {
       .trim()
       .replace("$", "")
       .replace(".", "")
-      .replace(",", "");
+      .replaceAll(",", "");
 
     if (priceText.startsWith("From ")) {
         priceRange.minPrice = parseInt(priceText.replace("From ", ""));

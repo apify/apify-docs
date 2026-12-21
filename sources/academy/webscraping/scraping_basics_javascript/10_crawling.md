@@ -46,7 +46,7 @@ function parseProduct($productItem, baseURL) {
     .trim()
     .replace("$", "")
     .replace(".", "")
-    .replace(",", "");
+    .replaceAll(",", "");
 
   if (priceText.startsWith("From ")) {
       priceRange.minPrice = parseInt(priceText.replace("From ", ""));
@@ -55,7 +55,7 @@ function parseProduct($productItem, baseURL) {
       priceRange.price = priceRange.minPrice;
   }
 
-  return { url, title, ...priceRange };
+  return { title, ...priceRange, url };
 }
 
 function exportJSON(data) {
@@ -177,17 +177,17 @@ If we run the program now, it'll take longer to finish since it's making 24 more
 ```json title=products.json
 [
   {
-    "url": "https://warehouse-theme-metal.myshopify.com/products/jbl-flip-4-waterproof-portable-bluetooth-speaker",
     "title": "JBL Flip 4 Waterproof Portable Bluetooth Speaker",
     "minPrice": 7495,
     "price": 7495,
+    "url": "https://warehouse-theme-metal.myshopify.com/products/jbl-flip-4-waterproof-portable-bluetooth-speaker",
     "vendor": "JBL"
   },
   {
-    "url": "https://warehouse-theme-metal.myshopify.com/products/sony-xbr-65x950g-65-class-64-5-diag-bravia-4k-hdr-ultra-hd-tv",
     "title": "Sony XBR-950G BRAVIA 4K HDR Ultra HD TV",
     "minPrice": 139800,
     "price": null,
+    "url": "https://warehouse-theme-metal.myshopify.com/products/sony-xbr-65x950g-65-class-64-5-diag-bravia-4k-hdr-ultra-hd-tv",
     "vendor": "Sony"
   },
   ...
