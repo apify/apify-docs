@@ -9,46 +9,46 @@ workflows:
     '.github/workflows/algolia-reindex.yaml': []
     '.github/workflows/bump-openapi-version.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'apify/actions@v1.17.0'
+        - 'apify/actions@v1.18.0'
     '.github/workflows/check-actions-lock.yaml':
         - 'actions/checkout@v7.0.1'
         - 'github/gh-actions-lock@verify/v0.5.1'
     '.github/workflows/check-pr-title.yaml':
-        - 'apify/actions@v1.17.0'
+        - 'apify/actions@v1.18.0'
     '.github/workflows/deploy-nginx.yml':
-        - 'apify/actions@v1.17.0'
+        - 'apify/actions@v1.18.0'
     '.github/workflows/docs-ui-tests.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
         - 'actions/upload-artifact@v7.0.2'
-        - 'apify/actions@v1.17.0'
+        - 'apify/actions@v1.18.0'
     '.github/workflows/docs.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/configure-pages@v6.0.0'
         - 'actions/deploy-pages@v5.0.1'
         - 'actions/setup-node@v7.2.0'
         - 'actions/upload-pages-artifact@v5.0.1'
-        - 'apify/actions@v1.17.0'
+        - 'apify/actions@v1.18.0'
     '.github/workflows/lychee.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
-        - 'apify/actions@v1.17.0'
+        - 'apify/actions@v1.18.0'
         - 'lycheeverse/lychee-action@v2.9.0'
     '.github/workflows/openapi-ci.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/download-artifact@v8.0.2'
         - 'actions/setup-node@v7.2.0'
         - 'actions/upload-artifact@v7.0.2'
-        - 'apify/actions@v1.17.0'
+        - 'apify/actions@v1.18.0'
     '.github/workflows/openapi-spec-review.yaml': []
     '.github/workflows/pr-previews-trigger.yaml':
-        - 'apify/actions@v1.17.0'
+        - 'apify/actions@v1.18.0'
     '.github/workflows/pr-previews.yaml':
         - 'actions/upload-artifact@v7.0.2'
     '.github/workflows/publish-to-npm.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
-        - 'apify/actions@v1.17.0'
+        - 'apify/actions@v1.18.0'
         - 'tj-actions/changed-files@v47.0.6'
     '.github/workflows/request-tw-review.yaml': []
     '.github/workflows/spell-check.yaml':
@@ -60,12 +60,12 @@ workflows:
     '.github/workflows/test-academy.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
-        - 'apify/actions@v1.17.0'
+        - 'apify/actions@v1.18.0'
         - 'astral-sh/setup-uv@v9.0.0'
     '.github/workflows/test.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
-        - 'apify/actions@v1.17.0'
+        - 'apify/actions@v1.18.0'
         - 'tj-actions/changed-files@v47.0.6'
     '.github/workflows/vale.yaml':
         - 'actions/checkout@v7.0.1'
@@ -134,9 +134,9 @@ dependencies:
         commit: 'sha1-48f256284bd46cdaab1048c3721360e808335d50'
         owner_id: 4038316
         repo_id: 220418983
-    'apify/actions@v1.17.0':
-        ref: 'v1.17.0'
-        commit: 'sha1-0059be7a60b9e5ca3d2745e7cb21edfc030d7f3b'
+    'apify/actions@v1.18.0':
+        ref: 'v1.18.0'
+        commit: 'sha1-3192e818574a9ae8fda096a986d44f22da78a17b'
         owner_id: 24586296
         repo_id: 1238646352
         uses:
