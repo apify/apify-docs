@@ -252,10 +252,10 @@ You nailed it!
 
 Pagination is a term that represents "going to the next page of results". You may have noticed that we did not
 actually scrape all the Actors, just the first page of results. That's because to load the rest of the Actors,
-one needs to click the **Show more** button at the very bottom of the list. This is pagination.
+one needs to click the **Show more** button at the very bottom of the list. This is a typical form of JavaScript
+pagination, sometimes called infinite scroll.
 
-This is a typical form of JavaScript pagination, sometimes called infinite scroll. Other pages may use links
-that take you to the next page. If you encounter those, make a glob pattern for those links and they will
+Other pages may use links that take you to the next page. If you encounter those, make a glob pattern for those links and they will
 be automatically enqueued to the request queue. Use a label to let the scraper know what kind of URL it's processing.
 
 If you paid close attention, you may now see a problem. How do we click a button in the page when we're working
