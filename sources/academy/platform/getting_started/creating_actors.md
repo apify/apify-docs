@@ -19,11 +19,11 @@ To choose the source of your new Actor, go to Apify Console > [Actors](https://c
 You have two options:
 
 - Create an Actor from existing source code by using Git providers or pushing the code from your local machine using Apify CLI.
-- Create an Actor from a template.
+- Create an Actor from a template, and keep its code in Apify Console or in a new Git repository.
 
 ## Create Actor from existing source code {#existing-source-code}
 
-If you already have your code hosted by a Git provider, you can use it to create an Actor by linking the repository. If you use GitHub, you can use the [GitHub integration](/integrations/github) to create an Actor from your public or private repository. You can also use GitLab, Bitbucket or other Git providers or external repositories. To see all available options, select **Import from Git**.
+If you already have your code hosted by a Git provider, you can use it to create an Actor by linking the repository. If you use GitHub, you can use the [GitHub integration](/integrations/github) to create an Actor from your public or private repository. You can also use GitLab, Bitbucket, or other Git providers or external repositories. To see all available options, select **Connect Git**.
 
 You can also push your existing code from your local machine using [Apify CLI](/cli). This option is useful when you develop your code locally and then you want to push it to Apify Console to run the code as an Actor in the cloud. For details, see [Quick start](/cli/docs/quick-start) in the Apify CLI docs.
 
@@ -49,6 +49,12 @@ The Web IDE is a great tool for developing your Actor directly in Apify Console 
 
 ![Web IDE](./images/create-actor-web-ide.png)
 
+### Host template code in a Git repository {#git-repository}
+
+Instead of keeping the code in Apify Console, you can have Apify create a Git repository from the template. Select **Develop new**, then **Get started**, and choose the project type, language, and template. Console then asks **Where do you want to host your code?** Select **GitHub**, **GitLab**, or **Bitbucket**, and follow the prompts to authorize Apify to access your account. Then choose the account that owns the new repository, enter its name, and select **Create Actor**.
+
+Apify creates a private repository with the template code and links the Actor to it. Every push to the repository rebuilds the Actor, so you can develop in your own editor and deploy with `git push`. For details, see [Create a repository from a template](/integrations/github#create-a-repository-from-a-template).
+
 ### Use templates locally {#local}
 
 If you want to use the template locally, you can again use our [Apify CLI](/cli) to download the template to your local machine.
@@ -61,7 +67,7 @@ Creating an Actor from a template locally is a great option if you want to devel
 
 When you click on the **Use locally** button, you'll be presented with instructions on how to create an Actor from this template in your local environment.
 
-With the Apify CLI installed, you can run the following commands in your terminal:
+With the Apify CLI installed, you can run the following commands in your terminal. When `apify create` asks how to set up the source code, select **Local only** to keep the code on your machine, or one of the **Host on** options to have Apify create a Git repository for it, as in the Console step described above:
 
 ```shell
 apify create my-actor -t getting_started_node
