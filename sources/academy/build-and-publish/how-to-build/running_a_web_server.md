@@ -153,6 +153,7 @@ app.listen(APIFY_CONTAINER_PORT, () => {
 
 ```js
 import { Actor } from 'apify';
+import { launchPuppeteer } from 'crawlee';
 import express from 'express';
 
 await Actor.init();
@@ -207,7 +208,7 @@ app.post('/add-url', async (req, res) => {
     console.log(`Got new URL: ${url}`);
 
     // Start chrome browser and open new page ...
-    const browser = await Actor.launchPuppeteer();
+    const browser = await launchPuppeteer();
     const page = await browser.newPage();
 
     // ... go to our URL and grab a screenshot ...

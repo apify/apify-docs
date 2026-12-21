@@ -705,27 +705,32 @@ you can use jQuery with Puppeteer Scraper too.
 
 ### Injecting jQuery
 
-To be able to use jQuery, we first need to introduce it to the browser. The [`Apify.utils.puppeteer.injectJQuery`](https://sdk.apify.com/docs/api/puppeteer#puppeteerinjectjquerypage) function will help us with the task.
+To be able to use jQuery, we first need to introduce it to the browser. The [`injectJQuery()`](https://crawlee.dev/js/api/puppeteer-crawler/interface/PuppeteerCrawlingContext#injectJQuery) function of the crawling context will help us with the task.
 
-> Friendly warning: Injecting jQuery into a page may break the page itself, if it expects a specific version
+:::caution Injecting jQuery can break the page
+
+Injecting jQuery into a page may break the page itself, if it expects a specific version
 of jQuery to be available and you override it with an incompatible one. Be careful.
 
+:::
+
 You can either call this function directly in your `pageFunction`, or you can set up jQuery injection in the
-**Pre goto function** in the **Input and options** section.
+**Post-navigation hooks** in the **Input and options** section.
 
 ```js
 async function pageFunction(context) {
-    const { Apify, page } = context;
-    await Apify.utils.puppeteer.injectJQuery(page);
+    await context.injectJQuery();
 
     // your code ...
 }
 ```
 
 ```js
-async function preGotoFunction({ page, Apify }) {
-    await Apify.utils.puppeteer.injectJQuery(page);
-}
+[
+    async (crawlingContext) => {
+        await crawlingContext.injectJQuery();
+    },
+]
 ```
 
 The implementations are almost equal in effect. That means that in some cases, you may see performance differences,
@@ -766,11 +771,11 @@ async function pageFunction(context) {
             log,
             skipLinks,
             page,
-            Apify,
+            injectJQuery,
         } = contextInner;
 
         // Inject jQuery
-        await Apify.utils.puppeteer.injectJQuery(page);
+        await injectJQuery();
 
         const { url } = request;
         log.info(`Scraping ${url}`);

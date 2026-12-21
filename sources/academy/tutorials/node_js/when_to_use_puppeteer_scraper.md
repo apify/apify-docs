@@ -45,12 +45,14 @@ The `context.page.evaluate()` call executes the provided function in the browser
 
 _See the_ `page.evaluate()` _[documentation](https://pptr.dev/#?product=Puppeteer&show=api-pageevaluatepagefunction-args) for info on how to pass variables from Node.js to browser._
 
-With the help of the Apify SDK, we can even inject jQuery into the browser. You can use the `Pre goto function` input option to manipulate the page's environment before it loads.
+With the help of Crawlee, we can even inject jQuery into the browser. You can use the **Post-navigation hooks** input option to manipulate the page's environment after it loads.
 
 ```js
-async function preGotoFunction({ request, page, Apify }) {
-    await Apify.utils.puppeteer.injectJQuery(page);
-}
+[
+    async (crawlingContext) => {
+        await crawlingContext.injectJQuery();
+    },
+]
 ```
 
 This will make jQuery available in all pages. You can then use it in `context.page.evaluate()` calls:
@@ -110,7 +112,7 @@ context.page.on('request', (req) => console.log(req.url()));
 
 This can be useful in many ways, such as blocking unwanted assets or scripts from being downloaded, modifying request methods or faking responses, etc.
 
-_Explaining how to do interception properly is out of scope of this article. See [Puppeteer docs](https://pptr.dev/#?product=Puppeteer&show=api-pagesetrequestinterceptionvalue) and the [Apify SDK helper](/sdk/js/docs/api/puppeteer#puppeteeraddinterceptrequesthandler-promise) for request interception._
+_Explaining how to do interception properly is out of scope of this article. See [Puppeteer docs](https://pptr.dev/#?product=Puppeteer&show=api-pagesetrequestinterceptionvalue) and the [Crawlee helper](https://crawlee.dev/js/api/puppeteer-crawler/namespace/puppeteerUtils#addInterceptRequestHandler) for request interception._
 
 ## Enqueueing JavaScript links
 
@@ -152,19 +154,19 @@ $('li a span.pagination-next').click();
 await page.click('li a span.pagination-next');
 ```
 
-## Using Apify SDK
+## Using Crawlee and the Apify SDK
 
-[Apify SDK](/sdk/js/) is the library we used to build all of our scrapers. For power users, it is the best tool out there to scrape using JavaScript. If you're not yet ready to start writing your own Actors using SDK, Puppeteer Scraper enables you to use its features without having to worry about building your own Actors.
+[Crawlee](https://crawlee.dev/js) and the [Apify SDK](/sdk/js/) are the libraries we used to build all of our scrapers. For power users, they're the best tools out there to scrape using JavaScript. If you're not yet ready to start writing your own Actors, Puppeteer Scraper enables you to use their features without having to worry about building your own Actors. The `context` of your page function includes the Crawlee crawling context, and `context.Actor` is the `Actor` class of the Apify SDK.
 
 The possibilities are endless, but to show you some examples:
 
-- Check out the [Apify.utils.puppeteer.infiniteScroll()](/sdk/js/docs/api/puppeteer#puppeteer.infiniteScroll) function that enables scraping pages with infinite scroll in one line of code.
+- Check out the [`context.infiniteScroll()`](https://crawlee.dev/js/api/puppeteer-crawler/interface/PuppeteerCrawlingContext#infiniteScroll) function that enables scraping pages with infinite scroll in one line of code.
 
-- [Apify.utils.puppeteer.blockRequests()](/sdk/js/docs/api/puppeteer#puppeteer.blockRequests) allows you to block network requests based on URL patterns.
+- [`context.blockRequests()`](https://crawlee.dev/js/api/puppeteer-crawler/interface/PuppeteerCrawlingContext#blockRequests) allows you to block network requests based on URL patterns.
 
-- [Apify.openDataset()](/sdk/js/docs/api/apify#module_Apify.openDataset) lets you work with any dataset under your account.
+- [`context.Actor.openDataset()`](/sdk/js/reference/class/Actor#openDataset) lets you work with any dataset under your account.
 
-- Make HTTP requests with `Apify.utils.requestAsBrowser()` to fetch external resources.
+- Make HTTP requests with [`context.sendRequest()`](https://crawlee.dev/js/api/puppeteer-crawler/interface/PuppeteerCrawlingContext#sendRequest) to fetch external resources.
 
 And we're only scratching the surface here.
 
@@ -172,4 +174,4 @@ And we're only scratching the surface here.
 
 Many more techniques are available to Puppeteer Scraper that are either too complicated to replicate in Web Scraper or downright impossible to do. Web Scraper is a great tool for basic scraping, because it goes right to the point and uses in-browser JavaScript which is well-known to millions of people, even non-developers.
 
-Once you start hitting some roadblocks, you may find that Puppeteer Scraper is just what you need to overcome them. And if Puppeteer Scraper still doesn't cut it, there's still Apify SDK to rule them all. We hope you found this tutorial helpful and happy scraping.
+Once you start hitting some roadblocks, you may find that Puppeteer Scraper is just what you need to overcome them. And if Puppeteer Scraper still doesn't cut it, there's still Crawlee and the Apify SDK to rule them all. We hope you found this tutorial helpful and happy scraping.
