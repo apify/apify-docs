@@ -17,7 +17,7 @@ Without an input schema, the users of our Actor will have to provide the input i
 
 :::
 
-## Schema title & description {#title-and-description}
+## Schema title & description
 
 Inside the `.actor` directory at the root of our project, we'll create `INPUT_SCHEMA.json` and start writing the first part of the schema.
 
@@ -38,7 +38,7 @@ Create a `.actor` directory at the root of your project. It holds your Actor's c
 
 The **title** and **description** describe what the input schema is for, and a bit about what the Actor itself does.
 
-## Properties {#properties}
+## Properties
 
 In order to define all of the properties our Actor is expecting, we must include them within an object with a key of **properties**.
 
@@ -59,7 +59,7 @@ In order to define all of the properties our Actor is expecting, we must include
 
 Each property's key corresponds to the name we're expecting within our code, while the **title** and **description** are what the user will see when configuring input on the platform.
 
-## Property types & editor types {#property-types}
+## Property types & editor types
 
 Within our new **numbers** property, there are two more fields we must specify. First, we must let the platform know that we're expecting an array of numbers with the **type** field. Then, we should also instruct Apify on which UI component to render for this input property. In our case, we have an array of numbers, which means we should use the **json** editor type that we discovered in the ["array" section](/actors/development/actor-definition/input-schema/specification/v1/array) of the input schema documentation. We could also use **stringList**, but then we'd have to parse out the numbers from the strings.
 
@@ -80,7 +80,7 @@ Within our new **numbers** property, there are two more fields we must specify. 
 }
 ```
 
-## Required fields {#required-fields}
+## Required fields
 
 The great thing about building an input schema is that it will automatically validate your inputs based on their type, maximum value, minimum value, etc. Sometimes, you want to ensure that the user will always provide input for certain fields, as they are crucial to the Actor's run. This can be done by using the **required** field and passing in the names of the fields you'd like to require.
 
@@ -104,7 +104,26 @@ The great thing about building an input schema is that it will automatically val
 
 For our case, we've made the **numbers** field required, as it is crucial to our Actor's run.
 
-## Final thoughts {#final-thoughts}
+## Reference the schema from `actor.json`
+
+The `actor.json` file holds your Actor's main configuration, such as its name and version. To tell the platform which file holds the input schema, create `actor.json` in the `.actor` directory and set its `input` field to the schema's path. The path is relative to the `.actor` directory:
+
+```json title=".actor/actor.json"
+{
+    "actorSpecification": 1,
+    "name": "adding-actor",
+    "version": "1.0",
+    "input": "./INPUT_SCHEMA.json"
+}
+```
+
+:::caution Don't rely on the file name
+
+If `actor.json` has no `input` field, the platform falls back to looking for a file named `INPUT_SCHEMA.json`. This fallback is deprecated and might be removed, so always set `input`. See the [input schema specification](/actors/development/actor-definition/input-schema/specification/v1) for details.
+
+:::
+
+## Final thoughts
 
 Here is what the input schema we wrote will render on the platform:
 
@@ -114,6 +133,6 @@ Later on, we'll be building more complex input schemas, as well as discussing ho
 
 It's not expected to memorize all of the fields that properties can take or the different editor types available, which is why it's always good to reference the [input schema documentation](/actors/development/actor-definition/input-schema) when writing a schema.
 
-## Next up {#next}
+## Next up
 
 In the [next lesson](./output_schema.md), we'll learn how to generate an appealing Overview table to display our Actor's results in real time, so users can get immediate feedback about the data being extracted.
