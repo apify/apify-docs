@@ -1,5 +1,5 @@
 ---
-title: Managing source
+title: "Solution: Managing source code"
 description: View in-depth answers for all three of the quiz questions that were provided in the corresponding lesson about managing source code.
 sidebar_position: 2
 sidebar_label: II - Managing source

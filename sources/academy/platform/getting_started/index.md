@@ -1,5 +1,6 @@
 ---
-title: Getting started
+title: Getting started with the Apify platform
+sidebar_label: Getting started
 description: Get started with the Apify platform by creating an account and learning about Apify Console, which is where all Apify Actors are born!
 sidebar_position: 2
 category: apify platform
@@ -13,7 +14,7 @@ slug: /getting-started
 Your gateway to the Apify platform is your Apify account. The great thing about creating an account is that we support integration with both Google and GitHub, which takes only about 30 seconds!
 
 1. Create your account on the [sign up](https://console.apify.com/sign-up?asrc=developers_portal) page.
-2. Check your email, you should have a verification email with a link. Click it!
+2. Check your email, you should have a verification email with a link. Open the link and sign in if Apify Console asks you to.
 3. Done! 👍
 
 ## Getting to know the platform

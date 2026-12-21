@@ -1,5 +1,6 @@
 ---
-title: Generating fingerprints
+title: Generating browser fingerprints
+sidebar_label: Generating fingerprints
 description: Learn how to use two super handy npm libraries to generate fingerprints and inject them into a Playwright or Puppeteer page.
 sidebar_position: 3
 slug: /anti-scraping/mitigation/generating-fingerprints

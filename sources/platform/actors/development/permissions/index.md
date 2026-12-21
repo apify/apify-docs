@@ -1,5 +1,5 @@
 ---
-title: Actor permissions
+title: Declare Actor permissions
 sidebar_label: Permissions
 description: Learn how to declare and manage permissions for your Actor, what access levels mean, and how to build secure, trusted Actors for Apify users.
 sidebar_position: 7.5
@@ -23,7 +23,7 @@ When a user runs an Actor, it receives an Apify API token. This token is injecte
 
 Actors with **Full permissions** receive a token that grants complete access to the user's Apify account via the Apify API.
 
-Actors with **Limited permissions** receive [a restricted scoped token](../../../integrations/programming/api.md#limited-permissions). This token only allows the Actor to perform a specific set of actions, which covers the vast majority of common use cases.
+Actors with **Limited permissions** receive [a restricted scoped token](../../../account/settings/api-tokens/limited-permissions.md). This token only allows the Actor to perform a specific set of actions, which covers the vast majority of common use cases.
 
 A limited-permission Actor can:
 

@@ -11,7 +11,7 @@ slug: /api/run-actor-and-retrieve-data-via-api
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-The most popular way of [integrating](https://help.apify.com/en/collections/1669769-integrations) the Apify platform with an external project/application is by programmatically running an [Actor](/actors) or [task](/actors/running/tasks), waiting for it to complete its run, then collecting its data and using it within the project. Follow this tutorial to have an idea on how to approach this, it isn't as complicated as it sounds!
+The most popular way of [integrating](/integrations/api) the Apify platform with an external project/application is by programmatically running an [Actor](/actors) or [task](/actors/running/tasks), waiting for it to complete its run, then collecting its data and using it within the project. Follow this tutorial to have an idea on how to approach this, it isn't as complicated as it sounds!
 
 > Remember to check out our [API documentation](/api/v2) with examples in different languages and a live API console. We also recommend testing the API with a desktop client like [Postman](https://www.postman.com/) or [Insomnia](https://insomnia.rest).
 
@@ -33,7 +33,7 @@ To run, or **call**, an Actor/task, you will need a few things:
 
 - The name or ID of the Actor/task. The name looks like `username~actorName` or `username~taskName`. The ID can be retrieved on the **Settings** page of the Actor/task.
 
-- Your [API token](/integrations/api#create-api-token), which you can create on the **API & Integrations** page in [Apify Console](https://console.apify.com/settings/integrations). Apify Console shows the token only once, so copy it right away. Don't share it with anyone.
+- Your [API token](/account/api-tokens#create-api-token), which you can create on the **API & Integrations** page in [Apify Console](https://console.apify.com/settings/integrations). Apify Console shows the token only once, so copy it right away. Don't share it with anyone.
 
 - Possibly an input, which is passed in JSON format as the request's **body**.
 

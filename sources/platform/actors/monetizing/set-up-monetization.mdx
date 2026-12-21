@@ -18,16 +18,16 @@ To set up monetization for your Actor, first complete your billing and payment d
 1. Go to the **Publishing** tab.
 1. In **Monetization** section, select **Set up monetization**.
 
-The monetization setup consists of three steps:
+The monetization setup consists of five steps:
 
-1. In the **Actor pricing** step, you can:
-    - Modify or delete the [`apify-actor-start`](/actors/monetize/pay-per-event#synthetic-start-event) event.
-    - Modify or delete the [`apify-default-dataset-item`](/actors/monetize/pay-per-event#synthetic-default-dataset-item-event) event.
-    - Define [custom events](/actors/monetize/pay-per-event#actor-events) and their prices.
+1. In the **Pricing** step, choose whether to apply [Store pricing discounts](/actors/monetize/pricing-and-costs#discount-tiers) or use a flat fee for everyone.
+1. In the **Primary event** step, select the event that best represents the main value of your Actor. Use the [`apify-default-dataset-item`](/actors/monetize/pay-per-event#synthetic-default-dataset-item-event) or your own custom event.
+1. In the **Default events** step, modify or delete [synthetic events](/actors/monetize/pay-per-event#synthetic-events).
+1. In the **Additional events** step, define [custom events](/actors/monetize/pay-per-event#actor-events) and their prices.
+1. In the **Summary** step, verify the final pricing for your Actor. Optionally, expand the **Advanced options** to:
     - [Transfer the platform usage costs on to users](/actors/monetize/pay-per-event#platform-usage-costs).
     - Set the minimal cost that users can choose as max cost per run.
-1. In the **Primary event** step, select the event that best represents the main value of your Actor. By default, the dataset event or the only existing event is used.
-1. In the **Review** step, verify the final pricing for your Actor before confirming.
+1. Select **Finish monetization setup**.
 
 ![Publishing tab in Apify Console](./images/monetization.svg)
 

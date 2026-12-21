@@ -1,6 +1,6 @@
 ---
 title: Publish your Actor
-description: Publish your Actor on Apify Store, where anyone can discover and use it. Learn about the publishing requirements and choose whether to share its source code.
+description: Make your Actor public so anyone can run it. Learn the requirements and how to publish in Apify Console, then choose whether to share your source code.
 slug: /actors/publishing/publish
 sidebar_position: 1
 ---
@@ -11,7 +11,7 @@ To appear in Apify Store search and recommendations, your Actor must also meet t
 
 ## Before you start
 
-To publish an Actor on Apify Store, you must first:
+To make your Actor public, you must first:
 
 - Accept the [Store Publishing Terms and Conditions](/legal/store-publishing-terms-and-conditions).
 - Build and run your Actor at least once.
@@ -20,9 +20,20 @@ To publish an Actor on Apify Store, you must first:
 
 If your Actor requires [full permissions](/actors/development/permissions), or you want to publish more than 10 Actors, you must also [verify your identity](/actors/monetize/monthly-payouts#verify-your-identity).
 
+### Publishing limits
+
+Apify limits how many Actors you can publish over two rolling periods:
+
+- Daily: up to five Actors in any 24 hours.
+- Monthly: up to five Actors in any 30 days, plus one more for each of your public Actors that had some paid usage.
+
+Each time you publish an Actor, it counts toward the limits. Updating an Actor that's already public doesn't count. Unpublishing or deleting an Actor frees its slot.
+
+You can check how many Actors you've published and when the next slot opens in the **Publishing limits** section of your Actor's **Publishing** tab in Apify Console. Once you reach a limit, you can publish again when a slot frees up.
+
 ## Make your Actor public
 
-To make your Actor available on Apify Store:
+To publish your Actor:
 
 1. Log in to [Apify Console](https://console.apify.com).
 1. In the left-side panel, go to **Development** > **My Actors**.
@@ -34,8 +45,10 @@ Complete all required fields in the following sections:
 1. In the **Display information** section, add an Actor logo and [description](/academy/build-and-publish/apify-store/actor-description).
 1. In the **Monetization** section, [set up monetization](/actors/monetize) for your Actor.
 1. In the **Sample output** section, add a sample output for your Actor. If the [input schema](/actors/development/actor-definition/input-schema) already includes the sample output, it's added automatically.
-1. In the **Output schema** section, define the [output schema](/actors/development/actor-definition/output-schema) of your Actor. Optionally, define also the following schemas:
-    - [Dataset schema](/storage/dataset-schema)
+1. In the **Output schema** section, define the [output schema](/actors/development/actor-definition/output-schema) of your Actor. If your Actor stores results in a dataset, also define [dataset schema `fields`](/storage/dataset-schema#fields) so AI agents can see what your Actor returns.
+
+    Optionally, also define the following schemas:
+
     - [Key-value store schema](/storage/key-value-store-schema)
     - [Live-view web server OpenAPI schema](/actors/development/actor-definition/web-server-schema)
 1. In **Actor permissions**, define the [permission level](/actors/development/permissions) that your Actor requires.

@@ -1,5 +1,5 @@
 ---
-title: Actor permissions
+title: Actor permissions for running Actors
 sidebar_label: Permissions
 description: "Learn how Actor permissions work for running and building Actors: available permission levels, requesting and granting permissions, and security best practices."
 sidebar_position: 5
@@ -26,6 +26,8 @@ There are two permission levels:
 This model protects your data and strengthens platform security by showing what level of access each Actor requires.
 
 Actors that need full permissions clearly indicate this in their detail page and will require your **explicit approval** before running for the first time. Whenever possible, choose Actors that use limited permissions. They are safer, easier to trust, and sufficient for most workflows.
+
+You can also restrict what any Actor can access, including full-permission Actors, by starting the run with a scoped token. See [Run Actors with restricted access](/actors/running/restricted-access).
 
 ## How Actor permissions work
 

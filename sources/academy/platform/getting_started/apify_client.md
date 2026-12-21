@@ -1,5 +1,6 @@
 ---
-title: Apify client
+title: Using the Apify API client
+sidebar_label: Apify client
 description: Interact with the Apify API in your code by using the apify-client package, which is available for both JavaScript and Python.
 sidebar_position: 5
 slug: /getting-started/apify-client
@@ -62,7 +63,7 @@ from apify_client import ApifyClient
 
 In the last lesson, we ran the **adding-actor** and retrieved its dataset items. That's exactly what we're going to do now; however, by using the Apify client instead.
 
-Before we can use the client, we must create a new instance of the `ApifyClient` class and pass it our API token. If you don't have a token stored, [create one](/integrations/api#create-api-token) on the [**API & Integrations** page](https://console.apify.com/settings/integrations?asrc=developers_portal) in Apify Console and copy it.
+Before we can use the client, we must create a new instance of the `ApifyClient` class and pass it our API token. If you don't have a token stored, [create one](/account/api-tokens#create-api-token) on the [**API & Integrations** page](https://console.apify.com/settings/integrations?asrc=developers_portal) in Apify Console and copy it.
 
 <Tabs groupId="main">
 <TabItem value="Node.js" label="Node.js">

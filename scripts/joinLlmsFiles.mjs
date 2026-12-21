@@ -59,9 +59,6 @@ const LLMS_INDEX_EXCLUDE_PATTERNS = [
     '/api/v2/webhook-*',
     '/api/v2/webhooks-get',
     '/api/v2/webhooks-post',
-    // Academy: drop legacy JS course
-    '/academy/scraping-basics-javascript/legacy',
-    '/academy/scraping-basics-javascript/legacy/**',
     // Academy: drop individual Node.js tutorials (keep index)
     '/academy/node-js/*',
     // Academy: drop individual Python tutorials (keep index)

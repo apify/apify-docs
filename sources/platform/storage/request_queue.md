@@ -15,7 +15,7 @@ A request queue supports breadth-first and depth-first crawling and custom data 
 
 :::info Retention period
 
-Named request queues are retained indefinitely. Unnamed request queues expire after 7 days unless otherwise specified. [Learn more](/storage#data-retention)
+Named request queues are retained indefinitely. Unnamed request queues are deleted when your plan's retention period ends. [Learn more](/storage#data-retention)
 
 :::
 
@@ -44,7 +44,7 @@ To view a queue's [API endpoints](/api/v2/storage-request-queues), select **API*
 
 The [Apify API](/api/v2/storage-request-queues) gives you programmatic access to your request queues using [HTTP requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods).
 
-If you are accessing your request queues using the `username~store-name` [store ID format](./index.md), you will need to use your secret API token. You can find your user ID and [create an API token](/integrations/api#create-api-token) on the [API & Integrations](https://console.apify.com/settings/integrations) page of your Apify account.
+If you are accessing your request queues using the `username~store-name` [store ID format](./index.md), you will need to use your secret API token. You can find your user ID and [create an API token](/account/api-tokens#create-api-token) on the [API & Integrations](https://console.apify.com/settings/integrations) page of your Apify account.
 
 :::tip Pass tokens in the Authorization header
 
@@ -143,7 +143,7 @@ my_queue_client = apify_client.request_queue('jane-doe/my-request-queue')
 
 You can then use that variable to [access the request queue's items and manage it](/api/client/python/reference/class/RequestQueueClient).
 
-Check out the [Python API client documentation](/api/client/python/reference/class/RequestQueueClient) for [help with setup](/api/client/python/docs/overview/introduction) and more details.
+Check out the [Python API client documentation](/api/client/python/reference/class/RequestQueueClient) for [help with setup](/api/client/python/docs/introduction/quick-start) and more details.
 
 ### Apify SDKs
 
@@ -409,7 +409,7 @@ Request queue includes a locking mechanism to avoid concurrent processing of one
 You can lock a request so that no other clients receive it when they fetch the queue head, with an expiration period on the lock so that requests which fail processing are eventually unlocked and retried.
 
 Crawlee supports request locking with minimal setup. By default, requests are locked for the same duration as the timeout for processing requests in the crawler ([`requestHandlerTimeoutSecs`](https://crawlee.dev/api/next/basic-crawler/interface/BasicCrawlerOptions#requestHandlerTimeoutSecs)).
-If the Actor processing the request fails, the lock expires, and the request is processed again eventually. For more details, refer to the [Crawlee documentation](https://crawlee.dev/docs/next/experiments/experiments-request-locking).
+If the Actor processing the request fails, the lock expires, and the request is processed again eventually. For more details, refer to the [Crawlee documentation](https://crawlee.dev/js/docs/3.18/experiments/experiments-request-locking).
 
 In the following example, we demonstrate how you can use locking mechanisms to avoid concurrent processing of the same request across multiple Actor runs.
 

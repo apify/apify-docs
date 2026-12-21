@@ -1,5 +1,5 @@
 ---
-title: Rotating proxies/sessions
+title: "Solution: Rotating proxies and sessions"
 description: Learn firsthand how to rotate proxies and sessions in order to avoid the majority of the most common anti-scraping protections.
 sidebar_position: 6
 sidebar_label: VI - Rotating proxies/sessions

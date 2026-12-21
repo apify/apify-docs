@@ -1,5 +1,6 @@
 ---
-title: Webinars
+title: Promote your Actor with webinars
+sidebar_label: Webinars
 description: Webinars and live streams are powerful tools to showcase your Actor’s features. Learn how to plan, host, and maximize the impact of your webinar.
 sidebar_position: 7
 category: build-and-publish

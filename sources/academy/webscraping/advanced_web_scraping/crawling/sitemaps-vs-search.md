@@ -1,5 +1,6 @@
 ---
-title: Sitemaps vs search
+title: Crawling with sitemaps vs search
+sidebar_label: Sitemaps vs search
 description: Learn how to extract all of a website's listings even if they limit the number of results pages.
 sidebar_position: 1
 slug: /advanced-web-scraping/crawling/sitemaps-vs-search
