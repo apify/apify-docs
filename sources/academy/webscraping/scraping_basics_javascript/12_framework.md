@@ -46,7 +46,7 @@ import { CheerioCrawler } from 'crawlee';
 const crawler = new CheerioCrawler();
 
 crawler.router.addDefaultHandler(async ({ $, log }) => {
-  const title = $('title').text().trim();
+  const title = $('head title').text().trim();
   log.info(title);
 });
 
@@ -58,7 +58,7 @@ In the code, we do the following:
 1. Import the necessary module.
 1. Create a crawler object, which manages the scraping process. In this case, it's a `CheerioCrawler`, which requests HTML from websites and parses it with Cheerio. Other crawlers, such as `PlaywrightCrawler`, would be suitable if we wanted to scrape by automating a real browser.
 1. Define an asynchronous function as a default request handler. It receives a context object with Cheerio's `$` instance and a logger.
-1. Extract the page title and log it.
+1. Extract the page title and log it. The page also has `<title>` elements inside its SVG icons, so we select only the one in `<head>`.
 1. Run the crawler on a product listing URL and await its completion.
 
 Let's see what it does when we run it:
@@ -68,7 +68,7 @@ $ node index.js
 INFO  CheerioCrawler: Starting the crawler.
 INFO  CheerioCrawler: Sales
 INFO  CheerioCrawler: All requests from the queue have been processed, the crawler will shut down.
-INFO  CheerioCrawler: Final request statistics: {"requestsFinished":1,"requestsFailed":0,"retryHistogram":[1],"requestAvgFailedDurationMillis":null,"requestAvgFinishedDurationMillis":388,"requestsFinishedPerMinute":131,"requestsFailedPerMinute":0,"requestTotalDurationMillis":388,"requestsTotal":1,"crawlerRuntimeMillis":458}
+INFO  CheerioCrawler: Final request statistics: {"requestsSucceeded":1,"requestsFailed":0,"retryHistogram":[1],"requestAvgFailedDurationMillis":null,"requestAvgSucceededDurationMillis":331,"requestsSucceededPerMinute":67,"requestsFailedPerMinute":0,"requestTotalDurationMillis":331,"requestsTotal":1,"crawlerRuntimeMillis":900}
 INFO  CheerioCrawler: Finished! Total 1 requests: 1 succeeded, 0 failed. {"terminal":true}
 ```
 

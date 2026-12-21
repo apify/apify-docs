@@ -167,8 +167,7 @@ Next, we'll change to the `warehouse-watchdog` directory in our terminal and ver
 ```text
 $ apify run
 Run: /Users/course/Projects/warehouse-watchdog/.venv/bin/python3 -m src
-[apify] INFO  Initializing Actor...
-[apify] INFO  System info ({"apify_sdk_version": "0.0.0", "apify_client_version": "0.0.0", "crawlee_version": "0.0.0", "python_version": "0.0.0", "os": "xyz"})
+[apify] INFO  Initializing Actor ({"apify_sdk_version": "0.0.0", "apify_client_version": "0.0.0", "crawlee_version": "0.0.0", "python_version": "0.0.0", "os": "xyz", "is_running_in_ipython": false})
 [BeautifulSoupCrawler] INFO  Current request statistics:
 ┌───────────────────────────────┬──────────┐
 │ requests_finished             │ 0        │
@@ -354,8 +353,7 @@ To verify everything works, we'll run the scraper locally. We'll use the `apify 
 $ apify run --purge
 Info: All default local stores were purged.
 Run: /Users/course/Projects/warehouse-watchdog/.venv/bin/python3 -m src
-[apify] INFO  Initializing Actor...
-[apify] INFO  System info ({"apify_sdk_version": "0.0.0", "apify_client_version": "0.0.0", "crawlee_version": "0.0.0", "python_version": "0.0.0", "os": "xyz"})
+[apify] INFO  Initializing Actor ({"apify_sdk_version": "0.0.0", "apify_client_version": "0.0.0", "crawlee_version": "0.0.0", "python_version": "0.0.0", "os": "xyz", "is_running_in_ipython": false})
 [BeautifulSoupCrawler] INFO  Using proxy: no
 [BeautifulSoupCrawler] INFO  Current request statistics:
 ┌───────────────────────────────┬──────────┐
