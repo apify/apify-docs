@@ -714,7 +714,7 @@ If the page expects a specific jQuery version, injecting an incompatible one can
 :::
 
 You can either call this function directly in your `pageFunction`, or you can set up jQuery injection in the
-**Post-navigation hooks** in the **Input and options** section.
+**Post-navigation hooks** field, under **Advanced configuration** on the **Input and options** tab.
 
 ```js
 async function pageFunction(context) {
