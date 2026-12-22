@@ -1,20 +1,126 @@
 ---
 title: Slack integration
-description: Learn how to integrate your Apify Actors with Slack, from installation through setting up notifications and running Actors directly from Slack.
+description: Ask Apify AI to find and run Actors from Slack direct messages and channels, approve runs in the thread, and get notified when your Actor runs finish.
 sidebar_label: Slack
 slug: /integrations/slack
 ---
 
-Run Apify Actors, get notified about run status, and receive scraped results straight in [Slack](https://slack.com/) - without leaving the app or opening a browser.
+The Apify app for [Slack](https://slack.com/) brings Apify AI and Actor run notifications to your workspace:
 
-## Get started
+- Ask Apify AI in a direct message or a channel. It finds the right [Actor](/actors), runs it with your approval, and replies in the thread with the results.
+- Get a message in a channel when an Actor or task run starts, succeeds, or fails.
 
-To use the Apify integration for Slack, you need:
+:::caution Check the responses
+
+Apify AI can make mistakes. Check its responses before you rely on them.
+
+:::
+
+## Prerequisites
+
+To use the Apify app for Slack, you need:
 
 - An [Apify account](https://console.apify.com/).
-- A Slack account (and workspace).
+- A Slack account and a workspace where you can install apps, or a Slack admin who can approve the installation.
 
-## Step 1: Set up the integration for Slack
+## Install the app
+
+Install the app once per workspace:
+
+1. Open the [Apify app installation page](https://slack.apify.com/slack/install).
+1. Select your workspace and allow the requested permissions.
+1. In Slack, open the Apify app from the **Apps** section.
+
+If the app was already in your workspace before Apify AI became available, see [Update an existing installation](#update-an-existing-installation).
+
+## Sign in with Apify
+
+Apify AI works on behalf of an Apify account. Which account it uses depends on where you ask:
+
+| Where you ask  | Apify account it uses                                 | Who can connect it                                      |
+|----------------|-------------------------------------------------------|---------------------------------------------------------|
+| Direct message | Your own account                                      | You                                                     |
+| Channel        | The workspace account, shared by the whole workspace  | The person who installed the app, or a Slack admin      |
+
+To connect an account:
+
+1. In Slack, open the Apify app and go to its **Home** tab.
+1. Under **Your Apify account** or **Workspace Apify account**, click **Sign in with Apify**. You see the workspace account only if you can connect it.
+1. Confirm your identity in Slack. Then check the Slack user and workspace, and click **Continue**.
+1. On the Apify consent screen, select the personal or organization account to connect, and allow access.
+
+The **Home** tab then shows the name of the connected account.
+
+<!-- TODO screenshot 1: Home tab with the "Your Apify account" and "Workspace Apify account" cards and the "Sign in with Apify" buttons. File: ../images/slack-home-sign-in.webp -->
+
+To remove an account from Slack, click **Disconnect** in the **Home** tab. To also revoke the app's access to your Apify account, go to [**Settings > Integrations**](https://console.apify.com/settings/integrations) in Apify Console.
+
+## Ask Apify AI
+
+Describe the data you need or the job you want done. Apify AI replies in a thread, where you can ask follow-up questions.
+
+### Send a direct message
+
+Open the Apify app in Slack and send it a message with your request. For example:
+
+```prompt title="Find and run an Actor"
+Find an Actor that scrapes Google Maps and get 20 coffee shops in Prague with their ratings.
+```
+
+<!-- TODO screenshot 2: Direct message with a request and the approval prompt ("Allow once", "Allow for this thread", "Cancel"). File: ../images/slack-dm-approval.webp -->
+
+Apify AI also has a side panel in Slack, which needs a paid Slack plan.
+
+### Mention Apify in a channel
+
+To ask Apify AI in a channel:
+
+1. Invite the app to the channel by typing `/invite @Apify`.
+1. Mention `@Apify` in a message with your request.
+
+You can also mention `@Apify` in an existing thread. Apify AI reads the earlier messages in that thread for context, so you don't need to repeat them. In a long thread, it reads only the most recent ones.
+
+<!-- TODO screenshot 3: Channel message that mentions @Apify, with the reply in its thread. File: ../images/slack-channel-mention.webp -->
+
+### Approve Actor runs
+
+Apify AI asks for approval before it runs an Actor, and before some other actions, such as opening certain web pages. Choose one of these options:
+
+- **Allow once** approves only this request.
+- **Allow for this thread** approves the same Actor, or all pages on the same website, for the rest of the thread. Apify AI doesn't offer this option for every request.
+- **Cancel** declines the request.
+
+:::caution Billing in channels
+
+Approved runs are billed to the connected Apify account. In a channel, any workspace member in that channel can approve a run, and the run is billed to the workspace account.
+
+:::
+
+When the run finishes, Apify AI replies with the results in the same thread.
+
+<!-- TODO screenshot 4: Thread with the results of a finished Actor run. File: ../images/slack-thread-results.webp -->
+
+### Stop an answer
+
+To stop Apify AI while it's working, use Slack's stop button. Actor runs that the answer started and that are still in progress are aborted too.
+
+### Limitations
+
+Apify AI in Slack isn't available:
+
+- To guests
+- To people from other organizations
+- In channels shared with other organizations through Slack Connect
+
+The app also doesn't support organization-wide installation on Slack Enterprise plans. Install it in each workspace separately.
+
+## Set up Actor run notifications
+
+You can send a message to a Slack channel when an event happens in an Actor or task, for example when a run succeeds or fails.
+
+Notifications use a separate connection that you set up in Apify Console. Signing in from the Slack app doesn't replace it, even if you use the same Apify account and workspace.
+
+### Connect Slack in Apify Console
 
 You can find all integrations on an Actor's or task's **Integrations** tab. For example, you can try using [Google Shopping Scraper](https://console.apify.com/actors/aLTexEuCetoJNL9bL).
 
@@ -22,25 +128,30 @@ Find the integration for Slack, then click the **Configure** button. Log in with
 
 ![Apify Integrations tab listing available integration options with Configure buttons next to each](../images/integrations-tab.svg)
 
-Head back to your task to finish the setup. Select the events you want to receive notifications for (run created, run succeeded, run failed, and so on), your workspace, and the channel for the notifications. You can use an ad-hoc channel to test. In the **Message** field, preview the default notification or craft a custom one. See [Custom message format](#custom-message-format) for the template syntax and the full list of available variables.
+### Configure the notification
+
+Head back to your Actor or task to finish the setup:
+
+1. Select the events you want to receive notifications for, such as run created, run succeeded, or run failed.
+1. Select your workspace and the channel for the notifications. You can use an ad-hoc channel to test.
+1. In the **Message** field, preview the default notification or craft a custom one. See [Custom message format](#custom-message-format) for the template syntax and the full list of available variables.
+1. Click the **Save** button.
 
 ![Slack integration setup form with event type selection, workspace, channel, and Message template fields](../images/slack-integration-setup.png)
 
-Click the **Save** button.
+### Test the notification
 
-## Step 2: Give the Apify integration a trial run
+Click the **Start** button and head to the Slack channel you selected to see your first notification.
 
-Click the **Start** button and head to the Slack channel you selected to see your first Apify integration notifications.
+## Update an existing installation
 
-## Step 3: Start your run directly from Slack
+If your workspace installed the Apify app before Apify AI became available, the app needs new permissions. Ask a Slack admin to reinstall it from the [Apify app installation page](https://slack.apify.com/slack/install), then [sign in with Apify](#sign-in-with-apify).
 
-You can now run the same Actor or task directly from Slack by typing `/apify call [Actor or task ID]` into the Slack message box.
+Until then, Actor run notifications and the `/apify call` command keep working. The `/apify call` command is deprecated, so ask Apify AI to run Actors instead.
 
-![Slack message field showing the /apify call command with an Actor or task ID](../images/slack-apify-message.png)
+## Get help
 
-When an Actor doesn't require you to fill in any input fields, you can run it by typing `/apify call [Actor or task ID]`.
-
-You're all set! If you have questions or need help, reach out on the [Apify Discord channel](https://discord.com/invite/jyEM2PRvMU).
+Type `/apify help` in Slack to see what the app can do in your workspace. If you have questions, reach out on the [Apify Discord channel](https://discord.com/invite/jyEM2PRvMU).
 
 ## Custom message format
 
