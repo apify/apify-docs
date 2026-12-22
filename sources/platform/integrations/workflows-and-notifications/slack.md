@@ -153,7 +153,11 @@ Until then, Actor run notifications and the `/apify call` command keep working. 
 
 ## Get help
 
-Type `/apify help` in Slack to see what the app can do in your workspace. If you have questions, reach out on the [Apify Discord channel](https://discord.com/invite/jyEM2PRvMU).
+Type `/apify help` in Slack to see what the app can do in your workspace. If you have questions or need support, email [support@apify.com](mailto:support@apify.com) or browse [Apify help](https://help.apify.com/). You can also ask the community on the [Apify Discord channel](https://discord.com/invite/jyEM2PRvMU).
+
+## Privacy
+
+To learn how Apify handles your data, read the [Apify Privacy Policy](/legal/privacy-policy).
 
 ## Custom message format
 
