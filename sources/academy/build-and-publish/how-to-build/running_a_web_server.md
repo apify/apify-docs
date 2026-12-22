@@ -34,6 +34,7 @@ To achieve this we will use the following technologies:
 
 - [Express.js](https://expressjs.com) framework to create the server
 - [Puppeteer](https://pptr.dev) to grab screenshots.
+- [Crawlee](https://crawlee.dev/js) to launch Puppeteer.
 - The [Apify SDK](/sdk/js) to access Apify storages to store the screenshots.
 
 Our server needs two paths:
