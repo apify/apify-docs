@@ -17,7 +17,7 @@ It is generally quite difficult to recognize the anti-scraping protections a pag
 
 You might have already noticed that we've been using the `RESIDENTIAL` proxy group in the `proxyConfiguration` within our Amazon scraping Actor. But what does that mean? This is a proxy group from [Apify Proxy](https://apify.com/proxy) which has been preventing us from being blocked by Amazon this entire time. We'll be learning more about proxies and Apify Proxy in this lesson.
 
-## Learning 🧠 {#learning}
+## Learning 🧠
 
 - Skim [this page](https://apify.com/proxy) for a general idea of Apify Proxy.
 - Give the [proxy documentation](/proxy) a solid readover (feel free to skip most of the examples).
@@ -25,13 +25,13 @@ You might have already noticed that we've been using the `RESIDENTIAL` proxy gro
 - Gain a solid understanding of the [SessionPool](https://crawlee.dev/api/core/class/SessionPool).
 - Look at a few Actors on the [Apify store](https://apify.com/store). How are they utilizing proxies?
 
-## Knowledge check 📝 {#quiz}
+## Knowledge check 📝
 
 1. What are the different types of proxies that Apify proxy offers? What are the main differences between them?
 2. Which proxy groups do users get on the free plan? Can they access the proxy from their computer?
 3. How can you prevent an error from occurring if one of the proxy groups that a user has is removed? What are the best practices for these scenarios?
 4. Does it make sense to rotate proxies when you are logged into a website?
-5. Construct a proxy URL that will select proxies **only from the US**.
+5. How do you make the scraper use proxies **only from the US**?
 6. What do you need to do to rotate a proxy (one proxy usually has one IP)? How does this differ for CheerioCrawler and PuppeteerCrawler?
 7. Name a few different ways how a website can prevent you from scraping it.
 

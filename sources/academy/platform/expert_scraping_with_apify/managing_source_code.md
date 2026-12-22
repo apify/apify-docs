@@ -13,15 +13,15 @@ pagination: true
 
 In this brief lesson, we'll discuss how to better manage an Actor's source code. Until now, you've worked on your Actors' code locally and pushed it directly to the Apify platform. However, there's a better and more standard way.
 
-## Learning 🧠 {#learning}
+## Learning 🧠
 
 Thus far, every time we've updated our code on the Apify platform, we've used the `apify push` CLI command; however, this can be problematic for a few reasons - mainly because, if someone else wants to make a change to/maintain your code, they don't have access to it, as it is on your local machine.
 
 If you're not yet familiar with Git, please get familiar with it through the [Git documentation](https://git-scm.com/docs), then take a quick moment to read about [GitHub integration](/integrations/github) in the Apify docs.
 
-Also, try to explore the **Multifile editor** in **filter-actor**, which you created in the previous lesson, before moving forward.
+Also, try to explore the **Web IDE** in **filter-actor**, which you created in the previous lesson, before moving forward.
 
-## Knowledge check 📝 {#quiz}
+## Knowledge check 📝
 
 1. Do you have to rebuild an Actor each time the source code is changed?
 2. In Git, what is the difference between **pushing** changes and making a **pull request**?
@@ -33,7 +33,7 @@ Also, try to explore the **Multifile editor** in **filter-actor**, which you cre
 
 First, we must initialize a GitHub repository (you can use Gitlab if you like, but this lesson's examples will be using GitHub). Then, after pushing our main Amazon Actor's code to the repo, we must switch its source code to use the content of the GitHub repository instead.
 
-## Integrating GitHub source code {#integrating-github}
+## Integrating GitHub source code
 
 First, let's create a repository. This can be done [in a number of ways](https://kbroman.org/github_tutorial/pages/init.html), but in this lesson, we'll do it by creating the remote repository on GitHub's website. Open GitHub's **+** menu and select **New repository**. Name it **academy-amazon-scraper** and create it empty, without a README, `.gitignore`, or license, because we'll push our existing code into it.
 
@@ -48,13 +48,19 @@ git push -u origin main
 
 Once the code is on GitHub, open your **academy-amazon-scraper** Actor in Apify Console. On the **Source** tab, change **Source type** from **Web IDE**, which is what we've been using so far, to **Git repository**.
 
-Then, go ahead and paste the link to your repository into the **Git URL** text field and click **Save**.
+Select **Change** in the **Provider** row and connect your GitHub account. Then, go ahead and paste the link to your repository into the **Git URL** text field and select **Save**. For more details, see [Source types](/actors/development/deployment/source-types#git-repository).
 
-The final step is to check your **Build settings**. Under the Git URL field, there're two options: **Automatic builds** and **Manual builds**. Select **Automatic builds**. It tells Apify to rebuild your Actor whenever you push to GitHub, with no extra configuration needed.
+The final step is to check your **Build settings**. Under the Git URL field, there are two options: **Automatic builds** and **Manual builds**. Select **Automatic builds**. It tells Apify to rebuild your Actor whenever you push to GitHub.
 
 ![Build settings with Automatic builds selected](./images/build-settings.webp)
 
 And you're done! 🎉
+
+:::note Repository permissions
+
+Automatic builds work only if your connected GitHub account can administer the repository, which is the case for a repository you own. See [Automated builds](/actors/development/deployment/continuous-integration#automatic-builds) for details.
+
+:::
 
 ## Quick chat about code management {#code-management}
 
