@@ -25,9 +25,11 @@ To use the Apify app for Slack, you need:
 
 ## Install the app
 
+<!-- TODO before review and merge: both install links on this page point to the staging app. Change them back to https://slack.apify.com/slack/install -->
+
 Install the app once per workspace:
 
-1. Open the [Apify app installation page](https://slack.apify.com/slack/install).
+1. Open the [Apify app installation page](https://slack-securitybyobscurity.apify.com/slack/install).
 1. Select your workspace and allow the requested permissions.
 1. In Slack, open the Apify app from the **Apps** section.
 
@@ -145,7 +147,7 @@ Click the **Start** button and head to the Slack channel you selected to see you
 
 ## Update an existing installation
 
-If your workspace installed the Apify app before Apify AI became available, the app needs new permissions. Ask a Slack admin to reinstall it from the [Apify app installation page](https://slack.apify.com/slack/install), then [sign in with Apify](#sign-in-with-apify).
+If your workspace installed the Apify app before Apify AI became available, the app needs new permissions. Ask a Slack admin to reinstall it from the [Apify app installation page](https://slack-securitybyobscurity.apify.com/slack/install), then [sign in with Apify](#sign-in-with-apify).
 
 Until then, Actor run notifications and the `/apify call` command keep working. The `/apify call` command is deprecated, so ask Apify AI to run Actors instead.
 
