@@ -709,8 +709,7 @@ To be able to use jQuery, we first need to introduce it to the browser. The [`in
 
 :::caution Injecting jQuery can break the page
 
-Injecting jQuery into a page may break the page itself, if it expects a specific version
-of jQuery to be available and you override it with an incompatible one. Be careful.
+If the page expects a specific jQuery version, injecting an incompatible one can break it.
 
 :::
 
