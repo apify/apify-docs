@@ -300,7 +300,7 @@ We've done it, the prices save as numbers!
 
 :::tip Specifying output schema
 
-If we didn't want to always click on **All fields** to see full items, we need to specify an [output schema](/actors/development/actor-definition/output-schema) so that the platform knows what it can expect and how it should display it in the interface. With Grok Build, such change is just a single prompt away:
+If we didn't want to always click on **All fields** to see full items, we need to specify an [output schema](/actors/development/actor-definition/output-schema) so that the platform knows what it can expect and how it should display it in the interface. With Grok Build, such a change is just a single prompt away:
 
 ```prompt title="Change output schema prompt"
 Change the output schema of the Actor so that it represents the items being saved the best way in the Apify interface.
