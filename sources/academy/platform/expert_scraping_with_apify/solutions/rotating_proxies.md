@@ -22,7 +22,11 @@ const proxyConfiguration = await Actor.createProxyConfiguration({
 
 The starter comes with this configuration ready, so we haven't had to think about it so far. When you [create a `ProxyConfiguration`](../../../webscraping/anti_scraping/mitigation/using_proxies.md) and pass it to a crawler, Crawlee will make the crawler automatically rotate through the proxies. This entire time, we've been using the `RESIDENTIAL` proxy group to avoid being blocked by Amazon.
 
-> Go ahead and try commenting out the proxy configuration code then running the scraper. What happens?
+:::tip Try it without proxies
+
+Go ahead and try commenting out the proxy configuration code then running the scraper. What happens?
+
+:::
 
 In order to rotate sessions, we must utilize the [`SessionPool`](https://crawlee.dev/api/core/class/SessionPool), which our crawler has actually been using all along, because the `useSessionPool` option is `true` by default. The SessionPool advances the concept of proxy rotation by tying proxies to user-like sessions and rotating those instead. In addition to a proxy, each user-like session has cookies attached to it and, potentially, a browser fingerprint as well.
 
@@ -66,7 +70,7 @@ const crawler = new CheerioCrawler({
 
 And that's it! We've successfully configured the session pool to match the task's requirements.
 
-## Limiting proxy location {#limiting-proxy-location}
+## Limiting proxy location
 
 The scraper already uses proxies only from the US, thanks to the `countryCode` key in our `ProxyConfiguration`:
 
@@ -79,7 +83,7 @@ const proxyConfiguration = await Actor.createProxyConfiguration({
 
 Amazon adjusts the page to the location of the visitor. If our scraper used proxies from all over the world, Amazon would show prices in many different currencies, and we wouldn't be able to compare them. With proxies from the US, all prices are in US dollars.
 
-## Quiz answers {#quiz-answers}
+## Quiz answers
 
 **Q: What are the different types of proxies that Apify proxy offers? What are the main differences between them?**
 
@@ -97,13 +101,13 @@ Amazon adjusts the page to the location of the visitor. If our scraper used prox
 
 **A:** No, because most websites tie an IP address to a session. If you start making requests with cookies used with a different IP address, the website might see it as unusual activity and either block the scraper or automatically log out.
 
-**Q: Construct a proxy URL that will select proxies only from the US.**
+**Q: How do you make the scraper use proxies only from the US?**
 
-**A:** `http://country-US:<proxy_password>@proxy.apify.com:8000`
+**A:** Set `countryCode: 'US'` in the options of `Actor.createProxyConfiguration()`, as shown in [Limiting proxy location](#limiting-proxy-location). When you connect to Apify Proxy without the SDK, add the `country` parameter to the [proxy username](/proxy#username-parameters) instead.
 
 **Q: What do you need to do to rotate a proxy (one proxy usually has one IP)? How does this differ for CheerioCrawler and PuppeteerCrawler?**
 
-**A:** Making a new request with the proxy endpoint above will automatically rotate it. Sessions can also be used to automatically do this. While proxy rotation is fairly straightforward for Cheerio, it's more complex in Puppeteer, as you have to retire the browser each time a new proxy is rotated in. The SessionPool will automatically retire a browser when a session is retired. Sessions can be manually retired with `session.retire()`.
+**A:** Each new request through Apify Proxy automatically gets a different proxy. Sessions can also be used to automatically do this. While proxy rotation is fairly straightforward for Cheerio, it's more complex in Puppeteer, as you have to retire the browser each time a new proxy is rotated in. The SessionPool will automatically retire a browser when a session is retired. Sessions can be manually retired with `session.retire()`.
 
 **Q: Name a few different ways how a website can prevent you from scraping it.**
 
