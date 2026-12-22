@@ -43,7 +43,7 @@ const bodyHTML = await context.page.evaluate(() => {
 
 The `context.page.evaluate()` call executes the provided function in the browser environment and passes back the return value back to the Node.js environment. One very important caveat though! Since we're in different environments, we cannot use our existing variables, such as `context` inside of the evaluated function, because they are not available there. Different environments, different variables.
 
-_See the_ `page.evaluate()` _[documentation](https://pptr.dev/#?product=Puppeteer&show=api-pageevaluatepagefunction-args) for info on how to pass variables from Node.js to browser._
+_See the_ `page.evaluate()` _[documentation](https://pptr.dev/api/puppeteer.page.evaluate) for info on how to pass variables from Node.js to browser._
 
 With the help of Crawlee, we can even inject jQuery into the browser. You can use the **Post-navigation hooks** input option to manipulate the page's environment after it loads.
 
@@ -83,7 +83,7 @@ With a `button` that takes you to the next page or launches a Google search (whi
 However, when using Puppeteer Scraper, this code:
 
 ```js
-await context.page.waitFor('button');
+await context.page.waitForSelector('button');
 await Promise.all([
     context.page.waitForNavigation(),
     context.page.click('button'),
@@ -92,7 +92,7 @@ await Promise.all([
 
 Will work as expected and after the `Promise.all()` call resolves, you will have the next page loaded and ready for scraping.
 
-Pay special attention to the `page.waitForNavigation()` ([see docs](https://pptr.dev/#?product=Puppeteer&show=api-pagewaitfornavigationoptions)) call which is very important. It pauses your script until the navigation completes. Without it, the execution would start immediately after the mouse click. It's also important that you place it before the click itself, otherwise it creates a race condition and your script will behave unpredictably.
+Pay special attention to the `page.waitForNavigation()` ([see docs](https://pptr.dev/api/puppeteer.page.waitfornavigation)) call which is very important. It pauses your script until the navigation completes. Without it, the execution would start immediately after the mouse click. It's also important that you place it before the click itself, otherwise it creates a race condition and your script will behave unpredictably.
 
 You can go even further and navigate programmatically by calling:
 
@@ -112,7 +112,7 @@ context.page.on('request', (req) => console.log(req.url()));
 
 This can be useful in many ways, such as blocking unwanted assets or scripts from being downloaded, modifying request methods or faking responses, etc.
 
-_Explaining how to do interception properly is out of scope of this article. See [Puppeteer docs](https://pptr.dev/#?product=Puppeteer&show=api-pagesetrequestinterceptionvalue) and the [Crawlee helper](https://crawlee.dev/js/api/puppeteer-crawler/namespace/puppeteerUtils#addInterceptRequestHandler) for request interception._
+_Explaining how to do interception properly is out of scope of this article. See [Puppeteer docs](https://pptr.dev/api/puppeteer.page.setrequestinterception) and the [Crawlee helper](https://crawlee.dev/js/api/puppeteer-crawler/namespace/puppeteerUtils#addInterceptRequestHandler) for request interception._
 
 ## Enqueueing JavaScript links
 

@@ -44,7 +44,7 @@ It's also much easier to work with external APIs, databases or the [Apify SDK](h
 in the Node.js context. The tradeoff is simplicity vs power. Web Scraper is simple,
 Puppeteer Scraper is powerful (and the [Apify SDK](https://sdk.apify.com) is super-powerful).
 
-> In other words, Web Scraper's `pageFunction` is like a single [page.evaluate()](https://pptr.dev/#?product=Puppeteer&show=api-pageevaluatepagefunction-args) call.
+> In other words, Web Scraper's `pageFunction` is like a single [page.evaluate()](https://pptr.dev/api/puppeteer.page.evaluate) call.
 
 Now that's out of the way, let's open one of the Actor detail pages in the Store, for example the Web Scraper page and use our DevTools-Fu to scrape some data.
 
@@ -98,7 +98,7 @@ async function pageFunction(context) {
 }
 ```
 
-The [`page.$eval`](https://pptr.dev/#?product=Puppeteer&show=api-elementhandleevalselector-pagefunction-args-1)
+The [`page.$eval`](https://pptr.dev/api/puppeteer.page._eval)
 function allows you to run a function in the browser, with the selected element as the first argument.
 Here we use it to extract the text content of a `h1` element that's in the page. The return value of the function
 is automatically passed back to the Node.js context, so we receive an actual `string` with the element's text.
@@ -161,7 +161,7 @@ async function pageFunction(context) {
 }
 ```
 
-Similarly to `page.$eval`, the [`page.$$eval`](https://pptr.dev/#?product=Puppeteer&show=api-elementhandleevalselector-pagefunction-args)
+Similarly to `page.$eval`, the [`page.$$eval`](https://pptr.dev/api/puppeteer.page.__eval)
 function runs a function in the browser, only this time, it does not provide
 you with a single `Element` as the function's argument, but rather with an `Array` of `Elements`. Once again,
 the return value of the function will be passed back to the Node.js context.
@@ -373,33 +373,29 @@ At first, you may think that the scraper is broken, but it just cannot wait for 
 to finish executing. For a lot of pages, there's always some JavaScript executing or some network requests being made.
 It would never stop waiting. It is therefore up to you, the programmer, to wait for the elements you need.
 
-#### The `context.page.waitFor()` function
+#### Waiting functions of `context.page`
 
-`waitFor()` is a function that's available on the Puppeteer `page` object that's in turn available on
-the `context` argument of the  `pageFunction` (as you already know from previous chapters). It helps you with,
-well, waiting for stuff. It accepts either a number of milliseconds to wait, a selector to await in the page,
-or a function to execute. It will stop waiting once the time elapses, the selector appears or the provided function
-returns `true`.
-
-> See [`page.waitFor()`](https://pptr.dev/#?product=Puppeteer&show=api-pagewaitforselectororfunctionortimeout-options-args)
-in the Puppeteer documentation.
+The Puppeteer `page` object, which is available on the `context` argument of the `pageFunction` (as you already know
+from previous chapters), has functions that help you with, well, waiting for stuff.
+[`page.waitForSelector()`](https://pptr.dev/api/puppeteer.page.waitforselector) waits until a selector appears
+in the page, and [`page.waitForFunction()`](https://pptr.dev/api/puppeteer.page.waitforfunction) waits until
+the provided function returns `true`. To wait for a fixed amount of time, use a promise with `setTimeout()`.
 
 ```js
 // Waits for 2 seconds.
-await page.waitFor(2000);
+await new Promise((resolve) => setTimeout(resolve, 2000));
 // Waits until an element with id "my-id" appears in the page.
-await page.waitFor('#my-id');
+await page.waitForSelector('#my-id');
 // Waits until a "myObject" variable appears
 // on the window object.
-await page.waitFor(() => !!window.myObject);
+await page.waitForFunction(() => !!window.myObject);
 ```
 
-The selector may never be found and the function might never return `true`, so the `page.waitFor()` function also has
-a timeout. The default is `30` seconds. You can override it by providing an options object as the second parameter,
-with a `timeout` property.
+The selector may never be found and the function might never return `true`, so both functions also have
+a timeout. The default is `30` seconds. You can override it by providing an options object with a `timeout` property.
 
 ```js
-await page.waitFor('.bad-class', { timeout: 5000 });
+await page.waitForSelector('.bad-class', { timeout: 5000 });
 ```
 
 With those tools, you should be able to handle any dynamic content the website throws at you.
@@ -428,10 +424,10 @@ div.show-more > button
 
 ![$1](https://raw.githubusercontent.com/apify/actor-scraper/master/docs/img/waiting-for-the-button.webp)
 
-Now that we know what to wait for, we plug it into the `waitFor()` function.
+Now that we know what to wait for, we plug it into the `waitForSelector()` function.
 
 ```js
-await page.waitFor('div.show-more > button');
+await page.waitForSelector('div.show-more > button');
 ```
 
 #### Clicking the button
@@ -461,7 +457,7 @@ async function pageFunction(context) {
         log.info('Waiting for the "Show more" button.');
         try {
         // Default timeout first time.
-            await page.waitFor(buttonSelector, { timeout });
+            await page.waitForSelector(buttonSelector, { timeout });
             // 2 sec timeout after the first.
             timeout = 2000;
         } catch (err) {
@@ -479,7 +475,7 @@ async function pageFunction(context) {
 }
 ```
 
-We want to run this until the `waitFor()` function throws, so that's why we use a `while(true)` loop. We're also not
+We want to run this until the `waitForSelector()` function throws, so that's why we use a `while(true)` loop. We're also not
 interested in the error, because we're expecting it, so we ignore it and print a log message instead.
 
 You might be wondering what's up with the `timeout`. Well, for the first page load, we want to wait longer,
@@ -504,7 +500,7 @@ async function pageFunction(context) {
             log.info('Waiting for the "Show more" button.');
             try {
                 // Default timeout first time.
-                await page.waitFor(buttonSelector, { timeout });
+                await page.waitForSelector(buttonSelector, { timeout });
                 // 2 sec timeout after the first.
                 timeout = 2000;
             } catch (err) {
@@ -619,7 +615,7 @@ async function pageFunction(context) {
             log.info('Waiting for the "Show more" button.');
             try {
                 // Default timeout first time.
-                await page.waitFor(buttonSelector, { timeout });
+                await page.waitForSelector(buttonSelector, { timeout });
                 // 2 sec timeout after the first.
                 timeout = 2000;
             } catch (err) {
@@ -752,7 +748,7 @@ async function pageFunction(context) {
         for (;;) {
             log.info('Waiting for the "Show more" button.');
             try {
-                await page.waitFor(buttonSelector, { timeout });
+                await page.waitForSelector(buttonSelector, { timeout });
                 timeout = 2000;
             } catch (err) {
                 log.info('Could not find the "Show more button", '
@@ -816,7 +812,7 @@ async function pageFunction(context) {
 ```
 
 > There's an important takeaway from the example code. You can only use jQuery in the browser scope, even though you're
-injecting it outside of the browser. We're using the [`page.evaluate()`](https://pptr.dev/#?product=Puppeteer&show=api-pageevaluatepagefunction-args)
+injecting it outside of the browser. We're using the [`page.evaluate()`](https://pptr.dev/api/puppeteer.page.evaluate)
 function to run the script in the context of the browser and the return value is passed back to Node.js. Keep this in mind.
 
 ## Final word
