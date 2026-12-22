@@ -288,7 +288,10 @@ Example event definition:
 Add charging logic to your code:
 
 ```python
-await Actor.charge(event_name="task-completed")
+await Actor.charge({
+    "eventName": "task-completed",
+    "amount": 1
+})
 ```
 
 ### Step 3: Configure PPE settings
