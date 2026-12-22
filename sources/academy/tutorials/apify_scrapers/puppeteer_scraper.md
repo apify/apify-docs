@@ -354,10 +354,10 @@ You nailed it!
 
 Pagination is a term that represents "going to the next page of results". You may have noticed that we did not
 actually scrape all the Actors, just the first page of results. That's because to load the rest of the Actors,
-one needs to click the **Show more** button at the very bottom of the list. This is a typical form of JavaScript
-pagination, sometimes called infinite scroll.
+one needs to click the **Show more** button at the very bottom of the list. This is pagination.
 
-Other pages may use links that take you to the next page. If you encounter those, make a glob pattern for those links and they will
+> This is a typical form of JavaScript pagination, sometimes called infinite scroll. Other pages may use links
+that take you to the next page. If you encounter those, make a **Pseudo URL** for those links and they will
 be automatically enqueued to the request queue. Use a label to let the scraper know what kind of URL it's processing.
 
 ### Waiting for dynamic content
@@ -705,27 +705,31 @@ you can use jQuery with Puppeteer Scraper too.
 
 ### Injecting jQuery
 
-To be able to use jQuery, we first need to introduce it to the browser. The [`Apify.utils.puppeteer.injectJQuery`](https://sdk.apify.com/docs/api/puppeteer#puppeteerinjectjquerypage) function will help us with the task.
+To be able to use jQuery, we first need to introduce it to the browser. The [`injectJQuery()`](https://crawlee.dev/js/api/puppeteer-crawler/interface/PuppeteerCrawlingContext#injectJQuery) function of the crawling context will help us with the task.
 
-> Friendly warning: Injecting jQuery into a page may break the page itself, if it expects a specific version
-of jQuery to be available and you override it with an incompatible one. Be careful.
+:::caution Injecting jQuery can break the page
+
+If the page expects a specific jQuery version, injecting an incompatible one can break it.
+
+:::
 
 You can either call this function directly in your `pageFunction`, or you can set up jQuery injection in the
-**Pre goto function** in the **Input and options** section.
+**Post-navigation hooks** field, under **Advanced configuration** on the **Input and options** tab.
 
 ```js
 async function pageFunction(context) {
-    const { Apify, page } = context;
-    await Apify.utils.puppeteer.injectJQuery(page);
+    await context.injectJQuery();
 
     // your code ...
 }
 ```
 
 ```js
-async function preGotoFunction({ page, Apify }) {
-    await Apify.utils.puppeteer.injectJQuery(page);
-}
+[
+    async (crawlingContext) => {
+        await crawlingContext.injectJQuery();
+    },
+]
 ```
 
 The implementations are almost equal in effect. That means that in some cases, you may see performance differences,
@@ -766,11 +770,11 @@ async function pageFunction(context) {
             log,
             skipLinks,
             page,
-            Apify,
+            injectJQuery,
         } = contextInner;
 
         // Inject jQuery
-        await Apify.utils.puppeteer.injectJQuery(page);
+        await injectJQuery();
 
         const { url } = request;
         log.info(`Scraping ${url}`);
