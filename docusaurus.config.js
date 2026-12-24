@@ -392,6 +392,11 @@ module.exports = {
                 result.frontMatter.pagination_prev = null;
             }
 
+            // Generated API pages carry legacy-URL <span id> anchors in their description, which must not reach <meta>
+            if (typeof result.frontMatter.description === 'string') {
+                result.frontMatter.description = result.frontMatter.description.replace(/<[^>]*>/g, '').trim();
+            }
+
             if (result.frontMatter.id === 'apify-api') {
                 result.frontMatter.slug = '/';
             }
