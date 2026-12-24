@@ -81,8 +81,8 @@ export default function Home() {
                         <div className={styles.bannerContentDescription}>
                             <Heading type="titleXl">Getting started</Heading>
                             <Text size="large" color={theme.color.neutral.textMuted}>
-                                Apify is all about Actors—a new way to package your code to make it easy to share,
-                                integrate, and build upon.
+                                Everything on Apify revolves around Actors, serverless programs that run in the cloud.
+                                Run Actors that others built, build your own, or connect them to your stack.
                             </Text>
                             <ThemedImage
                                 className={styles.bannerContentImage}
@@ -94,10 +94,10 @@ export default function Home() {
                             />
                         </div>
                         <div className={styles.bannerContentActions}>
-                            <ActionCard title="What is an Actor" to="/actors" />
-                            <ActionCard title="Run an existing Actor" to="/actors/running" />
-                            <ActionCard title="Develop your own Actor" to="/actors/development" />
-                            <ActionCard title="Publish and monetize your Actor" to="/actors/publishing" />
+                            <ActionCard title="How Apify works" to="/get-started" />
+                            <ActionCard title="Run Actors" to="/get-started/run-actors" />
+                            <ActionCard title="Build Actors" to="/get-started/build-actors" />
+                            <ActionCard title="Integrate Actors" to="/get-started/integrate" />
                         </div>
                         <ThemedImage
                             className={styles.bannerContentImageAfter}
