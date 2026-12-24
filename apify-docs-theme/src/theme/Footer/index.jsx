@@ -39,7 +39,7 @@ function Footer() {
                 </div>
                 <div className={clsx('row', styles.bottom)}>
                     <div className="col col--6">
-                        <a href="https://apify.com" target={'_blank'} rel={'dofollow noreferrer'}>
+                        <a href="https://apify.com" aria-label="Apify" target={'_blank'} rel={'dofollow noreferrer'}>
                             <span className={styles.logo}></span>
                         </a>
                     </div>
