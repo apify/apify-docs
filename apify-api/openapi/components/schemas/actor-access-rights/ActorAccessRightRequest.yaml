@@ -1,0 +1,12 @@
+title: ActorAccessRightRequest
+required:
+  - permissions
+type: object
+properties:
+  permissions:
+    type: array
+    description: The permissions to grant. They replace any permissions the user already has on the Actor.
+    minItems: 1
+    items:
+      $ref: ./ActorPermission.yaml
+    examples: [[ACTOR.READ, ACTOR.RUN]]

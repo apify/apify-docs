@@ -541,6 +541,10 @@ paths:
     $ref: "paths/actors/acts@{actorId}@webhooks.yaml"
   "/v2/actors/{actorId}/oauth-connections":
     $ref: "paths/actors/acts@{actorId}@oauth-connections.yaml"
+  "/v2/actors/{actorId}/access-rights":
+    $ref: "paths/actors/acts@{actorId}@access-rights.yaml"
+  "/v2/actors/{actorId}/access-rights/{userId}":
+    $ref: "paths/actors/acts@{actorId}@access-rights@{userId}.yaml"
   "/v2/actors/{actorId}/builds":
     $ref: "paths/actors/acts@{actorId}@builds.yaml"
   "/v2/actors/{actorId}/builds/default":

@@ -1,0 +1,20 @@
+title: ActorAccessRight
+description: The permissions a user has on an Actor that was shared with them.
+required:
+  - userId
+  - username
+  - permissions
+type: object
+properties:
+  userId:
+    type: string
+    examples: [nGwNQ8aZmxJ5vZ2fL]
+  username:
+    type: [string, "null"]
+    description: The user's username, or `null` if they haven't set one.
+    examples: [janedoe]
+  permissions:
+    type: array
+    items:
+      $ref: ./ActorPermission.yaml
+    examples: [[ACTOR.READ, ACTOR.RUN]]
