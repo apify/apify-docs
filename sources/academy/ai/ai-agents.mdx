@@ -273,13 +273,15 @@ If you want more details about PPE pricing, refer to our [PPE documentation](/ac
 
 You can configure charges for events like the Actor starting, a task completing successfully, or custom events such as specific API calls.
 
-Example event definition:
+The template keeps example event definitions in `.actor/pay_per_event.json`, keyed by event name:
 
 ```json
 {
-  "eventName": "task-completed",
-  "description": "Charge for completed analysis task",
-  "price": 0.10
+  "task-completed": {
+    "eventTitle": "Price for completing the task",
+    "eventDescription": "Flat fee for completing the task.",
+    "eventPriceUsd": 0.1
+  }
 }
 ```
 
@@ -288,10 +290,7 @@ Example event definition:
 Add charging logic to your code:
 
 ```python
-await Actor.charge({
-    "eventName": "task-completed",
-    "amount": 1
-})
+await Actor.charge(event_name="task-completed")
 ```
 
 ### Step 3: Configure PPE settings
