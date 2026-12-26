@@ -134,12 +134,12 @@ Run: npm run start
 > crawlee-cheerio-javascript@0.0.1 start
 > node src/main.js
 
-INFO  System info {"apifyVersion":"3.7.0","apifyClientVersion":"2.22.3","crawleeVersion":"3.16.0","osType":"Darwin","nodeVersion":"v25.9.0"}
+INFO  System info {"apifyVersion":"4.0.0","apifyClientVersion":"3.0.0","crawleeVersion":"4.0.2","osType":"Darwin","nodeVersion":"v26.13.0"}
 WARN  ProxyConfiguration: The "Proxy external access" feature is not enabled for your account. Please upgrade your plan or contact support@apify.com
 INFO  CheerioCrawler: Starting the crawler.
 INFO  CheerioCrawler: Processing page: https://warehouse-theme-metal.myshopify.com/collections/sales
 INFO  CheerioCrawler: All requests from the queue have been processed, the crawler will shut down.
-INFO  CheerioCrawler: Final request statistics: {"requestsFinished":1,"requestsFailed":0,"retryHistogram":[1],"requestAvgFailedDurationMillis":null,"requestAvgFinishedDurationMillis":328,"requestsFinishedPerMinute":155,"requestsFailedPerMinute":0,"requestTotalDurationMillis":328,"requestsTotal":1,"crawlerRuntimeMillis":386}
+INFO  CheerioCrawler: Final request statistics: {"requestsSucceeded":1,"requestsFailed":0,"retryHistogram":[1],"requestAvgFailedDurationMillis":null,"requestAvgSucceededDurationMillis":277,"requestsSucceededPerMinute":136,"requestsFailedPerMinute":0,"requestTotalDurationMillis":277,"requestsTotal":1,"crawlerRuntimeMillis":440}
 INFO  CheerioCrawler: Finished! Total 1 requests: 1 succeeded, 0 failed. {"terminal":true}
 ```
 
