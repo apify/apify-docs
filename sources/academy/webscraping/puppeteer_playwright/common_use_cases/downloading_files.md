@@ -33,7 +33,7 @@ await page.click('.export-button');
 Let's wait for one minute. In a real use case, you want to check the state of the file in the file system.
 
 ```js
-await page.waitFor(60000);
+await new Promise((resolve) => setTimeout(resolve, 60000));
 ```
 
 To extract the file from the file system into memory, we have to first find its name, and then we can read it.
