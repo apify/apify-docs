@@ -86,7 +86,7 @@ Variables prefixed with `APIFY_` are Apify-platform-specific extensions that go 
 | `APIFY_META_ORIGIN` | Specifies how an Actor run was started. Possible values are in [Runs and builds](/actors/running/runs-and-builds#origin) documentation. |
 | `APIFY_INPUT_SECRETS_PRIVATE_KEY_FILE` | Private key used to decrypt [Secret inputs](/actors/development/actor-definition/input-schema/secret-input), as base64-encoded PEM text. Despite the name, it holds the key itself, not a file path. |
 | `APIFY_INPUT_SECRETS_PRIVATE_KEY_PASSPHRASE` | Passphrase for the private key provided in `APIFY_INPUT_SECRETS_PRIVATE_KEY_FILE`. |
-| ~~`APIFY_HEADLESS`~~ | _Deprecated_ - on the Apify platform this is always set to **1**, so web browsers inside the Actor always run in headless mode (no windowing system available). |
+| ~~`APIFY_HEADLESS`~~ | _Deprecated_ - on the Apify platform this is always set to **1**, so the Apify SDK and Crawlee run web browsers in headless mode by default. To run a browser with a window, use one of the [Node.js browser images](/actors/development/actor-definition/dockerfile#nodejs-base-images), which start the Actor with a virtual display, and set `headless: false` in the browser's launch options. |
 
 ## Custom environment variables
 

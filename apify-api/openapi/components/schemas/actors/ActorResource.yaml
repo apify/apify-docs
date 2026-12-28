@@ -35,7 +35,8 @@ properties:
   restartOnError:
     type: [boolean, "null"]
     examples: [false]
-    deprecated: true # Use defaultRunOptions.restartOnError instead
+    deprecated: true
+    description: Deprecated. Use `defaultRunOptions.restartOnError` instead.
   isPublic:
     type: boolean
     examples: [false]
@@ -76,6 +77,22 @@ properties:
     type: [boolean, "null"]
     examples: [false]
     description: Whether the Actor is deprecated.
+  isListed:
+    type: [boolean, "null"]
+    examples: [true]
+    description: Whether the Actor is listed in Apify Store. `null` while the listing is pending.
+  listedAt:
+    type: [string, "null"]
+    format: date-time
+    examples: ["2026-03-02T10:15:00.000Z"]
+    description: The date and time the Actor was last listed in Apify Store. Follows the ISO 8601 format.
+      Delisting the Actor doesn't clear this value.
+  delistedAt:
+    type: [string, "null"]
+    format: date-time
+    examples: [null]
+    description: The date and time the Actor was last delisted from Apify Store. Follows the ISO 8601 format.
+      Listing the Actor again doesn't clear this value.
   deploymentKey:
     type: string
     examples: [ssh-rsa AAAA ...]

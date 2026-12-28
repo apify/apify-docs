@@ -156,6 +156,43 @@ const results = {
 };
 ```
 
+## Describe the fields {#fields}
+
+Views control how results look in the **Output** tab. To describe what each item contains, add `fields` to the dataset schema. `fields` is a [JSON Schema](https://json-schema.org/) for one dataset item. AI agents using the [Apify MCP server](/mcp#what-an-actor-returns) read it to learn what your Actor returns before they run it. It's separate from `transformation.fields` in a view, which only lists the columns to show.
+
+For the Zappos Scraper, add `fields` next to `views`. Give each field a `description` and, where the format isn't obvious, an `example`. The following snippet shows five of the eight fields:
+
+```json title=".actor/actor.json"
+{
+    "actorSpecification": 1,
+    "name": "zappos-scraper",
+    /* other Actor properties */
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "title": "Zappos.com Dataset",
+            "fields": {
+                "type": "object",
+                "properties": {
+                    "name": { "type": "string", "description": "Product name." },
+                    "brand": { "type": "string", "description": "Brand of the product." },
+                    "price": {
+                        "type": "string",
+                        "description": "Price as shown on the product page, including the currency symbol.",
+                        "example": "$89.95"
+                    },
+                    "inStock": { "type": "boolean", "description": "Whether the product is in stock." },
+                    "url": { "type": "string", "description": "URL of the product page." }
+                }
+            },
+            "views": { /* views from the previous example */ }
+        }
+    }
+}
+```
+
+Apify [validates](/storage/dataset-schema/validation) the items your Actor pushes against `fields` and rejects the whole push if any item doesn't match. Make sure the types match your results object.
+
 ## Final result {#final-result}
 
 Great! Now that everything is set up, it's time to run the Actor and admire your Actor's brand new output tab.

@@ -44,6 +44,7 @@ Before submitting documentation, verify:
 ### Formatting and structure
 
 - [ ] Frontmatter follows [page-structure.md](page-structure.md) (title, description 140-160 chars, sidebar_position, slug)
+- [ ] Page title makes sense on its own, outside the sidebar, with the short form in `sidebar_label`
 - [ ] Headings use sentence case (not title case) and no gerunds (-ing forms)
 - [ ] Heading hierarchy is correct (H2 → H3 → H4, no skipped levels; H1 comes from frontmatter title)
 - [ ] No stacked headings - every heading (including the page title) is followed by body text before the next heading

@@ -1,5 +1,6 @@
 ---
-title: What's this section?
+title: About Apify Academy tutorials
+sidebar_label: "What's this section?"
 description: Learn about various different specific topics related to web-scraping and web-automation with the Apify Academy tutorial lessons!
 sidebar_position: 1
 category: tutorials

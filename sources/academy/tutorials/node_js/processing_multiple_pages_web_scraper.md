@@ -70,7 +70,7 @@ async function pageFunction(context) {
 }
 ```
 
-For the next page to correctly enqueue, we're going to need a new pseudoURL. Create a pseudoURL with the label "result" and the URL `https://www.google.com/search?[.+]`.
+For the next page to correctly enqueue, we're going to need a new glob pattern. Create a glob pattern `https://www.google.com/search*` with the label "result".
 
 Now we're on the last page and can finally extract the results.
 

@@ -1,5 +1,6 @@
 ---
-title: Handling pagination
+title: Handling pagination when scraping APIs
+sidebar_label: Handling pagination
 description: Learn about the three most popular API pagination techniques and how to handle each of them when scraping an API with pagination.
 sidebar_position: 3
 slug: /api-scraping/general-api-scraping/handling-pagination

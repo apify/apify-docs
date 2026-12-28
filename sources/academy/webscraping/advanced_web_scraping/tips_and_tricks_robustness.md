@@ -1,5 +1,6 @@
 ---
-title: Tips and tricks for robustness
+title: Tips and tricks for robust web scrapers
+sidebar_label: Tips and tricks for robustness
 description: Learn how to make your automated processes more effective. Avoid common pitfalls, future-proof your programs and improve your processes.
 sidebar_position: 2
 slug: /advanced-web-scraping/tips-and-tricks-robustness

@@ -1,22 +1,23 @@
 import { Dataset, PuppeteerCrawler } from 'crawlee';
 
-const BASE_URL = 'https://demo-webstore.apify.org';
+const BASE_URL = 'https://warehouse-theme-metal.myshopify.com';
 
+// Switch CheerioCrawler to PuppeteerCrawler
 const crawler = new PuppeteerCrawler({
-    requestHandler: async ({ parseWithCheerio, infiniteScroll }) => {
-        // Add the utility function
-        await infiniteScroll();
+    // Replace "$" with "parseWithCheerio"
+    requestHandler: async ({ parseWithCheerio }) => {
+        // Wait until JavaScript renders the recommended products,
+        // then create the $ Cheerio object based on the page's content
+        const $ = await parseWithCheerio('.product-recommendations .product-item');
 
-        const $ = await parseWithCheerio();
-
-        const products = $('a[href*="/product/"]');
+        const products = $('.product-recommendations .product-item');
 
         const results = [...products].map((product) => {
             const elem = $(product);
 
-            const title = elem.find('h3').text();
-            const price = elem.find('div[class*="price"]').text();
-            const image = elem.find('img[src]').attr('src');
+            const title = elem.find('.product-item__title').text().trim();
+            const price = elem.find('.price').first().contents().last().text().trim();
+            const image = elem.find('.product-item__primary-image').attr('src');
 
             return {
                 title,
@@ -25,9 +26,9 @@ const crawler = new PuppeteerCrawler({
             };
         });
 
-        // Push our results to the dataset
+        // Instead of logging the results, push them to the dataset
         await Dataset.pushData(results);
     },
 });
 
-await crawler.run([{ url: 'https://demo-webstore.apify.org/search/new-arrivals' }]);
+await crawler.run([{ url: 'https://warehouse-theme-metal.myshopify.com/products/jbl-flip-4-waterproof-portable-bluetooth-speaker' }]);

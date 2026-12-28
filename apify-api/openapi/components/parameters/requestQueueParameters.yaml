@@ -155,7 +155,7 @@ deleteForefront:
 contentTypeJson:
   name: Content-Type
   in: header
-  description: ""
+  description: Media type of the request body. Must be `application/json`.
   required: true
   style: simple
   schema:
