@@ -5,7 +5,8 @@ get:
   description: |
     **[DEPRECATED]** API endpoints related to run of the Actor were moved under
     new namespace `actor-runs`
-    ([Manage Actor runs](/api/v2/actor-runs)).
+    ([Manage Actor runs](/api/v2/actor-runs)). Use
+    [Get Actor run](/api/v2/actor-run-get) (`GET /v2/actor-runs/{runId}`) instead.
 
     Gets an object that contains all the details about a specific run of an Actor.
 
