@@ -86,7 +86,7 @@ The Actor receives the user's selection as an object with the following structur
 | Property | Type | Description |
 | --- | --- | --- |
 | `useApifyProxy` | Boolean | Indicates whether Apify Proxy was selected. |
-| `apifyProxyGroups` | String array | Selected Apify Proxy groups. Missing or `null` if the user chose Apify Proxy's automatic mode or doesn't use proxies. |
+| `apifyProxyGroups` | String array | Selected Apify Proxy groups. Missing or `null` if the user chose Apify Proxy's [automatic mode](/proxy#automatic-mode) or doesn't use proxies. |
 | `proxyUrls` | String array | Custom proxy URLs. Missing or `null` if custom proxies weren't used. |
 | `apifyProxyCountry` | String | Country code for Apify Proxy IP addresses. Missing if no country was selected. |
 
@@ -100,6 +100,10 @@ For example, a user who selects the residential group of Apify Proxy produces th
 ```
 
 Use the same structure for the field's `prefill` and `default` values. A `properties` sub-schema for a proxy field can describe only the `useApifyProxy`, `apifyProxyGroups`, `proxyUrls`, and `apifyProxyCountry` sub-properties.
+
+The proxy settings users choose affect what a run costs. For [pay-per-event](/actors/monetize/pay-per-event) Actors, Apify deducts platform usage, including proxy traffic, from your payout. For example, a user who selects `RESIDENTIAL` raises your costs. To make users pay for it instead, [pass platform usage costs on to users](/actors/monetize/pay-per-event#platform-usage-costs).
+
+The input schema can't limit which proxy groups users select. To restrict users to specific groups, check `apifyProxyGroups` in your Actor code before you create the proxy configuration. You can also leave the proxy field out of the input schema and set the groups in your code.
 
 ### Use the proxy configuration in your Actor
 
