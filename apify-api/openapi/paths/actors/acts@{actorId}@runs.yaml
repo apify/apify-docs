@@ -68,6 +68,11 @@ post:
   description: |
     Runs an Actor and immediately returns without waiting for the run to finish.
 
+    Each request starts a new run. If you don't get a response, for example because of a
+    network timeout, the run might have started anyway. Before you send the request again,
+    check [Get list of Actor's runs](/api/v2/actors-runs-get) with `desc=1` to see the newest runs first,
+    so you don't start and pay for a second run. A new run can take a short while to appear in the list.
+
     The POST payload including its `Content-Type` header is passed as `INPUT` to
     the Actor (usually `application/json`).
 
