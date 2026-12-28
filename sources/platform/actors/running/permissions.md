@@ -1,5 +1,5 @@
 ---
-title: Actor permissions
+title: Actor permissions for running Actors
 sidebar_label: Permissions
 description: "Learn how Actor permissions work for running and building Actors: available permission levels, requesting and granting permissions, and security best practices."
 sidebar_position: 5

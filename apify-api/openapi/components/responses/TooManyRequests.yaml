@@ -1,4 +1,7 @@
-description: Too many requests - rate limit exceeded.
+description: |
+  Too many requests - rate limit exceeded. Each API endpoint returns its rate
+  limit in the `X-RateLimit-Limit` header. Retry with exponential backoff. See
+  the [rate limiting policy](/api/v2#rate-limiting).
 content:
   application/json:
     schema:

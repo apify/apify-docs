@@ -123,17 +123,21 @@ ${changelog}`;
 /**
  * Escapes the MDX-related characters in the markdown content.
  * This is required by Docusaurus v3 and its dependencies (see the v3 [migration guide](https://docusaurus.io/docs/migration/v3#common-mdx-problems)).
+ * Code is left untouched, as MDX renders it verbatim.
  * @param {string} changelog The markdown content.
  * @returns {string} The markdown content with escaped MDX characters.
  */
 function escapeMDXCharacters(changelog) {
-    return changelog
-        .replaceAll(/<|>/g, (match) => {
-            return match === '<' ? '&lt;' : '&gt;';
-        })
-        .replaceAll(/\{|\}/g, (match) => {
-            return match === '{' ? '&#123;' : '&#125;';
-        });
+    const codeRanges = [];
+    visitParents(unified().use(remarkParse).parse(changelog), ['code', 'inlineCode'], (node) => {
+        codeRanges.push([node.position.start.offset, node.position.end.offset]);
+    });
+
+    // replaces the backslash escapes added by remark-stringify too, a backslash before the entity would escape its `&`
+    return changelog.replaceAll(/\\\\|\\?([<>{}])/g, (match, char, offset) => {
+        if (!char || codeRanges.some(([start, end]) => offset >= start && offset < end)) return match;
+        return { '<': '&lt;', '>': '&gt;', '{': '&#123;', '}': '&#125;' }[char];
+    });
 }
 
 /**

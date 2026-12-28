@@ -1,5 +1,6 @@
 ---
-title: Scraping iFrames
+title: Scraping iFrames with Puppeteer and Playwright
+sidebar_label: Scraping iFrames
 description: Extracting data from iFrames can be frustrating. In this tutorial, we will learn how to scrape information from iFrames using Puppeteer or Playwright.
 sidebar_position: 5
 slug: /puppeteer-playwright/common-use-cases/scraping-iframes

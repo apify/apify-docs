@@ -1,5 +1,5 @@
 ---
-title: Resource input type
+title: Resource Actor input schema type
 sidebar_label: Resource
 sidebar_position: 5
 description: Let users pick a dataset, key-value store, request queue, or MCP connector as Actor input, and declare the permissions it needs.

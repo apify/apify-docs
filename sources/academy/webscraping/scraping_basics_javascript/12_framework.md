@@ -133,34 +133,31 @@ crawler.router.addHandler('DETAIL', async ({ $, request, log }) => {
 });
 ```
 
-Now for the price. We're not doing anything new here - just copy-paste the code from our old scraper. The only change will be in the selector.
+Now for the price. We can mostly reuse the code from our old scraper, but the selector needs a few changes.
 
-In `oldindex.js`, we look for `.price` within a `$productItem` object representing a product card. Here, we're looking for `.price` within the entire product detail page. It's better to be more specific so we don't accidentally match another price on the same page:
+In `oldindex.js`, we look for `.price` within a `$productItem` object representing a product card. Here, we're looking for `.price` within the entire product detail page. It's better to be more specific so we don't accidentally match another price on the same page.
+
+Discounted products show two prices on the detail page: the sale price and the crossed-out regular price. Both match our selector, so we use `.first()` to keep only the sale price. The detail page also always shows the price of the currently selected variant instead of a `From $…` range, so we don't need `minPrice` anymore. We'll get the price of each variant later:
 
 ```js
 crawler.router.addHandler('DETAIL', async ({ $, request, log }) => {
-  // highlight-next-line
-  const $price = $(".product-form__info-content .price").contents().last();
-  const priceRange = { minPrice: null, price: null };
-  const priceText = $price
+  // highlight-start
+  const priceText = $(".product-form__info-content .price")
+    .first()
+    // highlight-end
+    .contents()
+    .last()
     .text()
     .trim()
     .replace("$", "")
     .replace(".", "")
     .replace(",", "");
 
-  if (priceText.startsWith("From ")) {
-    priceRange.minPrice = parseInt(priceText.replace("From ", ""));
-  } else {
-    priceRange.minPrice = parseInt(priceText);
-    priceRange.price = priceRange.minPrice;
-  }
-
   const item = {
     url: request.url,
     title: $(".product-meta__title").text().trim(),
     vendor: $('.product-meta__vendor').text().trim(),
-    ...priceRange,
+    price: parseInt(priceText),
   };
   log.info('Item scraped', item);
 });
@@ -194,27 +191,21 @@ crawler.router.addDefaultHandler(async ({ enqueueLinks }) => {
 });
 
 crawler.router.addHandler('DETAIL', async ({ $, request, log }) => {
-  const $price = $(".product-form__info-content .price").contents().last();
-  const priceRange = { minPrice: null, price: null };
-  const priceText = $price
+  const priceText = $(".product-form__info-content .price")
+    .first()
+    .contents()
+    .last()
     .text()
     .trim()
     .replace("$", "")
     .replace(".", "")
     .replace(",", "");
 
-  if (priceText.startsWith("From ")) {
-    priceRange.minPrice = parseInt(priceText.replace("From ", ""));
-  } else {
-    priceRange.minPrice = parseInt(priceText);
-    priceRange.price = priceRange.minPrice;
-  }
-
   const item = {
     url: request.url,
     title: $(".product-meta__title").text().trim(),
     vendor: $('.product-meta__vendor').text().trim(),
-    ...priceRange,
+    price: parseInt(priceText),
     // highlight-next-line
     variantName: null,
   };
@@ -311,27 +302,21 @@ crawler.router.addHandler('DETAIL', async ({ $, request, pushData, log }) => {
   // highlight-next-line
   log.info(`Product detail page: ${request.url}`);
 
-  const $price = $(".product-form__info-content .price").contents().last();
-  const priceRange = { minPrice: null, price: null };
-  const priceText = $price
+  const priceText = $(".product-form__info-content .price")
+    .first()
+    .contents()
+    .last()
     .text()
     .trim()
     .replace("$", "")
     .replace(".", "")
     .replace(",", "");
 
-  if (priceText.startsWith("From ")) {
-    priceRange.minPrice = parseInt(priceText.replace("From ", ""));
-  } else {
-    priceRange.minPrice = parseInt(priceText);
-    priceRange.price = priceRange.minPrice;
-  }
-
   const item = {
     url: request.url,
     title: $(".product-meta__title").text().trim(),
     vendor: $('.product-meta__vendor').text().trim(),
-    ...priceRange,
+    price: parseInt(priceText),
     variantName: null,
   };
 

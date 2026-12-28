@@ -114,12 +114,14 @@ To connect to Apify Proxy, you use the [HTTP proxy protocol](https://en.wikipedi
 The full connection string has the following format:
 
 ```text
-http://<username>:<password>@<hostname>:<port>
+<protocol>://<username>:<password>@<hostname>:<port>
 ```
+
+The protocol is `https` or `http` for [external connections](#external-connection), and `http` for [connections from Actors](#connection-from-actors).
 
 :::caution Password security
 
-All usage of Apify Proxy with your password is charged towards your account. Do not share the password with untrusted parties or use it from insecure networks, as **the password is sent unencrypted** due to the HTTP protocol's [limitations](https://www.guru99.com/difference-http-vs-https.html).
+Apify charges all usage of Apify Proxy with your password to your account. Don't share the password with untrusted parties. Over HTTP (port `8000`), your client sends the password unencrypted, so don't connect over HTTP from insecure networks. If your HTTP client supports connecting to a proxy over HTTPS, use HTTPS (port `8443`) for external connections.
 
 :::
 
@@ -131,7 +133,7 @@ To test Apify Proxy before subscribing, [contact Apify support](https://apify.co
 | Parameter | Value / explanation |
 | :--- | :--- |
 | Hostname | `proxy.apify.com` |
-| Port | `8000` |
+| Port | `8000` for HTTP, `8443` for HTTPS |
 | Username | Specifies the proxy parameters such as groups, [session](#sessions) and location. See [username parameters](#username-parameters) below for details. <br/>**Note**: this is not your Apify username. |
 | Password | Apify Proxy password. Your password is displayed on the [Proxy](https://console.apify.com/proxy/groups) page in Apify Console. <br/>**Note**: this is not your Apify account password. |
 
@@ -141,10 +143,13 @@ If you use these parameters from Actors running on the Apify platform, the conne
 
 :::
 
-Example connection string for external connections:
+Both ports work the same way, except that HTTPS encrypts the connection between your client and Apify Proxy.
+
+Example connection strings for external connections:
 
 ```text
 http://auto:apify_proxy_EaAFg6CFhc4eKk54Q1HbGDEiUTrk480uZv03@proxy.apify.com:8000
+https://auto:apify_proxy_EaAFg6CFhc4eKk54Q1HbGDEiUTrk480uZv03@proxy.apify.com:8443
 ```
 
 ### Connection from Actors
@@ -153,6 +158,7 @@ To connect from Actors running on the Apify platform, use the built-in proxy con
 
 To connect manually instead, find the configuration values in the [environment variables](../actors/development/programming_interface/environment_variables.md) provided to the Actor.
 This connects you directly through Apify infrastructure, bypassing the public Internet, which improves connection speed and avoids external data transfer charges.
+Connections from Actors use HTTP. They don't support HTTPS.
 
 | Parameter | Source / explanation |
 | :--- | :--- |
@@ -191,10 +197,10 @@ The table below describes the available parameters.
     <tbody>
     <tr>
         <th><code>groups</code></th>
-        <td>Required</td>
+        <td>Optional</td>
         <td>
             Set proxied requests to use servers from the selected groups:
-            <br/>- <code>groups-[group name]</code> or <code>auto</code> when using [datacenter proxies](./datacenter_proxy.md).
+            <br/>- <code>groups-[group name]</code> when using [datacenter proxies](./datacenter_proxy.md). If you leave out <code>groups</code>, Apify Proxy uses [automatic mode](#automatic-mode).
             <br/>- <code>groups-RESIDENTIAL</code> when using [residential proxies](./residential_proxy.md).
             <br/>- <code>groups-GOOGLE_SERP</code> when using [Google SERP proxies](./google_serp_proxy.md).
             <br/>- <code>groups-UNBLOCKER</code> when using [Unblocker](./unblocker.md).
@@ -213,14 +219,13 @@ The table below describes the available parameters.
         <th><code>country</code></th>
         <td>Optional</td>
         <td>
-            If specified, all proxied requests will use proxy servers from a selected country. Note that if there are no proxy servers from the specified country, the connection will fail. For example <code>groups-SHADER,country-US</code> uses proxies from the <code>SHADER</code> group located in the USA. By default, the proxy uses all available proxy servers from all countries.
-            <br/><br/>For <a href="/proxy/residential-proxy#how-to-set-a-state">residential proxies</a>, you can also target US states using the <a href="https://en.wikipedia.org/wiki/ISO_3166-2:US">ISO 3166-2:US</a> format: <code>country-US_XX</code>, where <code>XX</code> is the two-letter state abbreviation. For example, <code>groups-RESIDENTIAL,country-US_CA</code> targets California.
+            If specified, all proxied requests will use proxy servers from a selected country. Note that if there are no proxy servers from the specified country, the connection will fail. For example <code>groups-SHADER,country-US</code> uses proxies from the <code>SHADER</code> group located in the USA. By default, the proxy uses all available proxy servers from all countries.<br/><br/>For <a href="/proxy/residential-proxy#how-to-set-a-state">residential proxies</a>, you can also target US states using the <a href="https://en.wikipedia.org/wiki/ISO_3166-2:US">ISO 3166-2:US</a> format: <code>country-US_XX</code>, where <code>XX</code> is the two-letter state abbreviation. For example, <code>groups-RESIDENTIAL,country-US_CA</code> targets California.
         </td>
     </tr>
     </tbody>
 </table>
 
-To specify only some parameters, provide those and omit the rest. To use the default behavior (not specifying `groups`, `session`, or `country`), set the username to `auto` (a placeholder, since the username cannot be empty).
+To specify only some parameters, provide those and omit the rest. To use the default behavior (not specifying `groups`, `session`, or `country`), set the username to `auto` (a placeholder, since the username cannot be empty). Without `groups`, Apify Proxy selects groups in [automatic mode](#automatic-mode).
 
 ## IP address rotation {#ip-address-rotation}
 
@@ -244,7 +249,13 @@ Sessions are available for [datacenter](./datacenter_proxy.md) and [residential]
 
 ## Proxy groups
 
-You can see which proxy groups you have access to on the [Proxy page](https://console.apify.com/proxy/groups) in Apify Console. To use a specific proxy group (or multiple groups), specify it in the `username` parameter.
+You can see which proxy groups you have access to on the [Proxy page](https://console.apify.com/proxy/groups) in Apify Console. To use a specific proxy group (or multiple groups), specify it in the `username` parameter. Separate group names with `+`, for example `groups-SHADER+BUYPROXIES94952`.
+
+### Automatic mode
+
+If you set the username to `auto` or leave out the `groups` parameter, Apify Proxy uses automatic mode. It selects from all datacenter proxy groups your account can use, which includes the shared groups in your plan and any [dedicated groups](./datacenter_proxy.md#dedicated-proxy-groups) you bought. Apify excludes specific groups from automatic mode. To use one of them, name it in `groups`.
+
+Automatic mode selects datacenter proxies. To use [residential proxies](./residential_proxy.md), [Google SERP proxies](./google_serp_proxy.md), or [Unblocker](./unblocker.md), name the group, as in `groups-RESIDENTIAL`.
 
 ## Proxy IP addresses
 

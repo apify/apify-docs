@@ -36,7 +36,8 @@ properties:
   restartOnError:
     type: boolean
     examples: [false]
-    deprecated: true # Use defaultRunOptions.restartOnError instead
+    deprecated: true
+    description: Deprecated. Use `defaultRunOptions.restartOnError` instead.
   versions:
     type: array
     minItems: 1

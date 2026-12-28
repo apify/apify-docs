@@ -65,7 +65,7 @@ The `apify push` command should only really be used for quickly pushing and test
 
 ## Deployed! {#deployed}
 
-Great! Once you've pushed your Actor to the platform, you will find it listed under the **Actors** tab. When using the `apify push` command, you will have access to the multifile editor. For details about using the multifile editor, refer to [Creating Actors](/academy/getting-started/creating-actors#web-ide).
+Great! Once you've pushed your Actor to the platform, you will find it listed under the **Actors** tab. When using the `apify push` command, you will have access to the **Web IDE**. For details about using the Web IDE, refer to [Creating Actors](/academy/getting-started/creating-actors#web-ide).
 
 ![Deployed Actor on the Apify platform](./images/actor-page.jpg)
 

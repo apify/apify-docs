@@ -27,7 +27,7 @@ You can refer to the [blog post](https://blog.apify.com/datacenter-proxies-when-
 
 ## Datacenter proxy types
 
-When using Apify's datacenter proxies, you can either select a proxy group, or the `auto` mode. [Apify Proxy](https://apify.com/proxy) offers either proxy groups that are shared across multiple customers or dedicated ones.
+When using Apify's datacenter proxies, you can either select a proxy group, or the [`auto` mode](./index.md#automatic-mode). [Apify Proxy](https://apify.com/proxy) offers either proxy groups that are shared across multiple customers or dedicated ones.
 
 ### Shared proxy groups
 
@@ -53,7 +53,7 @@ If you want to pick an IP address and pass all subsequent connections via that s
 
 The `username` field enables you to pass various [parameters](./index.md#connection-settings), such as groups, session and country, for your proxy connection.
 
-**This parameter is optional**. By default, the proxy uses all available proxy servers from all groups you have access to.
+**This parameter is optional**. By default, the proxy uses [automatic mode](./index.md#automatic-mode), which selects from all datacenter proxy groups you have access to, except specific groups that Apify excludes.
 
 If you do not want to specify either `groups` or `session` parameters and therefore use the default behavior for both, set the username to `auto`.
 

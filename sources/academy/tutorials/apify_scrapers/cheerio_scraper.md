@@ -252,12 +252,11 @@ You nailed it!
 
 Pagination is a term that represents "going to the next page of results". You may have noticed that we did not
 actually scrape all the Actors, just the first page of results. That's because to load the rest of the Actors,
-one needs to click the **Show more** button at the very bottom of the list. This is pagination.
+one needs to click the **Show more** button at the very bottom of the list. This is a typical form of JavaScript
+pagination, sometimes called infinite scroll.
 
-> This is a typical JavaScript pagination, sometimes called infinite scroll. Other pages may use links
-that take you to the next page. If you encounter those, make a Pseudo URL for those links and they
-will be automatically enqueued to the request queue. Use a label to let the scraper know what kind of URL
-it's processing.
+Other pages may use links that take you to the next page. If you encounter those, make a glob pattern for those links and they will
+be automatically enqueued to the request queue. Use a label to let the scraper know what kind of URL it's processing.
 
 If you paid close attention, you may now see a problem. How do we click a button in the page when we're working
 with Cheerio? We don't have a browser to do it and we only have the HTML of the page to work with. The simple
@@ -405,11 +404,15 @@ scrape all of the Actors' data. After it succeeds, open the **Dataset** tab agai
 You should have a table of all the Actor's details in front of you. If you do, great job! You've successfully
 scraped Apify Store. And if not, no worries, go through the code examples again, it's probably just a typo.
 
-> There's an important caveat. The way we implemented pagination here is in no way a generic system that you can
+:::caution Not a generic solution
+
+The way we implemented pagination here is in no way a generic system that you can
 use with other websites. Cheerio is fast (and that means it's cheap), but it's not easy. Sometimes there's just no way
 to get all results with Cheerio only and other times it takes hours of research. Keep this in mind when choosing
 the right scraper for your job. But don't get discouraged. Often times, the only thing you will ever need is to
-define a correct Pseudo URL. Do your research first before giving up on Cheerio Scraper.
+define a correct glob pattern. Do your research first before giving up on Cheerio Scraper.
+
+:::
 
 ## Downloading the scraped data
 

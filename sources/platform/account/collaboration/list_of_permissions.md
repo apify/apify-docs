@@ -1,5 +1,6 @@
 ---
-title: List of permissions
+title: List of resource access permissions
+sidebar_label: List of permissions
 description: Learn about the access rights you can grant to other users. See all access options for Apify resources such as Actors, tasks, storage, and schedules.
 sidebar_position: 12.2
 slug: /account/collaboration/list-of-permissions

@@ -1,0 +1,41 @@
+# Which workflows may get GitHub App tokens for this repository through apify/actions/get-github-app-token.
+# Read from the default branch by https://github.com/apify/github-app-oidc-server, see its README for the format.
+# Neither app has organization permissions; every rule still lists explicit `permissions`.
+version: 1
+apps:
+  apify-docs-deployer:
+    # apify-docs-private's preview workflow comments on our PRs and reads their head commit.
+    - repository: apify/apify-docs-private
+      workflow: .github/workflows/apify_docs_pr.yml
+      refs:
+        - refs/heads/main
+      environments:
+        - production
+      events:
+        - workflow_dispatch
+      permissions:
+        pull_requests: write
+
+  apify-open-source-release-bot:
+    # Publishes the docs theme to npm and commits its new version to master.
+    - workflow: .github/workflows/publish-to-npm.yaml
+      refs:
+        - refs/heads/master
+      environments:
+        - automation
+      events:
+        - push
+        - workflow_dispatch
+      permissions:
+        contents: write
+
+    # Commits the new OpenAPI version to master after a change to the API spec.
+    - workflow: .github/workflows/bump-openapi-version.yaml
+      refs:
+        - refs/heads/master
+      environments:
+        - automation
+      events:
+        - push
+      permissions:
+        contents: write

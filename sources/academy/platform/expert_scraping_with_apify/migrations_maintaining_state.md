@@ -17,13 +17,13 @@ On migration, the process inside of an Actor is completely restarted and everyth
 
 When a migration happens, you want to do a so-called "state transition", which means saving any data you care about so the Actor can continue right where it left off before the migration.
 
-## Learning 🧠 {#learning}
+## Learning 🧠
 
 Read this [article](/actors/development/builds-and-runs/state-persistence) on migrations and dealing with state transitions.
 
-Before moving forward, read about Actor [events](/sdk/js/docs/upgrading/upgrading-to-v3#events) and how to listen for them.
+Before moving forward, read about Actor [system events](/actors/development/programming-interface/system-events) and how to listen for them. Pay attention to the `persistState`, `migrating`, and `aborting` events.
 
-## Knowledge check 📝 {#quiz}
+## Knowledge check 📝
 
 1. Actors have an option in the **Settings** tab to **Restart on error**. Would you use this feature for regular Actors? When would you use this feature?
 2. Migrations happen randomly, but by [aborting **gracefully**](/actors/running/runs-and-builds#abort-a-run), you can simulate a similar situation. Try this out on the platform and observe what happens. What changes occur, and what remains the same for the restarted Actor's run?
