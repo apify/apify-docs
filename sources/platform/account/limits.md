@@ -54,8 +54,8 @@ The tables below demonstrate the Apify platform's default resource limits. For A
             <td colspan="4">2× job memory limit</td>
         </tr>
         <tr>
-            <td>Memory per CPU core</td>
-            <td colspan="4">4,096&nbsp;MB</td>
+            <td>CPU per 4,096&nbsp;MB of memory</td>
+            <td colspan="4">0.5 to 0.75 of a CPU core, depending on the server</td>
         </tr>
         <tr>
             <td>Maximum log size</td>

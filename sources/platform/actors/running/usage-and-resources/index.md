@@ -10,25 +10,29 @@ Every Actor run gets a set amount of computing resources. The resources you give
 
 ## Resource allocation
 
-The memory you assign to an Actor run determines the allocated CPU and disk space in the following way:
+The memory you assign to an Actor run determines its CPU share and disk space. CPU scales with memory, so a run with twice the memory gets twice the CPU.
 
-| Memory | CPU cores | Disk |
-| --- | --- | --- |
-| 128 MB | 1/32 | 256 MB |
-| 256 MB | 1/16 | 512 MB |
-| 512 MB | 1/8 | 1,024 MB |
-| 1,024 MB | 1/4 | 2,048 MB |
-| 2,048 MB | 1/2 | 4,096 MB |
-| 4,096 MB | 1 | 8,192 MB |
-| 8,192 MB | 2 | 16,384 MB |
-| 16,384 MB | 4 | 32,768 MB |
-| 32,768 MB | 8 | 65,536 MB |
+A run with 4,096 MB gets between 0.5 and 0.75 of a CPU core, depending on the server it runs on. Newer servers have faster cores, so runs on them get fewer cores.
+
+Disk space is twice the memory:
+
+| Memory | Disk |
+| --- | --- |
+| 128 MB | 256 MB |
+| 256 MB | 512 MB |
+| 512 MB | 1,024 MB |
+| 1,024 MB | 2,048 MB |
+| 2,048 MB | 4,096 MB |
+| 4,096 MB | 8,192 MB |
+| 8,192 MB | 16,384 MB |
+| 16,384 MB | 32,768 MB |
+| 32,768 MB | 65,536 MB |
 
 ### CPU usage spikes
 
 For the first 10 seconds of a run, an Actor can get additional CPU at no extra cost, so it starts faster. Because of the boost, CPU usage at the start of a run can go over 100%.
 
-For example, if you assign 1 GB (1/4 of a CPU core) to an Actor, it can use up to a full core while it starts. The amount of additional CPU isn't guaranteed.
+For example, a 1 GB run can use more than its CPU share while it starts. The additional CPU comes from idle capacity on the server, so the amount isn't guaranteed.
 
 ## Memory limits {#memory}
 
@@ -78,9 +82,9 @@ The more complex the Actor's job, the more resources it needs. For example:
 
 Apify Actors are usually written in [Node.js](https://nodejs.org/en/), which uses a [single thread process](https://dev.to/arealesramirez/is-node-js-single-threaded-or-multi-threaded-and-why-ab1).
 
-Node.js can't use more than 1 core, so you can't get more CPU power from assigning your Actor more than 4,096 MB of memory, unless you use external binaries such as the Chrome browser, Puppeteer, Playwright, or other multi-threaded libraries.
+Node.js can't use more than 1 CPU core. A run gets at least 1 full core at 8,192 MB, so memory above 8,192 MB doesn't make a Node.js Actor faster. The exception is an Actor that uses external binaries such as the Chrome browser, Puppeteer, Playwright, or other multi-threaded libraries.
 
-For example, giving a [Cheerio-based crawler](https://apify.com/apify/cheerio-scraper) 16,384 MB of memory (4 CPU cores) doesn't improve its performance. These crawlers can't use more than 1 CPU core.
+For example, a [Cheerio-based crawler](https://apify.com/apify/cheerio-scraper) runs no faster with 16,384 MB of memory than with 8,192 MB. These crawlers can't use more than 1 CPU core.
 
 :::note Multi-threaded Node.js configuration
 
