@@ -224,7 +224,7 @@ In the Apify interface, we'll click the **Start** button. Soon we should see ite
 
 Thanks to the sentence “The Actor output schema ensures that Apify interface shows saved items in the best way”, the agent improved how our Actor talks to Apify, so we don't have to switch to **All fields** anymore:
 
-![Improved Apify output](images/apify-output-products.webp)
+![Products view of the Actor output with product names, URLs, vendors, images, prices, and SKUs](images/apify-output-products.svg)
 
 Even better, we can see images right away!
 
