@@ -16,6 +16,7 @@ A key-value store schema has one component:
 
 ```json title=".actor/key_value_store_schema.json"
 {
+    "$schema": "https://apify.com/schemas/v1/key-value-store.ide.json",
     "actorKeyValueStoreSchemaVersion": 1,
     "title": "Key-value store schema",
     "collections": {
@@ -199,12 +200,13 @@ The key-value store schema defines the collections of keys and their properties.
 
 ### `KeyValueStoreSchema` object
 
-| Property                          | Type    | Required | Description                                                                                                     |
-| --------------------------------- | ------- | -------- | --------------------------------------------------------------------------------------------------------------- |
-| `actorKeyValueStoreSchemaVersion` | integer | true     | Specifies the version of key-value store schema structure document. <br/>Currently only version 1 is available. |
-| `title`                           | string  | true     | Title of the schema                                                                                             |
-| `description`                     | string  | false    | Description of the schema                                                                                       |
-| `collections`                     | Object  | true     | An object where each key is a collection ID and its value is a collection definition object (see below).        |
+| Property                          | Type    | Required | Description                                                                                                                                                                                                              |
+| --------------------------------- | ------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `$schema`                         | string  | false    | [Editor schema](https://apify.com/schemas/v1/key-value-store.ide.json) for autocompletion. The build ignores it and validates against the less strict [build schema](https://apify.com/schemas/v1/key-value-store.json). |
+| `actorKeyValueStoreSchemaVersion` | integer | true     | Specifies the version of key-value store schema structure document. <br/>Currently only version 1 is available.                                                                                                          |
+| `title`                           | string  | true     | Title of the schema                                                                                                                                                                                                      |
+| `description`                     | string  | false    | Description of the schema                                                                                                                                                                                                |
+| `collections`                     | Object  | true     | An object where each key is a collection ID and its value is a collection definition object (see below).                                                                                                                 |
 
 ### `Collection` object
 
