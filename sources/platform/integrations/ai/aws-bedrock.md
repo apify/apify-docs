@@ -90,14 +90,15 @@ For this example, use the following settings:
 
 ![AWS-Bedrock-Agent-Builder-Create-Action](../images/aws-bedrock-agent-builder-create-action.png)
 
-In the in-line editor, paste the OpenAPI schema of the [RAG Web Browser](https://raw.githubusercontent.com/apify/rag-web-browser/refs/heads/master/docs/standby-openapi-3.0.0.json).
+In the in-line editor, paste the OpenAPI schema of the [RAG Web Browser](https://raw.githubusercontent.com/apify/rag-web-browser/f3e7a8801cd3d5c5f6aa912db26a74d95b139dd7/docs/standby-openapi-3.0.0.json).
+This is an older snapshot of the schema, because Amazon Bedrock accepts only OpenAPI 3.0. Its parameters can differ from the Actor's current input.
 At this point, the Agent is almost ready to integrate with Apify.
 Save the action to create a new, empty Lambda function.
 The final step is to update the Lambda function to implement the OpenAPI schema and enable real-time web search capabilities.
 
 #### Step 3: Lambda function
 
-1. Open the Lambda function you created and copy-paste the [Python lambda function](https://raw.githubusercontent.com/apify/rag-web-browser/refs/heads/master/docs/aws-lambda-call-rag-web-browser.py).
+1. Open the Lambda function you created and copy-paste the [Python lambda function](https://raw.githubusercontent.com/apify/rag-web-browser/f3e7a8801cd3d5c5f6aa912db26a74d95b139dd7/docs/aws-lambda-call-rag-web-browser.py).
 1. Replace `APIFY_API_TOKEN` in the code with your Apify API token. Alternatively, store the token as an environment variable:
    - Go to the Configuration tab.
    - Select Environment Variables.
