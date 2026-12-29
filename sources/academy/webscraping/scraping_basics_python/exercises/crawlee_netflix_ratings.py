@@ -34,7 +34,7 @@ async def main() -> None:
             {
                 "url": context.request.url,
                 "title": title,
-                "user_score": score_element.text.strip() or "?",
+                "user_score": (score_element.text.strip() if score_element else "") or "?",
             }
         )
 

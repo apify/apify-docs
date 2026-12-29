@@ -11,21 +11,21 @@ function parseDimensions(text) {
 const url = 'https://www.ikea.com/se/en/cat/jonaxel-system-45730/';
 const response = await fetch(url);
 
-if (!response.ok) {
-  throw new Error(`HTTP ${response.status}`);
-}
+if (response.ok) {
+  const html = await response.text();
+  const $ = cheerio.load(html);
 
-const html = await response.text();
-const $ = cheerio.load(html);
+  for (const element of $('.plp-mastercard').toArray()) {
+    const $productCard = $(element);
 
-for (const element of $('.plp-mastercard').toArray()) {
-  const $productCard = $(element);
-
-  const descriptionText = $productCard.find('.plp-price-module__description').text();
-  const dimensions = parseDimensions(descriptionText);
-  if (dimensions) {
-    const $price = $productCard.find('.plp-price-module__current-price .plp-price__integer');
-    const price = $price.text().replaceAll(' ', '').trim();
-    console.log(`${dimensions.join(' | ')} ... ${price} SEK`);
+    const descriptionText = $productCard.find('.plp-price-module__description').text();
+    const dimensions = parseDimensions(descriptionText);
+    if (dimensions) {
+      const $price = $productCard.find('.plp-price-module__current-price .plp-price__integer');
+      const price = $price.text().replaceAll(' ', '').trim();
+      console.log(`${dimensions.join(' | ')} ... ${price} SEK`);
+    }
   }
+} else {
+  throw new Error(`HTTP ${response.status}`);
 }

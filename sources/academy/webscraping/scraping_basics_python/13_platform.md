@@ -397,7 +397,7 @@ Back in the Apify console, we'll go to the **Source** screen and switch to the *
 We'll leave it as is and click **Start**. This time, the logs should show `Using proxy: yes`, as the scraper uses proxies provided by the platform:
 
 ```text
-(timestamp) ACTOR: Pulling Docker image of build o6vHvr5KwA1sGNxP0 from repository.
+(timestamp) ACTOR: Pulling Docker image of build o6vHvr5KwA1sGNxP0 from registry.
 (timestamp) ACTOR: Creating Docker container.
 (timestamp) ACTOR: Starting Docker container.
 (timestamp) [apify] INFO  Initializing Actor...

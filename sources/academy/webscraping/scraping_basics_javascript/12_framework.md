@@ -151,7 +151,7 @@ crawler.router.addHandler('DETAIL', async ({ $, request, log }) => {
     .trim()
     .replace("$", "")
     .replace(".", "")
-    .replace(",", "");
+    .replaceAll(",", "");
 
   const item = {
     url: request.url,
@@ -178,7 +178,7 @@ function parseVariant($option) {
     priceText
       .replace("$", "")
       .replace(".", "")
-      .replace(",", "")
+      .replaceAll(",", "")
   );
   return { variantName, price };
 }
@@ -199,7 +199,7 @@ crawler.router.addHandler('DETAIL', async ({ $, request, log }) => {
     .trim()
     .replace("$", "")
     .replace(".", "")
-    .replace(",", "");
+    .replaceAll(",", "");
 
   const item = {
     url: request.url,
@@ -267,7 +267,7 @@ await crawler.exportData('dataset.json');
 await crawler.exportData('dataset.csv');
 ```
 
-After running the scraper again, there should be two new files in your directory, `dataset.json` and `dataset.csv`, containing all the data.
+After running the scraper again, there should be two new files in your directory, `dataset.json` and `dataset.csv`, containing all the data. If we peek into the JSON file, it should have indentation, which Crawlee adds by default.
 
 ## Logging
 
@@ -285,7 +285,7 @@ function parseVariant($option) {
     priceText
       .replace("$", "")
       .replace(".", "")
-      .replace(",", "")
+      .replaceAll(",", "")
   );
   return { variantName, price };
 }
@@ -310,7 +310,7 @@ crawler.router.addHandler('DETAIL', async ({ $, request, pushData, log }) => {
     .trim()
     .replace("$", "")
     .replace(".", "")
-    .replace(",", "");
+    .replaceAll(",", "");
 
   const item = {
     url: request.url,

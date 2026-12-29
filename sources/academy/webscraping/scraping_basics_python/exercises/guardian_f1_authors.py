@@ -28,7 +28,10 @@ for item in listing_soup.select('#maincontent ul li'):
     article_url = urljoin(listing_url, link['href'])
     article_soup = download(article_url)
 
-    title = article_soup.select_one('h1').text.strip()
+    title_tag = article_soup.select_one('h1')
+    if not title_tag or not (title := title_tag.text.strip()):
+        continue
+
     author = parse_author(article_soup)
 
     print(f"{author}: {title}")

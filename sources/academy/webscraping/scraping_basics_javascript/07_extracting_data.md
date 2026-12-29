@@ -125,14 +125,14 @@ The demonstration above is inside the Node.js' [interactive REPL](https://nodejs
 
 :::
 
-We need to remove the dollar sign and the decimal commas. For this type of cleaning, [regular expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions) are often the best tool for the job, but in this case [`.replace()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace) is also sufficient:
+We need to remove the dollar sign and the decimal commas. For this type of cleaning, [regular expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions) are often the best tool for the job, but in this case [`.replace()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace) and [`.replaceAll()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replaceAll) are also sufficient. With a string pattern, `.replace()` changes only the first match, so for commas, which can appear more than once in large amounts, we'll use `.replaceAll()`:
 
 ```js
 const priceText = $price
   .text()
   .trim()
   .replace("$", "")
-  .replace(",", "");
+  .replaceAll(",", "");
 ```
 
 ## Representing money in programs
@@ -166,10 +166,10 @@ const priceText = $price
   .replace("$", "")
 // highlight-next-line
   .replace(".", "")
-  .replace(",", "");
+  .replaceAll(",", "");
 ```
 
-In this case, removing the dot from the price text is the same as if we multiplied all the numbers with 100, effectively converting dollars to cents. This is how the whole program looks like now:
+In this case, removing the dot from the price text is the same as if we multiplied all the numbers with 100, effectively converting dollars to cents. For converting the text to a number we'll use `parseInt()` instead of `parseFloat()`. This is how the whole program looks like now:
 
 ```js
 import * as cheerio from 'cheerio';
@@ -194,7 +194,7 @@ if (response.ok) {
       .trim()
       .replace("$", "")
       .replace(".", "")
-      .replace(",", "");
+      .replaceAll(",", "");
 
     if (priceText.startsWith("From ")) {
         priceRange.minPrice = parseInt(priceText.replace("From ", ""));

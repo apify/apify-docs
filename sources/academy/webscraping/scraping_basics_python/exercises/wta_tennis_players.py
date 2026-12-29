@@ -22,3 +22,4 @@ for link in player_links[:5]:
         if label_text.lower() == "birthplace":
             birthplace = info_block.select_one("span").text.strip()
             print(player_url, "|", birthplace)
+            break
