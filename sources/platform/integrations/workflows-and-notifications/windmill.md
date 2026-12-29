@@ -35,7 +35,7 @@ You can import Apify integration scripts into your flows from the Windmill Hub, 
 
 - Run Actor
 - Run Task
-- Scrape Single URL
+- Web Fetch
 - Get Dataset Items
 - Get Key-Value Store
 
@@ -203,7 +203,7 @@ The Apify integration provides several operations you can use in your Windmill w
 
 - **Run Actor**: Starts an Actor with optional input and configuration, with the option to wait for completion or run asynchronously. Returns run metadata including dataset ID.
 - **Run Task**: Executes a predefined Actor task. Similar to Run Actor but uses task configuration, making this ideal for recurring operations.
-- **Scrape Single URL**: Runs a lightweight scraper for a single webpage and returns content as text, markdown, and HTML, making this perfect for quick content extraction.
+- **Web Fetch**: Fetches a web page, PDF, or file with the [Web Fetch](https://apify.com/apify/web-fetch) Actor and returns it as Markdown, HTML, plain text, links, or raw content. Choose the output in **Formats**, which defaults to Markdown. It replaces the deprecated **Scrape Single URL** script.
 - **Get Dataset Items**: Retrieves items from a dataset with options to filter by dataset ID or last run. Supports pagination and item limits.
 - **Get Key-Value Store**: Reads values from key-value stores with the ability to retrieve specific keys or list all keys, making this useful for configuration and state management.
 
