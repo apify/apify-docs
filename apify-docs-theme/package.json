@@ -29,7 +29,7 @@
         "@docusaurus/theme-common": "^3.10.2",
         "@stackql/docusaurus-plugin-hubspot": "^1.1.0",
         "algoliasearch": "^5.68.0",
-        "algoliasearch-helper": "^3.31.0",
+        "algoliasearch-helper": "^4.0.0",
         "babel-loader": "^10.1.1",
         "docusaurus-gtm-plugin": "^0.0.2",
         "postcss-preset-env": "^11.6.3",
