@@ -45,7 +45,10 @@ properties:
       one of the views declared on the resolved dataset. You can't publish a task without it.
   categorization:
     type: [string, "null"]
-    description: ID of the use-case category of the task.
+    deprecated: true
+    description: |
+      Deprecated and no longer used. The field is kept only for backward compatibility, so don't
+      rely on it. If you set it, it must be the ID of a use-case category, or `null`.
   highlightedFields:
     type: [array, "null"]
     description: Names of the dataset fields highlighted on the public task page.
