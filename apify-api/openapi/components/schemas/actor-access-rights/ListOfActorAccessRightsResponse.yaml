@@ -1,0 +1,7 @@
+title: ListOfActorAccessRightsResponse
+required:
+  - data
+type: object
+properties:
+  data:
+    $ref: ./ListOfActorAccessRights.yaml

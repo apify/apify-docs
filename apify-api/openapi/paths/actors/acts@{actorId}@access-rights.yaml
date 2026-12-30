@@ -1,0 +1,34 @@
+get:
+  tags:
+    - Actors
+  summary: Get list of Actor access rights
+  description: |
+    Gets the users the Actor is shared with, and the permissions each of them has.
+
+    The list is not paginated.
+
+    You need the `ACTOR.MANAGE_ACCESS_RIGHTS` permission on the Actor. The Actor owner has it.
+  operationId: actor_accessRights_get
+  parameters:
+    - $ref: "../../components/parameters/runAndBuildParameters.yaml#/actorId"
+  responses:
+    "200":
+      description: ""
+      headers: {}
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/actor-access-rights/ListOfActorAccessRightsResponse.yaml
+    "400":
+      $ref: ../../components/responses/BadRequest.yaml
+    "401":
+      $ref: ../../components/responses/Unauthorized.yaml
+    "403":
+      $ref: ../../components/responses/Forbidden.yaml
+    "404":
+      $ref: ../../components/responses/NotFound.yaml
+    "405":
+      $ref: ../../components/responses/MethodNotAllowed.yaml
+    "429":
+      $ref: ../../components/responses/TooManyRequests.yaml
+  deprecated: false
