@@ -120,7 +120,7 @@ getById:
   parameters:
     - $ref: "../../parameters/keyValueStoreParameters.yaml#/storeId"
     - $ref: "../../parameters/keyValueStoreParameters.yaml#/recordKey"
-    - $ref: "../../parameters/keyValueStoreParameters.yaml#/attachment"
+    - $ref: "../../parameters/keyValueStoreParameters.yaml#/recordAttachment"
     - $ref: "../../parameters/storageParameters.yaml#/signature"
   x-legacy-doc-urls:
     - https://docs.apify.com/api/v2#/reference/key-value-stores/record/get-record
@@ -146,7 +146,7 @@ getDefault:
     - $ref: "../../parameters/runAndBuildParameters.yaml#/runId"
     - $ref: "../../parameters/keyValueStoreParameters.yaml#/recordKey"
     - $ref: "../../parameters/storageParameters.yaml#/signature"
-    - $ref: "../../parameters/keyValueStoreParameters.yaml#/attachment"
+    - $ref: "../../parameters/keyValueStoreParameters.yaml#/recordAttachment"
 
 getLastRun:
   <<: [*sharedGet, *sharedTagLastRun]
@@ -163,7 +163,7 @@ getLastRun:
     - $ref: "../../parameters/lastRunParameters.yaml#/origin"
     - $ref: "../../parameters/keyValueStoreParameters.yaml#/recordKey"
     - $ref: "../../parameters/storageParameters.yaml#/signature"
-    - $ref: "../../parameters/keyValueStoreParameters.yaml#/attachment"
+    - $ref: "../../parameters/keyValueStoreParameters.yaml#/recordAttachment"
 
 getTaskLastRun:
   <<: [*sharedGet, *sharedTagTaskLastRun]
@@ -180,7 +180,7 @@ getTaskLastRun:
     - $ref: "../../parameters/lastRunParameters.yaml#/origin"
     - $ref: "../../parameters/keyValueStoreParameters.yaml#/recordKey"
     - $ref: "../../parameters/storageParameters.yaml#/signature"
-    - $ref: "../../parameters/keyValueStoreParameters.yaml#/attachment"
+    - $ref: "../../parameters/keyValueStoreParameters.yaml#/recordAttachment"
 
 headById:
   <<: *sharedTagById

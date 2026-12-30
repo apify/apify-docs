@@ -265,7 +265,7 @@ forcePermissionLevel:
       - FULL_PERMISSIONS
     example: LIMITED_PERMISSIONS
 
-status:
+runStatuses:
   name: status
   in: query
   description: |

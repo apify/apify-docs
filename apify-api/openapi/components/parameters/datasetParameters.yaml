@@ -32,7 +32,7 @@ clean:
     type: boolean
     example: false
 
-limit:
+datasetLimit:
   name: limit
   in: query
   description: Maximum number of items to return. By default there is no limit.
