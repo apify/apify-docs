@@ -11,9 +11,9 @@
 ### Prerequisites
 
 1. **Git**
-2. **Node.js 22** (see [.nvmrc](.nvmrc) file)
+2. **Node.js** (use the version in [`.nvmrc`](.nvmrc))
 3. **GitHub access**
-4. **pnpm 10** package manager (pinned via `packageManager` in `package.json`; `corepack enable` picks it up automatically)
+4. **pnpm** (see the [pnpm installation guide](https://pnpm.io/installation); pnpm automatically downloads the version pinned in `package.json` when needed)
 
 ### Installation steps
 

@@ -31,8 +31,8 @@ Documentation ecosystem consists of:
 
 ### Prerequisites
 
-- **Node.js 22** (see [.nvmrc](.nvmrc))
-- **pnpm 10** (pinned via `packageManager` in `package.json`; `corepack enable` picks it up automatically)
+- **Node.js** (use the version in [`.nvmrc`](.nvmrc))
+- **pnpm** (see the [pnpm installation guide](https://pnpm.io/installation); pnpm automatically downloads the version pinned in `package.json` when needed)
 - **Git**
 
 ### Quick setup
