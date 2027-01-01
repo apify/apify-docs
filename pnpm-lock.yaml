@@ -2142,8 +2142,8 @@ packages:
       react-dom: '>=16.8.0'
       react-hook-form: ^7.0.0
 
-  '@isaacs/nonrecursive-glob-match@1.1.14':
-    resolution: {integrity: sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==}
+  '@isaacs/nonrecursive-glob-match@1.1.15':
+    resolution: {integrity: sha512-k5L4bTNYePBv0vodIwXOLYyhJRHKI+V0imNgqVNZSAPf7m7Lsrt+4LwmiPAUAkFeNl/d5/V9c59S/IPSreedNg==}
 
   '@jest/schemas@29.6.3':
     resolution: {integrity: sha512-mo5j5X+jIZmJQveBKeS/clAueipV7KgiX1vMgCxam1RNYiqE1w62n0/tJJnHtjW8ZHcQco5gY85jA3mi0L+nSA==}
@@ -7167,8 +7167,8 @@ packages:
   node-readfiles@0.2.0:
     resolution: {integrity: sha512-SU00ZarexNlE4Rjdm83vglt5Y9yiQ+XI1XpflWlb7q7UTN1JUItm69xMeiQCTxtTfnzt+83T8Cx+vI2ED++VDA==}
 
-  node-releases@2.0.71:
-    resolution: {integrity: sha512-cStaBkGexA4a3nKGgUOEwSMTmRkRtj6KQGFAPpa/erYWTA72Hkc63mAP1pAC+TA96cdXdGbX5mKDojzdqRR1Kg==}
+  node-releases@2.0.72:
+    resolution: {integrity: sha512-DfKVDIpTT6idibqkOHHrgDpjY30KNm2NDr1i4pTFwDxkhS4C+9ydkx0IAV9WVMYc5kBtCsNTgTc2BXPcdRELDw==}
     engines: {node: '>=18'}
 
   node-sarif-builder@2.0.3:
@@ -9471,16 +9471,16 @@ packages:
     resolution: {integrity: sha512-GCPAHLvrIH13+c0SuacwvRYj2SxJXQ4kaVTT5xgL3kPrz56XxkF21IGhjSE1+W0aw7gpBWRGXLCPnPby6lSpmQ==}
     engines: {node: '>=12'}
 
-  xml-formatter@3.8.2:
-    resolution: {integrity: sha512-q0pquJySCaRdz5QDarPX/DQlR4Z7HBeLrmhSQARjFDSKcFvfpmtsAkZjiRbLnuXr4NWusZy5hs/xoOfh23VdCA==}
+  xml-formatter@3.9.0:
+    resolution: {integrity: sha512-LQJpvKNFbqW97CjVDwaHu7D4dUcW4jGVrveM1rs9XnDbM/hFWuCrs/5k6YbjKGesv72h/A8WojSEYgc8AUcO+A==}
     engines: {node: '>= 20'}
 
   xml-js@1.6.11:
     resolution: {integrity: sha512-7rVi2KMfwfWFl+GpPg6m80IVMWXLRjO+PxTq7V2CDhoGak0wzYzFgUY2m4XJ47OGdXd8eLE8EmwfAmdjw7lC1g==}
     hasBin: true
 
-  xml-parser-xo@4.1.8:
-    resolution: {integrity: sha512-hNMTgv5LcTWg9gVhvbQbLNN2lP6wVnKreKylaSU9T9Ga23WuNuJoSUaFKqrPMgorioaVUfChNwUSxLtwUb//4w==}
+  xml-parser-xo@4.2.0:
+    resolution: {integrity: sha512-Kk8vNB9krCdluFmS8w9ljoL5yw4A0tqlw1/u8EjHxhRrDCM24WQwuwXFTv858LWvNFy/WrsjGSF1gRnKGn50IA==}
     engines: {node: '>= 20'}
 
   y18n@5.0.8:
@@ -12564,7 +12564,7 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
       react-hook-form: 7.94.0(@types/react@19.3.4)(react@19.3.1)
 
-  '@isaacs/nonrecursive-glob-match@1.1.14': {}
+  '@isaacs/nonrecursive-glob-match@1.1.15': {}
 
   '@jest/schemas@29.6.3':
     dependencies:
@@ -15163,7 +15163,7 @@ snapshots:
       baseline-browser-mapping: 2.11.46
       caniuse-lite: 1.0.30001835
       electron-to-chromium: 1.5.517
-      node-releases: 2.0.71
+      node-releases: 2.0.72
       update-browserslist-db: 1.4.1(browserslist@4.30.0)
 
   buffer-from@1.1.2: {}
@@ -15793,7 +15793,7 @@ snapshots:
       react: 19.3.1
       slugify: 1.6.9
       swagger2openapi: 7.0.8
-      xml-formatter: 3.8.2
+      xml-formatter: 3.9.0
     transitivePeerDependencies:
       - encoding
       - supports-color
@@ -15842,7 +15842,7 @@ snapshots:
       sass-loader: 16.0.8(@rspack/core@1.7.12)(sass@1.109.0)(webpack@5.114.5(@swc/core@1.16.32)(@swc/html@1.16.32)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.35))(csso@5.0.5)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.35)(svgo@3.3.5))
       unist-util-visit: 5.2.0
       url: 0.11.4
-      xml-formatter: 3.8.2
+      xml-formatter: 3.9.0
     transitivePeerDependencies:
       - '@rspack/core'
       - '@types/react'
@@ -18047,7 +18047,7 @@ snapshots:
 
   minimatch@11.0.31:
     dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.1.14
+      '@isaacs/nonrecursive-glob-match': 1.1.15
       brace-expansion: 5.1.6
 
   minimatch@3.1.5:
@@ -18145,7 +18145,7 @@ snapshots:
     dependencies:
       es6-promise: 3.3.1
 
-  node-releases@2.0.71: {}
+  node-releases@2.0.72: {}
 
   node-sarif-builder@2.0.3:
     dependencies:
@@ -20860,15 +20860,15 @@ snapshots:
 
   xdg-basedir@5.1.0: {}
 
-  xml-formatter@3.8.2:
+  xml-formatter@3.9.0:
     dependencies:
-      xml-parser-xo: 4.1.8
+      xml-parser-xo: 4.2.0
 
   xml-js@1.6.11:
     dependencies:
       sax: 1.8.1
 
-  xml-parser-xo@4.1.8: {}
+  xml-parser-xo@4.2.0: {}
 
   y18n@5.0.8: {}
 
