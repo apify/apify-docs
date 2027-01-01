@@ -24,8 +24,8 @@
     },
     "dependencies": {
         "@apify/docs-search-modal": "^2.0.0",
-        "@apify/ui-icons": "^1.62.2",
-        "@apify/ui-library": "^1.181.2",
+        "@apify/ui-icons": "^1.62.3",
+        "@apify/ui-library": "^1.181.3",
         "@docusaurus/theme-common": "^3.10.2",
         "@stackql/docusaurus-plugin-hubspot": "^1.1.0",
         "algoliasearch": "^5.68.0",
@@ -37,7 +37,7 @@
         "react-hotkeys-hook": "^5.4.0",
         "remark-parse": "^11.0.0",
         "remark-stringify": "^11.0.0",
-        "unified": "^11.0.5",
+        "unified": "^11.0.6",
         "unist-util-visit-parents": "^6.1.0"
     },
     "peerDependencies": {
