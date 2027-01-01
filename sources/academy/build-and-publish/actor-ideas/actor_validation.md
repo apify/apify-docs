@@ -78,7 +78,7 @@ site:reddit.com extracting data from LinkedIn
 ```
 
 You can also use tools like [F5Bot](https://f5bot.com/) or
-[GummySearch](https://gummysearch.com/).
+[IdeaFast](https://www.ideafast.pro/).
 
 ### Q&A forums and Stack Overflow
 
