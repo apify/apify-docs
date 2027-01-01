@@ -1,6 +1,6 @@
 ---
 title: Pipedream integration
-description: Connect Apify with Pipedream to automate workflows by running Actors, scraping single pages, managing storage, and reacting to Actor or task run events.
+description: Use Apify through Pipedream Connect to run Actors and tasks, read and write storage, and react to finished runs from your own app or AI agent.
 sidebar_label: Pipedream
 slug: /integrations/pipedream
 ---
@@ -8,13 +8,13 @@ slug: /integrations/pipedream
 import ThirdPartyDisclaimer from '@site/sources/_partials/_third-party-integration.mdx';
 import { CreateApiTokenLink } from '@site/src/components/ApiToken';
 
-[Pipedream](https://pipedream.com/) is a workflow automation platform for developers. With the [Apify integration for Pipedream](https://pipedream.com/apps/apify), you can run Actors, manage datasets and key-value stores, and trigger workflows when Actor or task runs finish.
+[Pipedream](https://pipedream.com/) is an integration platform for developers. With [Pipedream Connect](https://pipedream.com/docs/connect), your app or AI agent can use the [Apify integration for Pipedream](https://pipedream.com/apps/apify) on behalf of your users. It can run Actors and tasks, manage datasets and key-value stores, and react when Actor or task runs finish.
 
 <ThirdPartyDisclaimer />
 
-:::caution Pipedream Workflows is shutting down
+:::note Pipedream Workflows is deprecated
 
-Pipedream is shutting down Workflows on March 31, 2027. Existing workflows keep running until then, but Pipedream no longer accepts new Workflows sign-ups. Pipedream Connect, including its MCP servers, is not affected. For details, see [Pipedream's announcement](https://pipedream.com/docs/workflows).
+Pipedream has deprecated Workflows, its visual workflow builder, which has been offline since December 4, 2026. The Apify apps remain available through Connect. For details, see Pipedream's [Workflows outage and deprecation notice](https://status.pipedream.com/incidents/b0z0nrj3gdk9). To keep your existing workflows, use Pipedream's [workflow export tool](https://connect.pipedream.com/@/workflows-export). For no-code automation with Apify, see the [Make](/integrations/make), [Zapier](/integrations/zapier), or [n8n](/integrations/n8n) integrations.
 
 :::
 
@@ -23,140 +23,120 @@ Pipedream is shutting down Workflows on March 31, 2027. Existing workflows keep 
 Before you begin, make sure you have:
 
 - An [Apify account](https://console.apify.com/?utm_source=pipedream&utm_medium=integrations)
-- A [Pipedream account](https://pipedream.com/)
+- A [Pipedream account](https://pipedream.com/) with a Connect project and an API client. Follow Pipedream's [Connect quickstart](https://pipedream.com/docs/connect/quickstart) to create them.
 
-## Connect Apify with Pipedream
+## Connect an Apify account
 
-1. Log into your Pipedream account and [create a new workflow](https://pipedream.com/docs/workflows).
-1. Add an Apify step (trigger or action) to your workflow. Select one of two Apify apps:
+Pipedream offers two Apify apps:
 
-    ![Selecting the Apify app in Pipedream](../images/pipedream/pipedream-select-app.webp)
+- **Apify** - Authenticates with an Apify API token. <CreateApiTokenLink />
+- **Apify (OAuth)** - Authorizes access to an Apify account via OAuth.
 
-    - **Apify** - Authenticate with a token. <CreateApiTokenLink />
-    - **Apify (OAuth)** - Authorize access to your Apify account via OAuth.
-1. Follow the prompts to authenticate your account.
+To connect an account:
 
-    See Pipedream's [connected accounts documentation](https://pipedream.com/docs/apps/connected-accounts).
-1. After connecting, you can use any Apify trigger or action in your workflows.
+1. From your backend, create a [Connect Link](https://pipedream.com/docs/connect/managed-auth/connect-link) for the user, identified by an external user ID of your choice.
+1. Open the link with the app set to `apify` or `apify_oauth`, and follow the prompts to connect the Apify account.
+1. Pipedream stores the account under the user's external user ID. It appears in the **Accounts** section of your Connect project, and requests reference it by its account ID (`apn_...`).
 
-## Use Apify as a trigger
+## Run Apify actions
 
-[Triggers](https://pipedream.com/docs/workflows/building-workflows/triggers) start your Pipedream workflow automatically when an event occurs in Apify.
+Run an action from your backend with the Connect API or SDK. Pass the action key, the user's external user ID, and the action's props, with the Apify account under the `apify` prop. For the request format, prop configuration, and dynamic props, see Pipedream's [actions guide](https://pipedream.com/docs/connect/components/actions).
 
-1. [Create a new workflow](https://pipedream.com/docs/workflows) in Pipedream.
-1. Select **Add Trigger** and search for **Apify**.
-1. Select the trigger you want to use, e.g. **New Finished Actor Run (Instant)**.
-1. Configure the trigger by selecting the Actor or task to monitor. Leave **Trigger on run states** empty to fire on every terminal state (**Succeeded**, **Failed**, **Timed out**, and **Aborted**), or pick the states you care about.
+| Action | Key (Apify app) | Key (Apify (OAuth) app) |
+| --- | --- | --- |
+| **Run Actor** | `apify-run-actor` | `apify_oauth-run-actor` |
+| **Run Task** | `apify-run-task` | `apify_oauth-run-task` |
+| **Scrape Single URL** | `apify-scrape-single-url` | `apify_oauth-scrape-single-url` |
+| **Get Dataset Items** | `apify-get-dataset-items` | `apify_oauth-get-dataset-items` |
+| **Get Key-Value Store Record** | `apify-get-kvs-record` | `apify_oauth-get-kvs-record` |
+| **Set Key-Value Store Record** | `apify-set-key-value-store-record` | `apify_oauth-set-key-value-store-record` |
 
-    ![Configuring an Apify trigger in Pipedream](../images/pipedream/pipedream-trigger.webp)
-1. Add subsequent steps to process the output.
+**Run Actor** builds its input fields from the selected Actor's input schema, so reload its props after setting the Actor and pass the returned dynamic props ID when you run it.
 
-## Use Apify as an action
+## React to finished runs
 
-[Actions](https://pipedream.com/docs/workflows/building-workflows/actions) let you perform Apify operations as part of a workflow. For example, you can run an Actor and then retrieve its dataset items.
+To get notified when a run finishes, deploy a trigger for the user and give it a webhook URL that receives the events. See Pipedream's [triggers guide](https://pipedream.com/docs/connect/components/triggers).
 
-1. [Create a new workflow](https://pipedream.com/docs/workflows) in Pipedream with any trigger.
-1. Click **+** to add a step and search for **Apify**.
-1. Select the action you want to use, e.g. **Run Actor**.
-1. Configure the action parameters:
-    - Set **Search Actors from** to **Apify Store Actors** or **Recently used Actors**, then pick the Actor.
-    - Fill in the Actor's input fields, which are generated from the Actor's input schema. Actors without an input schema get a single **Properties** field that accepts raw JSON.
-    - Leave **Wait for finish** set to `true` (the default) to wait for the run, or set it to `false` to start the run and continue immediately.
-    - With `true`, the step returns the run and the key-value store record named by **Output Record Key** (`OUTPUT` by default), and fails if the run doesn't succeed. It does not return dataset items.
-    - Set optional fields as needed: **Build** (a build tag or build number), **Timeout (seconds)**, **Memory (MB)** (powers of two from 128 MB to 32 GB), **Max Items**, **Max Total Charge USD**, and **Webhook URL**.
+| Trigger | Key (Apify app) | Key (Apify (OAuth) app) |
+| --- | --- | --- |
+| **New Finished Actor Run (Instant)** | `apify-new-finished-actor-run-instant` | `apify_oauth-new-finished-actor-run-instant` |
+| **New Finished Task Run (Instant)** | `apify-new-finished-task-run-instant` | `apify_oauth-new-finished-task-run-instant` |
 
-    ![Configuring an Apify action in Pipedream](../images/pipedream/pipedream-action.webp)
-1. Add a **Get Dataset Items** step to fetch the results. Most Actors write scraped rows to a dataset, not to `OUTPUT`.
-1. Add any subsequent steps to process or store the data.
-
-:::caution Building workflows with AI
-
-Pipedream's [Apify app page](https://pipedream.com/apps/apify) can generate a workflow for you with Pipedream's AI builder. Because the Apify connector is schema-driven, the AI builder can consume your Pipedream AI tokens quickly and might not configure required inputs reliably. For predictable results, add the Apify triggers and actions to your workflow directly, as described above.
-
-:::
-
-## Handle long-running Actor runs
-
-Some Actor runs can outlast a single Pipedream step.
-
-- **Run Actor** waits inside the step and can hit the workflow's timeout.
-- **Run Task** waits inside the step for up to 720 seconds, or the workflow's timeout if that is shorter. If the run is still going after that, the step fails, and the run keeps going on Apify.
-
-For longer runs, split the work across two workflows:
-
-1. In the first workflow, add **Run Actor** or **Run Task** and set **Wait for finish** to `false`. The step starts the run and returns it immediately.
-1. In a second workflow, use the **New Finished Actor Run (Instant)** or **New Finished Task Run (Instant)** trigger for the same Actor or task.
-1. Add **Get Dataset Items** after the trigger.
-
-## Handle large Actor output
-
-When **Run Actor** waits for a run, it returns the record named by **Output Record Key** (`OUTPUT` by default) as `output`, next to the run. The connector caps inline output at 256 KB to stay within Pipedream's step output size, so a larger record comes back as a reference object with `recordUrl`, `keyValueStoreId`, and `recordKey`.
-
-To read large output:
-
-- Fetch `recordUrl` in a later step.
-- Use **Get Key-Value Store Record** with `keyValueStoreId` and `recordKey`.
-
-If the Actor writes to a dataset, use **Get Dataset Items**.
-
-## Triggers
-
-Both triggers register an Apify webhook when you deploy the workflow and remove it when you disable the workflow.
-
-- **New Finished Actor Run (Instant)** - Emits an event when a run of the selected Actor finishes.
-- **New Finished Task Run (Instant)** - Emits an event when a run of the selected task finishes.
-
-Each trigger takes a **Trigger on run states** field listing the terminal run states: **Succeeded**, **Failed**, **Timed out**, and **Aborted**. Leave it empty to fire on all four, which is the default.
-
-## Actions
-
-- **Run Actor** - Runs a selected Actor and, by default, waits for it to finish and returns the run with its `OUTPUT` record. A run that doesn't succeed fails the step. With **Wait for finish** set to `false`, it returns the run right after starting it. Input fields are generated from the Actor's input schema. Optional fields: **Build**, **Timeout (seconds)**, **Memory (MB)**, **Max Items**, **Max Total Charge USD**, **Webhook URL**, and **Output Record Key**.
-- **Run Task** - Runs a selected task and, by default, waits up to 720 seconds for it to finish and returns the run, without its output. A run that doesn't succeed, or is still running after 720 seconds, fails the step. Use **Override Input (JSON)** to replace the task's saved input for a single run, and leave it empty to use the saved input. Optional fields: **Build**, **Timeout (seconds)**, and **Memory (MB)**.
-- **Scrape Single URL** - Runs [Website Content Crawler](https://apify.com/apify/website-content-crawler) on a specified URL and returns its content as HTML. Use this for extracting content from a single page, e.g. in LLM workflows. **Crawler Type** selects the engine: **Firefox (Headless Browser)** renders JavaScript (the default), **Cheerio (Raw HTTP)** sends raw HTTP requests and renders none, and **Adaptive** switches per page.
-- **Get Dataset Items** - Retrieves items from a [dataset](/storage/dataset), specified by ID or name. **Limit** (100 by default; clear it to return all items) and **Offset** page through the items, and **Fields**, **Omit**, **Flatten**, and **Clean** shape each item.
-- **Get Key-Value Store Record** - Retrieves a record from a [key-value store](/storage/key-value-store). It returns a JSON record as parsed fields, a text record as text, and a large or binary record as a file reference.
-- **Set Key-Value Store Record** - Creates or updates a record in a [key-value store](/storage/key-value-store).
+Both triggers register an Apify webhook when you deploy them and remove it when you delete them. Each takes a **Trigger on run states** prop listing the terminal run states: **Succeeded**, **Failed**, **Timed out**, and **Aborted**. Leave it empty to fire on all four, which is the default.
 
 ## Use Apify with AI agents (MCP)
 
-To use Apify Actors directly with AI agents and MCP-compatible clients, use the [Apify MCP server](/mcp).
+To use Apify Actors directly with AI agents and clients that support the Model Context Protocol (MCP), use the [Apify MCP server](/mcp).
 
-Pipedream also hosts an [MCP server for Apify](https://mcp.pipedream.com/app/apify). Because Apify provides its own MCP server, use the Pipedream one only if you want Apify available alongside your other Pipedream apps in a single MCP client.
+Pipedream's [MCP server](https://pipedream.com/docs/connect/mcp/developers) also exposes the Apify actions as tools for your users. Because Apify provides its own MCP server, use Pipedream's only if your agent already uses Pipedream for other apps.
+
+## Handle long-running Actor runs
+
+Some Actor runs can outlast a single action run.
+
+- **Run Actor** waits for the run inside the action and can hit Pipedream's execution time limit.
+- **Run Task** waits for up to 720 seconds, or Pipedream's execution time limit if that is shorter. If the run is still going after that, the action fails, and the run keeps going on Apify.
+
+For longer runs, don't wait inside the action:
+
+1. Call **Run Actor** or **Run Task** with **Wait for finish** set to `false`. The action starts the run and returns it immediately.
+1. Deploy the **New Finished Actor Run (Instant)** or **New Finished Task Run (Instant)** trigger for the same Actor or task.
+1. When the trigger's event arrives, run **Get Dataset Items** to fetch the results.
+
+## Handle large Actor output
+
+When **Run Actor** waits for a run, it returns the record named by **Output Record Key** (`OUTPUT` by default) as `output`, next to the run. The connector caps inline output at 256 KB, so a larger record comes back as a reference object with `recordUrl`, `keyValueStoreId`, and `recordKey`.
+
+To read large output:
+
+- Fetch `recordUrl`.
+- Run **Get Key-Value Store Record** with `keyValueStoreId` and `recordKey`.
+
+If the Actor writes to a dataset, use **Get Dataset Items**.
+
+## Actions reference
+
+- **Run Actor** - Runs a selected Actor and, by default, waits for it to finish and returns the run with its `OUTPUT` record. A run that doesn't succeed fails the action. With **Wait for finish** set to `false`, it returns the run right after starting it. Input fields are generated from the Actor's input schema; Actors without an input schema take a single **Properties** prop that accepts raw JSON. Optional props: **Build**, **Timeout (seconds)**, **Memory (MB)**, **Max Items**, **Max Total Charge USD**, **Webhook URL**, and **Output Record Key**.
+- **Run Task** - Runs a selected task and, by default, waits up to 720 seconds for it to finish and returns the run, without its output. A run that doesn't succeed, or is still running after 720 seconds, fails the action. Use **Override Input (JSON)** to replace the task's saved input for a single run, and leave it empty to use the saved input. Set **Wait for finish** to `false` to return the run right after starting it. Optional props: **Build**, **Timeout (seconds)**, and **Memory (MB)**.
+- **Scrape Single URL** - Runs [Website Content Crawler](https://apify.com/apify/website-content-crawler) on a specified URL and returns its content as HTML. **Crawler Type** selects the engine: **Firefox (Headless Browser)** renders JavaScript (the default), **Cheerio (Raw HTTP)** sends raw HTTP requests and renders none, and **Adaptive** switches per page.
+- **Get Dataset Items** - Retrieves items from a [dataset](/storage/dataset), specified by ID or name. **Limit** (100 by default; clear it to return all items) and **Offset** page through the items, and **Fields**, **Omit**, and **Clean** shape each item.
+- **Get Key-Value Store Record** - Retrieves a record from a [key-value store](/storage/key-value-store). It returns a JSON record as parsed fields, a text record as text, and a large or binary record as a file reference.
+- **Set Key-Value Store Record** - Creates or updates a record in a [key-value store](/storage/key-value-store).
 
 ## Troubleshooting
 
-### The workflow times out before the Actor finishes
+### The action times out before the Actor finishes
 
-**Run Actor** and **Run Task** wait for the run inside the step, so a long run can exceed Pipedream's workflow timeout, and **Run Task** stops waiting after 720 seconds. Set **Wait for finish** to `false` and pick the results up from a second workflow with a trigger. See [Handle long-running Actor runs](#handle-long-running-actor-runs).
+**Run Actor** and **Run Task** wait for the run inside the action, so a long run can exceed Pipedream's execution time limit, and **Run Task** stops waiting after 720 seconds. Set **Wait for finish** to `false` and pick the results up when the trigger fires. See [Handle long-running Actor runs](#handle-long-running-actor-runs).
 
-### The Actor dropdown is empty
+### No Actors are listed
 
-**Search Actors from** defaults to **Recently used Actors**, which is empty on a new Apify account. Switch it to **Apify Store Actors** to browse [Apify Store](https://apify.com/store), or enter an Actor ID or an `owner~actor-name` identifier directly.
+The **Actor** prop lists Actors from the source set in **Search Actors from**, which defaults to **Recently used Actors** and is empty on a new Apify account. Set it to **Apify Store Actors** to list Actors from [Apify Store](https://apify.com/store), or pass an Actor ID or an `owner~actor-name` identifier directly.
 
 ### The Actor has no builds yet
 
-An Actor cannot run until it has been built. Open the Actor in [Apify Console](https://console.apify.com/actors?utm_source=pipedream&utm_medium=integrations) and build it, or run `apify push` with the [Apify CLI](/cli), then run the step again.
+An Actor cannot run until it has been built. Open the Actor in [Apify Console](https://console.apify.com/actors?utm_source=pipedream&utm_medium=integrations) and build it, or run `apify push` with the [Apify CLI](/cli), then run the action again.
 
 ### Apify can't find the build you entered
 
-The **Build** dropdown lists tagged builds only, because some Actors have thousands of builds. To use an untagged build, type its build number, such as `0.1.2`, into the field instead of picking from the list.
+The **Build** options list tagged builds only, because some Actors have thousands of builds. To use an untagged build, pass its build number, such as `0.1.2`.
 
 ### Apify rejects the memory value
 
-**Memory (MB)** must be a power of two between 128 MB and 32 GB, and **Run Actor** narrows the list further to the range the Actor's build declares. Pick a value from the dropdown rather than typing one.
+**Memory (MB)** must be a power of two between 128 MB and 32 GB, and **Run Actor** narrows the options further to the range the Actor's build declares. Use one of the listed options.
 
-### The step reports invalid JSON input
+### The action reports invalid JSON input
 
-Actors without an input schema take a single **Properties** field, and **Run Task** takes **Override Input (JSON)**. Both must contain a valid JSON object. Use `{}` to run with the saved or default input, and copy the input from the Actor's **Input** tab in Apify Console if you are unsure of the shape.
+Actors without an input schema take a single **Properties** prop, and **Run Task** takes **Override Input (JSON)**. Both must contain a valid JSON object. Use `{}` to run with the saved or default input, and copy the input from the Actor's **Input** tab in Apify Console if you are unsure of the shape.
 
 ### The trigger won't deploy
 
-Both triggers need a target before they can register their Apify webhook. Select an Actor for **New Finished Actor Run (Instant)**, or a task for **New Finished Task Run (Instant)**, then deploy again.
+Both triggers need a target before they can register their Apify webhook. Set an Actor for **New Finished Actor Run (Instant)**, or a task for **New Finished Task Run (Instant)**, then deploy again.
 
 ## Resources
 
 - [Apify integration page on Pipedream](https://pipedream.com/apps/apify)
-- [Pipedream documentation](https://pipedream.com/docs/)
+- [Pipedream Connect documentation](https://pipedream.com/docs/connect)
 - [Integration source code on GitHub](https://github.com/PipedreamHQ/pipedream/tree/master/components/apify)
 
 If you have any questions or need help, reach out on the [Apify developer community on Discord](https://discord.com/invite/jyEM2PRvMU).
