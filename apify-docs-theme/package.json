@@ -1,6 +1,6 @@
 {
     "name": "@apify/docs-theme",
-    "version": "1.0.303",
+    "version": "1.0.304",
     "description": "",
     "main": "./src/index.js",
     "files": [
