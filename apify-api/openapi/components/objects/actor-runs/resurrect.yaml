@@ -65,8 +65,9 @@ byActorRunId:
   description: |
     **[DEPRECATED]** API endpoints related to run of the Actor were moved under
     new namespace `actor-runs`
-    ([Manage Actor runs](/api/v2/actor-runs)). Resurrects a finished
-    Actor run and returns an object that contains all the details about the
+    ([Manage Actor runs](/api/v2/actor-runs)). Use
+    [Resurrect Actor run](/api/v2/post-resurrect-run) (`POST /v2/actor-runs/{runId}/resurrect`) instead.
+    Resurrects a finished Actor run and returns an object that contains all the details about the
     resurrected run.
 
     Only finished runs, i.e. runs with status `SUCCEEDED`, `FAILED`, `ABORTED`
