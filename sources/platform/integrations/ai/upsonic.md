@@ -143,7 +143,7 @@ Each run takes 60-90 seconds as the Actor crawls Google Maps. Keep `maxCrawledPl
 : Apify API token. Falls back to the `APIFY_API_TOKEN` environment variable.
 
 `actor_defaults` (`Dict[string, Dict[string, Any]]`, default: `None`)
-: Per-actor default input values. Keys are Actor IDs, values are dicts of parameter to value. Hidden from the LLM and merged at call time.
+: Default input values for each Actor. Keys are Actor IDs, values are dicts of parameter to value. Hidden from the LLM and merged at call time.
 
 `timeout` (float, default: `30.0`)
 : Maximum seconds to wait for the Actor run to finish.

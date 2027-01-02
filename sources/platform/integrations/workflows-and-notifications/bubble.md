@@ -196,7 +196,7 @@ Use this URL as the Apify webhook target. Configure the webhook's authentication
     - In a workflow, add **Run Actor** (or **Run Actor Task**) and set **timeout** to 0.
     - Actor ID: `aYG0l9s7dbB7j3gbS` (`apify/website-content-crawler`).
     - Input: copy the Actor's input from the Actor's Input page, and map `crawlerType` and `url` to values from your UI.
-    - ![Run scraping actor](../images/bubble/step1_scraping.png)
+    - ![Bubble workflow with the Run Actor action selected](../images/bubble/step1_scraping.png)
 1. Notify Bubble when the run finishes
     - Create an Apify **Webhook** with event `ACTOR.RUN.SUCCEEDED`.
     - Set `actorId` from the Step 1 result.

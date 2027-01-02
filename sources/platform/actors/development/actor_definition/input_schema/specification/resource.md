@@ -6,7 +6,7 @@ description: Let users pick a dataset, key-value store, request queue, or MCP co
 slug: /actors/development/actor-definition/input-schema/specification/v1/resource
 ---
 
-Resource type identifies what kind of Apify Platform object is referred to in the input field. For example, the Key-value store resource type can be referred to using a string ID.
+The resource type identifies the kind of object the input field references on the Apify platform. For example, the Key-value store resource type can be referred to using a string ID.
 
 Supported resource types are storage resources (dataset, key-value store, request queue) and [MCP connectors](/integrations/mcp-connectors), which let an Actor call third-party MCP servers using credentials the user has authorized in their account.
 
@@ -55,7 +55,7 @@ Rendered input:
 | --- | --- | --- | --- |
 | `type` | `string` | Yes | Specifies the type of input - `string` for single value. |
 | `editor` | One of <ul><li>`resourcePicker`</li><li>`textfield`</li><li>`hidden`</li></ul> | No | Visual editor used for <br/>the input field. Defaults to `resourcePicker`. |
-| `resourceType` | One of <ul><li>`dataset`</li><li>`keyValueStore`</li><li>`requestQueue`</li><li>`mcpConnector`</li></ul> | Yes | Type of Apify Platform resource. Use `mcpConnector` to accept an [MCP connector](/integrations/mcp-connectors) as input. |
+| `resourceType` | One of <ul><li>`dataset`</li><li>`keyValueStore`</li><li>`requestQueue`</li><li>`mcpConnector`</li></ul> | Yes | Type of resource on the Apify platform. Use `mcpConnector` to accept an [MCP connector](/integrations/mcp-connectors) as input. |
 | `resourcePermissions` | Array of strings; allowed values: <ul><li>`READ`</li><li>`WRITE`</li></ul> | Yes for storage resources; not used for `mcpConnector` | Permissions requested for the referenced resource. Use [\"READ\"] for read-only access, or [\"READ\", \"WRITE\"] to allow writes. |
 | `pattern` | String | No | Regular expression that will be used to validate the input. If validation fails, the Actor will not run. |
 | `minLength` | Integer | No | Minimum length of the string. |
@@ -67,7 +67,7 @@ Rendered input:
 | --- | --- | --- | --- |
 | `type` | `array` | Yes | Specifies the type of input - `array` for multiple values. |
 | `editor` | One of <ul><li>`resourcePicker`</li><li>`hidden`</li></ul> | No | Visual editor used for <br/>the input field. Defaults to `resourcePicker`. |
-| `resourceType` | One of <ul><li>`dataset`</li><li>`keyValueStore`</li><li>`requestQueue`</li><li>`mcpConnector`</li></ul> | Yes | Type of Apify Platform resource. Use `mcpConnector` to accept [MCP connectors](/integrations/mcp-connectors) as input. |
+| `resourceType` | One of <ul><li>`dataset`</li><li>`keyValueStore`</li><li>`requestQueue`</li><li>`mcpConnector`</li></ul> | Yes | Type of resource on the Apify platform. Use `mcpConnector` to accept [MCP connectors](/integrations/mcp-connectors) as input. |
 | `resourcePermissions` | Array of strings; allowed values: <ul><li>`READ`</li><li>`WRITE`</li></ul> | Yes for storage resources; not used for `mcpConnector` | Permissions requested for the referenced resources. Use [\"READ\"] for read-only access, or [\"READ\", \"WRITE\"] to allow writes. Applies to each selected resource. |
 | `minItems` | Integer | No | Minimum number of items the array can contain. |
 | `maxItems` | Integer | No | Maximum number of items the array can contain. |
